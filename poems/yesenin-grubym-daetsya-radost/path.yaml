@@ -1,0 +1,1099 @@
+# The path from the Russian to the English, stanza by stanza.
+#
+# features  what the original does, each with its English counterpart and a state
+# choices   word-level forks: the options weighed and why one won
+# attempts  whole-stanza versions in the order they were written
+#
+# Every verdict cites feature ids (serves / breaks) wherever one applies.
+
+poem: yesenin-grubym-daetsya-radost
+schema: 0.1
+
+states:
+  carried: same thing, same place
+  moved: same job, different spot
+  changed: a substitute doing similar work
+  lost: nothing took its place
+
+threads:
+  - id: pity
+    name: Pity
+    note: печаль, жаль, жалко. Denied in stanza 1, admitted in stanza 2.
+  - id: joy
+    name: Joy
+    note: радость in stanza 1, счастливый in stanza 5. Different words in Russian, linked in sense only.
+  - id: high
+    name: High word
+    note: A lofty phrase that is about to be undercut.
+  - id: low
+    name: Low landing, drink
+    note: The low word the high one lands on. Almost always drink.
+  - id: heat
+    name: Heat and thirst
+    note: Sun, frying, dryness, with one wet word in the middle.
+  - id: soul
+    name: Body into soul
+    note: Nose, finger, digging, plugging. The soul treated as an opening in the body.
+
+# Rules that emerged while translating. Each one was learned from a rejected attempt.
+principles:
+  - id: no-cause
+    rule: Do not supply a cause. The poem never says why he hurts, and nobody in it acts.
+    learned_from: "Stanza 2: 'That led me straight' blamed the pity."
+  - id: no-new-links
+    rule: Do not create a connection between stanzas that the original does not make.
+    learned_from: "Stanza 5: 'sunny' tied the boy to the sun of stanza 4."
+  - id: no-simile
+    rule: No similes. He states things flat.
+    learned_from: "Stanza 4: 'swinging like sweating sun'."
+  - id: low-word-lands
+    rule: Even lines carry the hard rhyme, and the low word belongs there.
+    learned_from: Stanza 2, кабак.
+  - id: start-on-beat
+    rule: Lines start on a stressed syllable by default. Pickups are saved for where he uses them.
+    learned_from: Stanza 1, attempt 1.
+  - id: one-marker
+    rule: One nonstandard marker in the whole poem, as in the original, and not tied to a region.
+    learned_from: "Stanza 6: 'that there' read as caricature."
+  - id: no-padding
+    rule: Nothing added to fill a line or reach a rhyme.
+    learned_from: "Stanza 5: 'to the bone', 'goes on'."
+
+stanzas:
+
+  # ------------------------------------------------------------------ 1
+  - n: 1
+    role: States a rule, then claims to stand outside it.
+    ru: |
+      Грубым дается радость,
+      Нежным дается печаль.
+      Мне ничего не надо,
+      Мне никого не жаль.
+    final: |
+      Joy is given to the rough,
+      Sorrow given to the tender.
+      There is nothing I need,
+      No one I'm sorry for.
+    features:
+      - id: s1-given
+        kind: grammar
+        ru: дается
+        what: Impersonal passive. Fate hands joy and sorrow out; nobody does anything.
+        en: is given / given
+        state: carried
+      - id: s1-rough-tender
+        kind: word
+        ru: грубым / нежным
+        what: A pair that works as texture, thick skin against thin skin.
+        en: rough / tender
+        state: carried
+      - id: s1-rhyme-sorrow-pity
+        kind: sound
+        thread: pity
+        ru: печаль / жаль
+        what: The rhyme ties the sorrow of the rule to the pity he denies.
+        en: Sorrow given to / sorry for
+        state: changed
+        note: An end rhyme became an echo between two parallel phrases.
+      - id: s1-three-beats
+        kind: sound
+        ru: three stresses per line
+        what: Three-beat dolnik with loose gaps of one or two syllables.
+        en: three stresses per line
+        state: carried
+      - id: s1-attack
+        kind: sound
+        ru: Грубым, Нежным, Мне, Мне
+        what: Every line opens on a stressed syllable, blunt.
+        en: Joy, Sorrow, There, No
+        state: carried
+        note: "'There' is a light beat, as 'Мне' is."
+      - id: s1-hard-close
+        kind: sound
+        ru: жаль
+        what: The stanza ends on a stressed monosyllable.
+        en: for
+        state: changed
+        note: The English closes on a light beat, softer than the Russian.
+      - id: s1-emotion-last
+        kind: structure
+        ru: радость, печаль at the line ends
+        what: People first, emotion last, so the emotions hold the rhyme positions.
+        en: rough, tender at the line ends
+        state: changed
+        note: Inverted. The two kinds of people now hold the line ends.
+      - id: s1-love-overtone
+        kind: word
+        thread: pity
+        ru: жаль
+        what: In village speech жалеть means both to pity and to love, so the line faintly says "I love no one".
+        en: sorry for
+        state: lost
+        note: "'Care for' caught this overtone and lost the primary sense."
+    choices:
+      - for: грубым
+        options: [rough, rude, coarse]
+        picked: rough
+        by: victor
+        why: "'Rude' means bad manners in modern English. 'Rough' is the physical opposite of 'tender'."
+        serves: [s1-rough-tender]
+      - for: печаль
+        options: [sorrow, sadness, grief, pain, woe]
+        picked: sorrow
+        by: victor
+        why: It nearly rhymes with "sorry", which solved line 4.
+        serves: [s1-rhyme-sorrow-pity]
+      - for: жаль
+        options: [sorry for, pity, care for]
+        picked: sorry for
+        by: both
+        why: >
+          The Russian is a state that happens to him, not a transitive act. "Sorry for myself"
+          is the stock idiom for self-pity. "Pity" is colder and formal. "Care for" means affection.
+        serves: [s1-rhyme-sorrow-pity, s2-hinge]
+        breaks: [s1-love-overtone]
+      - for: дается
+        options: [is given, is for, are destined for]
+        picked: is given
+        by: claude
+        why: "'Is for' can read as 'is suitable for' and costs a beat."
+        serves: [s1-given, s1-three-beats]
+    attempts:
+      - n: 1
+        by: claude
+        text: |
+          The rough are given joy,
+          The tender are given sorrow.
+          There's nothing that I need,
+          There's no one I'm sorry for.
+        verdict: superseded
+        serves: [s1-given, s1-three-beats, s1-rhyme-sorrow-pity]
+        breaks: [s1-attack]
+        why: Right verb and beat count, but every line opens on a weak "The" or "There's".
+      - n: 2
+        by: victor
+        text: |
+          Joy is for the rough,
+          Sorrow for the tender
+          There is nothing I need
+          No one I care for
+        verdict: rejected
+        serves: [s1-attack]
+        breaks: [s1-rhyme-sorrow-pity, s1-given, s1-three-beats]
+        why: The inversion is tighter and proverb-like. "Care for" is affection, not pity.
+      - n: 3
+        by: both
+        text: |
+          Joy is for the rough,
+          Sorrow for the tender.
+          There is nothing I need,
+          No one I'm sorry for.
+        verdict: superseded
+        serves: [s1-attack, s1-rhyme-sorrow-pity]
+        breaks: [s1-given, s1-three-beats]
+        why: Lines 1 and 2 carry two beats and lose "given".
+      - n: 4
+        by: both
+        text: |
+          Joy is given to the rough,
+          Sorrow given to the tender.
+          There is nothing I need,
+          No one I'm sorry for.
+        verdict: kept
+        serves: [s1-given, s1-three-beats, s1-attack, s1-rhyme-sorrow-pity, s1-rough-tender]
+        why: Attempt 3's opening punch with attempt 1's verb and beat count.
+
+  # ------------------------------------------------------------------ 2
+  - n: 2
+    role: Takes the denial back, and arrives at the tavern.
+    ru: |
+      Жаль мне себя немного,
+      Жалко бездомных собак.
+      Эта прямая дорога
+      Меня привела в кабак.
+    final: |
+      Sorry for myself, a little,
+      Sorry for dogs with no home.
+      This straight road has led me
+      Into a drinking hole.
+    features:
+      - id: s2-hinge
+        kind: structure
+        thread: pity
+        ru: не жаль → Жаль, Жалко
+        what: The stanza opens, on the beat, with the word stanza 1 closed on.
+        en: sorry for → Sorry for, Sorry for
+        state: carried
+      - id: s2-a-little
+        kind: word
+        ru: немного
+        what: Understatement. It is what makes the self-pity believable.
+        en: a little
+        state: carried
+      - id: s2-homeless
+        kind: word
+        ru: бездомных
+        what: Literally "homeless".
+        en: with no home
+        state: carried
+      - id: s2-rhyme-dogs-tavern
+        kind: sound
+        ru: собак / кабак
+        what: The only exact rhyme in the stanza, hard and masculine. It files him with the strays.
+        en: home / hole
+        state: changed
+        note: Two stressed monosyllables on the same vowel, a slant rhyme. Softer than the original's slap.
+      - id: s2-straight-road
+        kind: idiom
+        thread: high
+        ru: прямая дорога
+        what: The straight-and-honest-path idiom, said with a straight face, once.
+        en: This straight road
+        state: carried
+      - id: s2-led
+        kind: grammar
+        ru: привела
+        what: The road led him. He did nothing.
+        en: has led me
+        state: carried
+      - id: s2-tavern
+        kind: register
+        thread: low
+        ru: кабак
+        what: A low place, not a neutral one. The word carries the judgment.
+        en: drinking hole
+        state: changed
+        note: "'Hole' keeps the lowness. Slightly jokey where кабак is flat."
+      - id: s2-into
+        kind: grammar
+        ru: в кабак
+        what: Led into, with a weak opening syllable on the line.
+        en: Into
+        state: carried
+    choices:
+      - for: кабак
+        options: [drinking hole, barroom, bar door, dive, tavern, saloon]
+        picked: drinking hole
+        by: victor
+        why: >
+          Ends on a stressed monosyllable and meets "home". "Dive" is the best single word but
+          rhymes with nothing here. "Tavern" ends unstressed. "Saloon" brings cowboys.
+        serves: [s2-rhyme-dogs-tavern, s2-tavern]
+      - for: second "straight" in line 4
+        options: [Straight to, Into]
+        picked: Into
+        by: victor
+        why: He says прямая once. The doubling was the translator's irony, not his.
+        serves: [s2-straight-road, s2-into]
+    attempts:
+      - n: 1
+        by: claude
+        text: |
+          Sorry for myself, a little,
+          Sorry for dogs with no door.
+          This straight road has led me
+          Straight to the tavern door.
+        verdict: rejected
+        serves: [s2-hinge, s2-straight-road]
+        breaks: [s2-homeless]
+        why: The line was twisted to reach a rhyme. "Homeless" became an image, and a word rhymes with itself.
+      - n: 2
+        by: victor
+        text: |
+          I pity myself a little
+          Stray dogs I pity too.
+          That led me straight
+          To a bar door
+        verdict: rejected
+        breaks: [s2-hinge, s2-led, s2-straight-road, s2-rhyme-dogs-tavern]
+        why: >
+          "Pity" breaks the hinge with "sorry for". "That led me" names the pity as the cause.
+          No rhyme. "Bar door" was worth keeping for its two hard stresses.
+      - n: 3
+        by: claude
+        text: |
+          Sorry for myself, a little,
+          For stray dogs, nothing more.
+          This straight road has led me
+          Straight to a bar door.
+        verdict: rejected
+        breaks: [s2-hinge]
+        why: Adds a second minimizer that is not in the Russian and drops the repeated "Sorry".
+      - n: 4
+        by: both
+        text: |
+          Sorry for myself, a little,
+          Sorry for dogs with no home.
+          This straight road has led me
+          Straight to a barroom.
+        verdict: superseded
+        serves: [s2-hinge, s2-homeless, s2-straight-road]
+        why: Victor's line 2 says exactly what the Russian says. "Barroom" lands softly.
+      - n: 5
+        by: victor
+        text: |
+          Sorry for myself, a little,
+          Sorry for dogs with no home.
+          This straight road has led me
+          Straight to a drinking hole.
+        verdict: superseded
+        serves: [s2-rhyme-dogs-tavern, s2-tavern]
+        why: Better rhyme. The second "straight" is still an addition.
+      - n: 6
+        by: both
+        text: |
+          Sorry for myself, a little,
+          Sorry for dogs with no home.
+          This straight road has led me
+          Into a drinking hole.
+        verdict: kept
+        serves: [s2-hinge, s2-a-little, s2-homeless, s2-straight-road, s2-led, s2-into, s2-rhyme-dogs-tavern]
+        why: "'Straight' once, as in the Russian, and 'into' is the literal preposition."
+
+  # ------------------------------------------------------------------ 3
+  - n: 3
+    role: His one attempt to belong. Nobody answers.
+    ru: |
+      Что ж вы ругаетесь, дьяволы?
+      Иль я не сын страны?
+      Каждый из нас закладывал
+      За рюмку свои штаны.
+    final: |
+      What are you cursing for, bastards?
+      Am I my country's son or not?
+      Each of us here has pawned
+      The shirt off his back for a shot.
+    features:
+      - id: s3-address
+        kind: structure
+        ru: вы
+        what: The only stanza spoken to the room, and the only one with questions.
+        en: you
+        state: carried
+      - id: s3-swear
+        kind: register
+        ru: дьяволы
+        what: Mid-strength abuse between equals, with some rough affection in it.
+        en: bastards
+        state: changed
+        note: The modern equivalent in function. The literal word reads as a joke in an English bar.
+      - id: s3-retort
+        kind: grammar
+        ru: Иль
+        what: "'Or' at the head of line 2 makes it an answer to a charge we do not hear."
+        en: or not?
+        state: moved
+        note: From the start of the line to a tag at the end.
+      - id: s3-we
+        kind: grammar
+        ru: каждый из нас
+        what: The only first-person plural in the poem.
+        en: Each of us here
+        state: carried
+      - id: s3-habitual
+        kind: grammar
+        ru: закладывал
+        what: Habitual past. A shared record, not tonight's event.
+        en: has pawned
+        state: carried
+      - id: s3-small-price
+        kind: word
+        thread: low
+        ru: за рюмку
+        what: A single small glass. The price is the insult.
+        en: for a shot
+        state: carried
+      - id: s3-pants
+        kind: idiom
+        thread: low
+        ru: штаны
+        what: Drinking away your pants is a stock Russian idiom, and comic.
+        en: the shirt off his back
+        state: changed
+        note: The ready-made English idiom. A shirt is more dignified than pants, so the line is less comic.
+      - id: s3-bathos-rhyme
+        kind: sound
+        thread: high
+        ru: страны / штаны
+        what: The lofty "son of the country" rhymes with "pants".
+        en: not / shot
+        state: changed
+        note: The rhyme is exact and hard, but "son" is no longer the rhyme word.
+      - id: s3-spill
+        kind: sound
+        ru: дьяволы / закладывал
+        what: Odd lines end in three-syllable words, so the loudest stanza spills over.
+        en: bastards / pawned
+        state: lost
+    choices:
+      - for: дьяволы
+        options: [bastards, devils, sons of bitches, animals, swine, dogs]
+        picked: bastards
+        by: victor
+        why: >
+          Nobody says "you devils" in a bar now. "Sons of bitches" is too long. "Animals" and
+          "swine" are contempt from above. "Dogs" collides with the strays he just pitied.
+        serves: [s3-swear]
+      - for: штаны
+        options: [the shirt off his back, hocked his pants, pawned his trousers]
+        picked: the shirt off his back
+        by: victor
+        why: People do not pawn trousers in English. The idiom carries the meaning at once.
+        serves: [s3-pants]
+      - for: за рюмку
+        options: [for a shot, to get a shot, for just one]
+        picked: for a shot
+        by: both
+        why: >
+          "Just one" was unclear with no drink named. "To get" is filler and drifts toward an
+          injection or a chance at something.
+        serves: [s3-small-price]
+    attempts:
+      - n: 1
+        by: claude
+        text: |
+          What are you cursing for, devils?
+          Am I not my country's son?
+          There's none of us hasn't pawned
+          His trousers for just one.
+        verdict: rejected
+        serves: [s3-we, s3-habitual, s3-bathos-rhyme]
+        breaks: [s3-swear, s3-pants, s3-small-price, s3-retort]
+        why: Victor's three objections. "Devils" is not how anyone swears, nobody pawns trousers, and "just one" is unclear.
+      - n: 2
+        by: claude
+        text: |
+          What are you cursing for, bastards?
+          Or am I not my country's son?
+          Each of us here has hocked
+          His pants for a shot. Just one.
+        verdict: superseded
+        serves: [s3-swear, s3-retort, s3-small-price, s3-we]
+        why: Fixes all three. Victor preferred the shirt idiom.
+      - n: 3
+        by: both
+        text: |
+          What are you cursing for, bastards?
+          Am I my country's son or not?
+          Each of us here has pawned
+          The shirt off his back for a shot.
+        verdict: kept
+        serves: [s3-address, s3-swear, s3-retort, s3-we, s3-habitual, s3-small-price, s3-pants]
+        why: >
+          Victor's "pawned the shirt off his back". Line 2 was turned around so "not" meets
+          "shot", and "or not?" is how a man in a bar demands an answer.
+
+  # ------------------------------------------------------------------ 4
+  - n: 4
+    role: Gives up on the room and looks out the window. The heat begins.
+    ru: |
+      Мутно гляжу на окна,
+      В сердце тоска и зной.
+      Катится, в солнце измокнув,
+      Улица передо мной.
+    final: |
+      Hazy, I look through the window,
+      Heart full of longing and heat.
+      Rolling, sweating in sunlight,
+      In front of me is the street.
+    features:
+      - id: s4-bleary
+        kind: word
+        ru: мутно
+        what: Murky, bleary. A drunk's gaze.
+        en: Hazy
+        state: changed
+        note: Adds heat haze to the drunk eyes. "Bleary" would be closer.
+      - id: s4-ache
+        kind: word
+        ru: тоска
+        what: Ache without an object. The only place the pain is named, and the name means it has no cause.
+        en: longing
+        state: changed
+        note: "'Longing' implies longing for something. Kept for its sound."
+      - id: s4-heart-then-heat
+        kind: structure
+        thread: heat
+        ru: В сердце … зной
+        what: Heart first, heat last.
+        en: Heart … heat
+        state: carried
+      - id: s4-rhyme-heat-street
+        kind: sound
+        ru: зной / мной
+        what: Exact masculine rhyme on the even lines.
+        en: heat / street
+        state: carried
+      - id: s4-rolls
+        kind: image
+        ru: катится
+        what: The street itself rolls. Stated flat, with no comparison.
+        en: Rolling
+        state: carried
+      - id: s4-wet-word
+        kind: image
+        thread: heat
+        ru: в солнце измокнув
+        what: Soaked in sun. The one wet word in a dry stanza.
+        en: sweating in sunlight
+        state: changed
+        note: Victor's find. "Sun-soaked" is a dead phrase in English. Sweat keeps the wetness and ties it to the body.
+      - id: s4-weak-beat
+        kind: sound
+        ru: передо
+        what: The middle beat of line 4 falls on a preposition, so the line goes slack.
+        en: is
+        state: carried
+      - id: s4-attack
+        kind: sound
+        ru: Мутно, В сердце, Катится, Улица
+        what: All four lines open on a stress.
+        en: Hazy, Heart, Rolling, In front
+        state: changed
+        note: Line 4 opens on an unstressed "In".
+      - id: s4-odd-rhyme
+        kind: sound
+        ru: окна / измокнув
+        what: A slant rhyme on the odd lines.
+        en: window / sunlight
+        state: lost
+    choices:
+      - for: тоска
+        options: [longing, ache]
+        picked: longing
+        by: victor
+        why: "'Longing and heat' sounds better. 'Ache' is closer in sense."
+        breaks: [s4-ache]
+      - for: катится
+        options: [Rolling, Swinging]
+        picked: Rolling
+        by: claude
+        why: The street slides past a man who cannot hold his gaze still. "Swinging" is a pendulum.
+        serves: [s4-rolls]
+    attempts:
+      - n: 1
+        by: victor
+        text: |
+          Hazy through window I look
+          Longing and heat in my heart
+          Swinging like sweating sun
+          In front of me is the street
+        verdict: superseded
+        serves: [s4-wet-word, s4-weak-beat]
+        breaks: [s4-rolls, s4-rhyme-heat-street, s4-heart-then-heat]
+        why: >
+          "Sweating" and the last line are right as written. "Like" makes a simile he does not
+          make, and "heart" at the end of line 2 cannot meet "street".
+      - n: 2
+        by: both
+        text: |
+          Hazy, I look through the window,
+          Heart full of longing and heat.
+          Rolling, sweating in sunlight,
+          In front of me is the street.
+        verdict: kept
+        serves: [s4-heart-then-heat, s4-rhyme-heat-street, s4-rolls, s4-wet-word, s4-weak-beat]
+        why: Victor's words reordered. "Heat" moved to the line end, where it rhymes and where the Russian has it.
+
+  # ------------------------------------------------------------------ 5
+  - n: 5
+    role: The boy. The one happy figure, because he has not looked inside himself yet.
+    ru: |
+      А на улице мальчик сопливый.
+      Воздух поджарен и сух.
+      Мальчик такой счастливый
+      И ковыряет в носу.
+    final: |
+      In the street there's a kid, nose drippy.
+      The air is fried dry.
+      The kid is so happy,
+      And picking his nose.
+    features:
+      - id: s5-twins
+        kind: sound
+        ru: сопливый / счастливый
+        what: >
+          Near-identical words at the ends of lines 1 and 3, one consonant apart before the
+          stressed vowel. Snotty and happy sound like the same thing.
+        en: drippy / happy
+        state: changed
+        note: Same shape with the vowel shifted. A looser twin than the Russian pair.
+      - id: s5-snotty
+        kind: word
+        thread: soul
+        ru: сопливый
+        what: Small, bodily, dismissive but fond, wet, and it plants the nose two lines early.
+        en: nose drippy
+        state: changed
+        note: Keeps the wet and the nose. "Snot" as a word and the smallness it implies are gone.
+      - id: s5-adjective-after
+        kind: grammar
+        ru: мальчик сопливый
+        what: The adjective follows the noun.
+        en: a kid, nose drippy
+        state: carried
+      - id: s5-run-in
+        kind: sound
+        ru: А на
+        what: Two light syllables before the first beat. The smoothest line in the poem.
+        en: In the
+        state: carried
+      - id: s5-and
+        kind: grammar
+        ru: А
+        what: A contrastive "and" marking the turn from him to the boy.
+        en: (stanza break)
+        state: lost
+      - id: s5-fried-dry
+        kind: image
+        thread: heat
+        ru: поджарен и сух
+        what: The driest line in the poem, right after the one wet word.
+        en: fried dry
+        state: carried
+      - id: s5-boy-twice
+        kind: structure
+        ru: мальчик … Мальчик
+        what: The noun is repeated in lines 1 and 3.
+        en: kid … kid
+        state: carried
+      - id: s5-happy-not-joy
+        kind: word
+        thread: joy
+        ru: счастливый
+        what: A different word from радость in stanza 1. The link is in sense, not in the word.
+        en: happy
+        state: carried
+      - id: s5-lucky
+        kind: word
+        ru: счастливый
+        what: Also means lucky.
+        en: happy
+        state: lost
+      - id: s5-weak-and
+        kind: sound
+        ru: И
+        what: Line 4 opens on a weak beat and has two real stresses.
+        en: And
+        state: carried
+      - id: s5-loose-rhyme
+        kind: sound
+        ru: сух / носу
+        what: The loosest even-line rhyme in the poem.
+        en: dry / nose
+        state: lost
+        note: No rhyme at all. The drippy/happy pair holds the stanza together instead.
+    choices:
+      - for: мальчик
+        options: [kid, boy, brat, urchin]
+        picked: kid
+        by: claude
+        why: Smaller and more offhand than "boy". Closer to how he is being looked at.
+        serves: [s5-boy-twice]
+      - for: сопливый / счастливый
+        options:
+          - drippy / happy
+          - runny / sunny
+          - snotty / sunny
+          - sniffling / grinning
+          - sniffly / smiley
+          - mucky / lucky
+          - snot-nosed … full of joy
+          - snot-nosed kid … happy kid
+        picked: drippy / happy
+        by: both
+        why: >
+          The only pair that adds nothing. "Sunny" links the boy to the sun of stanza 4.
+          "Grinning" and "smiley" invent a visible smile. "Mucky" loses the nose. "Joy" reuses
+          the word from stanza 1. Repeating "kid" does not make the two adjectives sound alike.
+        serves: [s5-twins, s5-happy-not-joy]
+        breaks: [s5-snotty]
+      - for: opening "And"
+        options: [And there in the street, In the street]
+        picked: In the street
+        by: victor
+        why: The stanza break already makes the turn. "In the" supplies the two light syllables.
+        serves: [s5-run-in]
+        breaks: [s5-and]
+    attempts:
+      - n: 1
+        by: claude
+        text: |
+          In the street there's a snot-nosed kid.
+          The air is fried dry to the bone.
+          The kid is full of joy
+          And goes on picking his nose.
+        verdict: rejected
+        serves: [s5-run-in, s5-boy-twice]
+        breaks: [s5-twins, s5-happy-not-joy, s5-fried-dry]
+        why: >
+          "To the bone" and "goes on" are padding. "Joy" wires this stanza to stanza 1 more
+          tightly than the original does.
+      - n: 2
+        by: victor
+        text: |
+          In the street there's a snot-nosed kid.
+          The air is fried dry
+          The boy is счастливый
+          And picking his nose
+        verdict: superseded
+        serves: [s5-fried-dry, s5-weak-and, s5-run-in]
+        why: The cuts are right. The key word was left open on purpose.
+      - n: 3
+        by: claude
+        text: |
+          In the street there's a snot-nosed kid.
+          The air is fried dry.
+          Such a happy kid,
+          And picking his nose.
+        verdict: rejected
+        serves: [s5-boy-twice, s5-happy-not-joy]
+        breaks: [s5-twins]
+        why: >
+          Claude had called the Russian rhyme cheap because both words share a suffix. Victor's
+          correction: to the ear the two words are almost one. Repeating "kid" does not do that.
+      - n: 4
+        by: claude
+        text: |
+          In the street there's a kid, nose runny.
+          The air is fried dry.
+          The kid is so sunny,
+          And picking his nose.
+        verdict: rejected
+        serves: [s5-twins]
+        breaks: [s5-snotty]
+        why: The closest sound match, but "sunny" makes the boy a creature of the heat. That link is not in the original.
+      - n: 5
+        by: both
+        text: |
+          In the street there's a kid, nose drippy.
+          The air is fried dry.
+          The kid is so happy,
+          And picking his nose.
+        verdict: kept
+        serves: [s5-twins, s5-adjective-after, s5-run-in, s5-fried-dry, s5-boy-twice, s5-happy-not-joy, s5-weak-and]
+        why: >
+          Nothing reaches outside the stanza. "A kid, nose drippy" is the grammatical form of
+          Victor's "nose drippy kid" and keeps the adjective at the line end.
+
+  # ------------------------------------------------------------------ 6
+  - n: 6
+    role: The one piece of advice in the poem, and the one open act of tenderness.
+    ru: |
+      Ковыряй, ковыряй, мой милый,
+      Суй туда палец весь,
+      Только вот с эфтой силой
+      В душу свою не лезь.
+    final: |
+      Pick away, pick away, my dear,
+      Shove in your finger whole,
+      Just don't you go that hard
+      Digging in your own soul.
+    features:
+      - id: s6-pick-again
+        kind: structure
+        thread: soul
+        ru: ковыряет → Ковыряй, ковыряй
+        what: Picks up the verb from the end of stanza 5.
+        en: picking → Pick away, pick away
+        state: carried
+      - id: s6-endearment
+        kind: register
+        ru: мой милый
+        what: The only endearment in the poem, and it goes to a stranger's child.
+        en: my dear
+        state: carried
+        note: Slightly more genteel than the rest of the voice. Left as is.
+      - id: s6-shove-rhythm
+        kind: sound
+        ru: Суй туда палец весь
+        what: Six syllables, beats on the first, fourth and sixth.
+        en: Shove in your finger whole
+        state: carried
+      - id: s6-nose-to-soul
+        kind: image
+        thread: soul
+        ru: с эфтой силой … в душу … не лезь
+        what: The same finger and the same force are carried from the nose to the soul. The soul becomes an opening.
+        en: that hard … digging in your own soul
+        state: carried
+      - id: s6-dialect
+        kind: register
+        ru: эфтой
+        what: >
+          A dialect form of "этой". Dahl marks the family as Ryazan and Tambov, his home
+          region. The only dialect word in the poem, at its most tender moment.
+        en: don't you go
+        state: moved
+        note: From a pointing word to the grammar of the warning.
+        source: https://www.culture.ru/lectures/dictionaries/57424/evtot
+      - id: s6-only
+        kind: word
+        ru: Только вот
+        what: "'Only, mind you.'"
+        en: Just
+        state: carried
+      - id: s6-force
+        kind: word
+        ru: силой
+        what: Force, strength.
+        en: that hard
+        state: changed
+      - id: s6-your-own
+        kind: word
+        ru: свою
+        what: Your own.
+        en: your own
+        state: carried
+      - id: s6-rhyme-whole-soul
+        kind: sound
+        ru: весь / лезь
+        what: Exact masculine rhyme.
+        en: whole / soul
+        state: carried
+    choices:
+      - for: Суй туда палец весь
+        options:
+          - Shove in your finger whole
+          - Shove up the finger whole
+          - Shove the finger up there whole
+        picked: Shove in your finger whole
+        by: both
+        why: >
+          Victor's word order matches the Russian line beat for beat. "The finger" is the
+          obscene gesture in English, and "shove up" pulls toward a vulgar idiom. "In" is the
+          literal sense of туда.
+        serves: [s6-shove-rhythm]
+      - for: эфтой
+        options:
+          - don't you go
+          - that there
+          - a-digging
+          - with all them muscles
+          - Your soul, though, leave alone
+        picked: don't you go
+        by: victor
+        why: >
+          "That there" has become a caricature and is awkward with an abstract noun. The
+          Appalachian and New York options each relocate him. "Don't you go" is homely and
+          belongs to no one place.
+        serves: [s6-dialect]
+      - for: силой
+        options: [that hard, with that there force, with that there muscle]
+        picked: that hard
+        by: claude
+        why: Plain speech for "with this force", and "that" still points at what the boy is doing.
+        breaks: [s6-force]
+    attempts:
+      - n: 1
+        by: claude
+        text: |
+          Pick away, pick away, my dear,
+          Shove the finger up there whole,
+          Just don't, with that there muscle,
+          Go digging in your soul.
+        verdict: superseded
+        serves: [s6-pick-again, s6-rhyme-whole-soul, s6-nose-to-soul]
+        breaks: [s6-shove-rhythm, s6-your-own]
+        why: The frame held. Line 2 was a syllable long, and "that there muscle" did not sound like anyone.
+      - n: 2
+        by: both
+        text: |
+          Pick away, pick away, my dear,
+          Shove in your finger whole,
+          Just don't, with that there force,
+          Go digging in your soul.
+        verdict: rejected
+        serves: [s6-shove-rhythm, s6-force]
+        breaks: [s6-dialect]
+        why: Victor's objection. "That there" does not carry the rural, imperfect, endearing note.
+      - n: 3
+        by: both
+        text: |
+          Pick away, pick away, my dear,
+          Shove in your finger whole,
+          Just don't you go that hard
+          Digging in your own soul.
+        verdict: kept
+        serves: [s6-pick-again, s6-endearment, s6-shove-rhythm, s6-nose-to-soul, s6-dialect, s6-only, s6-your-own, s6-rhyme-whole-soul]
+        why: >
+          The dialect marker moves into "don't you go". "Your own" restores свою and puts two
+          stresses at the end, so the warning lands heavily.
+
+  # ------------------------------------------------------------------ 7
+  - n: 7
+    role: Alone with the bottles. What the drinking is for.
+    ru: |
+      Я уж готов… Я робкий…
+      Глянь на бутылок рать!
+      Я собираю пробки —
+      Душу мою затыкать.
+    final: |
+      I am gone… I am timid…
+      Look at the bottles in a line!
+      I am collecting the corks
+      To plug this soul of mine.
+    features:
+      - id: s7-gone
+        kind: word
+        ru: готов
+        what: Said of a drunk, it means he has had it. Both drunk and finished.
+        en: gone
+        state: carried
+      - id: s7-already
+        kind: word
+        ru: уж
+        what: "'Already', a light particle."
+        en: (dropped)
+        state: lost
+      - id: s7-timid
+        kind: word
+        ru: робкий
+        what: A flat confession. Closer to fearful than bashful.
+        en: timid
+        state: carried
+      - id: s7-three-i
+        kind: structure
+        ru: Я … Я … Я
+        what: "'I' three times."
+        en: I am … I am … I am
+        state: carried
+        note: Uncontracted, which also slows him down the way a drunk speaks carefully.
+      - id: s7-host
+        kind: register
+        thread: high
+        ru: рать
+        what: A grand word for a great many. The army sense is underneath, not on the surface.
+        en: in a line
+        state: lost
+        note: Arrangement survives. The multitude and the mock-poetry do not.
+      - id: s7-empties
+        kind: image
+        thread: low
+        ru: бутылок
+        what: He does not say they are empty. The reader works it out.
+        en: bottles
+        state: carried
+      - id: s7-plug
+        kind: image
+        thread: soul
+        ru: Душу мою затыкать
+        what: He plugs the soul itself, the way a cork closes a bottle. Not holes in it.
+        en: To plug this soul of mine
+        state: carried
+      - id: s7-mine
+        kind: word
+        ru: мою
+        what: "'Mine', answering свою in stanza 6."
+        en: of mine
+        state: carried
+      - id: s7-rhyme-line-mine
+        kind: sound
+        ru: рать / затыкать
+        what: Exact masculine rhyme to close the poem.
+        en: line / mine
+        state: carried
+    choices:
+      - for: готов
+        options: [gone, ready, toast, wasted, done]
+        picked: gone
+        by: both
+        why: "'Ready' is the dictionary sense and only means prepared."
+        serves: [s7-gone]
+      - for: робкий
+        options: [timid, shy]
+        picked: timid
+        by: both
+        why: Closer to fearful, and he says it facing a host of bottles.
+        serves: [s7-timid]
+      - for: рать
+        options: [in a line, in line, in rows, on patrol, a host, full row]
+        picked: in a line
+        by: victor
+        why: >
+          Victor's reading: it means many, in rows, not soldiers, so "patrol" is out. "Host" is
+          the literal twin but will not rhyme. "In line" means queueing, so "in a line".
+        breaks: [s7-host]
+      - for: затыкать
+        options: [plug, patch]
+        picked: plug
+        by: claude
+        why: >
+          To stop up an opening. "Patch" is to mend a tear, a different verb in Russian, and
+          you cannot patch anything with a cork.
+        serves: [s7-plug]
+      - for: бутылок
+        options: [bottles, empties]
+        picked: bottles
+        by: victor
+        why: If he is gone and timid, the bottles are empty. No need to say it.
+        serves: [s7-empties]
+    attempts:
+      - n: 1
+        by: victor
+        text: |
+          I'm ready... I'm shy...
+          Look bottles full row
+          I'm collecting the corks
+          Plugging the holes in my soul
+        verdict: superseded
+        breaks: [s7-gone, s7-plug]
+        why: Line 3 is right as written. "Ready" is the wrong sense, and "holes" makes it a leaky soul.
+      - n: 2
+        by: claude
+        text: |
+          I'm already gone… I'm timid…
+          Look at the bottles on patrol!
+          I'm collecting the corks
+          To plug up my own soul.
+        verdict: rejected
+        serves: [s7-gone, s7-timid, s7-plug]
+        breaks: [s7-host]
+        why: Claude read рать as an army. Victor's correction is that here it means a great many.
+      - n: 3
+        by: claude
+        text: |
+          I'm already gone… I'm timid…
+          Look at the bottles in rows!
+          I'm collecting the corks
+          To plug my own soul closed.
+        verdict: superseded
+        serves: [s7-gone, s7-timid, s7-plug]
+        why: A near rhyme only.
+      - n: 4
+        by: victor
+        text: |
+          I am gone... I am timid...
+          Look at the bottles in line
+          I am collecting the corks
+          To patch this soul of mine
+        verdict: superseded
+        serves: [s7-three-i, s7-mine, s7-rhyme-line-mine]
+        breaks: [s7-plug]
+        why: Exact rhyme and "I am" three times. "Patch" is mending, and "in line" is a queue.
+      - n: 5
+        by: both
+        text: |
+          I am gone… I am timid…
+          Look at the bottles in a line!
+          I am collecting the corks
+          To plug this soul of mine.
+        verdict: kept
+        serves: [s7-gone, s7-timid, s7-three-i, s7-empties, s7-plug, s7-mine, s7-rhyme-line-mine]
+        why: Victor's stanza with two words changed.
+
+# Things the English does that the Russian does not. Recorded so they are not mistaken for fidelity.
+additions:
+  - what: A long "o" runs through home, hole, nose, whole and soul.
+    where: [2, 5, 6]
+    note: It ties the tavern to the soul by sound. Accepted knowingly when "drinking hole" was chosen.
+  - what: "'Whole' sounds like 'hole', so the rhyme hints that the soul is an opening."
+    where: [6]
+    note: Yesenin gets there through logic, the same finger and the same force.
+  - what: "'Shirt' and 'shot' alliterate."
+    where: [3]
+  - what: "'Hazy' also suggests heat haze."
+    where: [4]
+
+open:
+  - "'My dear' may be a shade too polished beside 'don't you go'. 'Sonny' or 'kiddo' were the alternatives."

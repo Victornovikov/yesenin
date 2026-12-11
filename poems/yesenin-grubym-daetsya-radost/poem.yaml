@@ -1,0 +1,40 @@
+slug: yesenin-grubym-daetsya-radost
+title_ru: Грубым дается радость…
+title_en: Joy is given to the rough
+author: Sergei Yesenin
+author_ru: Сергей Есенин
+author_years: 1895–1925
+dated: 1923
+cycle: Москва кабацкая
+
+rights:
+  original: Public domain. The author died in 1925.
+  translation: Victor Novikov. MIT, per the repository LICENSE.
+
+translation:
+  language: en
+  translator: Victor Novikov
+  working_partner: Claude (Anthropic)
+  made: 2026-12-04 to 2026-12-05
+  status: complete, all seven stanzas locked
+
+form:
+  ru: >
+    Three-beat dolnik, quatrains. Odd lines mostly end unstressed with loose rhymes;
+    even lines end stressed with exact rhymes. Most lines open on a stress.
+  en: >
+    Three-beat accentual lines, quatrains. Even lines rhyme, exactly or by slant;
+    odd lines are free except in stanza 5.
+
+to_verify:
+  - First publication details and the poem's place in the cycle.
+  - Whether "эфтот" was also general uneducated speech beyond Ryazan and Tambov, as recalled from 19th-century fiction.
+
+files:
+  original: original.ru.txt
+  original_marked: original.marked.ru.md
+  gloss: gloss.en.txt
+  translation: translation.en.txt
+  translation_marked: translation.marked.en.md
+  path: path.yaml
+  reading: reading.md
