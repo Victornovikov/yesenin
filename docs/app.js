@@ -264,11 +264,12 @@
     view.step = n;
     var entry = features[view.feature];
     if (entry && !(layers().anchors && featureVisible(entry.f))) { view.feature = null; }
-    if (history.replaceState) { history.replaceState(null, '', '#' + n); }
     render();
+    // Sandboxed previews refuse history changes. The step has already rendered, so ignore that.
+    try { history.replaceState(null, '', '#' + n); } catch (e) { /* no address bar to update */ }
   }
 
-  function selectFeature(id, focusStepper) {
+  function selectFeature(id) {
     view.feature = view.feature === id ? null : id;
     render();
     var card = document.getElementById('card');
