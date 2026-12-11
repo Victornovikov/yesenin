@@ -21,6 +21,8 @@ poems/
 
 Adding a poem means adding a folder.
 
+The site lives in `docs/` and is plain HTML, CSS and JavaScript with no framework. `tools/` holds the two scripts that go with it.
+
 ## Markup
 
 The marked files use two marks and nothing else.
@@ -36,7 +38,7 @@ Thread ids are defined at the top of each poem's `path.yaml`.
 
 `path.yaml` holds three things for each stanza.
 
-**Features** are named, specific things the original does: a rhyme pair, an echo, an idiom, a shift of register, a beat pattern. Each feature records its English counterpart and one of four states.
+**Features** are named, specific things the original does: a rhyme pair, an echo, an idiom, a shift of register, a beat pattern. Each feature has a short plain-English `name`, records its English counterpart, and carries one of four states.
 
 | State | Meaning |
 |---|---|
@@ -62,6 +64,17 @@ The file also keeps a list of `additions`: things the English does that the Russ
 5. Attempts and reasons
 6. Final English
 7. The English with the same layers, linked back to the Russian, each feature marked carried, moved, changed or lost
+
+## Building the site
+
+```
+python3 tools/check.py poems/yesenin-grubym-daetsya-radost
+python3 tools/build.py poems/yesenin-grubym-daetsya-radost
+```
+
+`check.py` confirms that every reason in `path.yaml` points at a real feature and that the marked texts match the clean ones. `build.py` compiles the folder into `docs/data/<slug>.js`, which the page reads. Both need PyYAML. The compiled file is committed, so GitHub Pages can serve `docs/` as it is.
+
+`build.py` places each feature in the text by looking for the words in its `ru` and `en` fields, so those fields should quote the poem where they can.
 
 ## Rights
 

@@ -1,6 +1,6 @@
 # The path from the Russian to the English, stanza by stanza.
 #
-# features  what the original does, each with its English counterpart and a state
+# features  what the original does, each with a short name, its English counterpart and a state
 # choices   word-level forks: the options weighed and why one won
 # attempts  whole-stanza versions in the order they were written
 #
@@ -76,18 +76,21 @@ stanzas:
       No one I'm sorry for.
     features:
       - id: s1-given
+        name: Fate hands it out
         kind: grammar
         ru: дается
         what: Impersonal passive. Fate hands joy and sorrow out; nobody does anything.
         en: is given / given
         state: carried
       - id: s1-rough-tender
+        name: Rough against tender
         kind: word
         ru: грубым / нежным
         what: A pair that works as texture, thick skin against thin skin.
         en: rough / tender
         state: carried
       - id: s1-rhyme-sorrow-pity
+        name: Sorrow rhymes with pity
         kind: sound
         thread: pity
         ru: печаль / жаль
@@ -96,12 +99,14 @@ stanzas:
         state: changed
         note: An end rhyme became an echo between two parallel phrases.
       - id: s1-three-beats
+        name: Three beats a line
         kind: sound
         ru: three stresses per line
         what: Three-beat dolnik with loose gaps of one or two syllables.
         en: three stresses per line
         state: carried
       - id: s1-attack
+        name: Lines open on a stress
         kind: sound
         ru: Грубым, Нежным, Мне, Мне
         what: Every line opens on a stressed syllable, blunt.
@@ -109,6 +114,7 @@ stanzas:
         state: carried
         note: "'There' is a light beat, as 'Мне' is."
       - id: s1-hard-close
+        name: Hard final syllable
         kind: sound
         ru: жаль
         what: The stanza ends on a stressed monosyllable.
@@ -116,6 +122,7 @@ stanzas:
         state: changed
         note: The English closes on a light beat, softer than the Russian.
       - id: s1-emotion-last
+        name: Emotion ends the line
         kind: structure
         ru: радость, печаль at the line ends
         what: People first, emotion last, so the emotions hold the rhyme positions.
@@ -123,6 +130,7 @@ stanzas:
         state: changed
         note: Inverted. The two kinds of people now hold the line ends.
       - id: s1-love-overtone
+        name: Pity that also means love
         kind: word
         thread: pity
         ru: жаль
@@ -218,6 +226,7 @@ stanzas:
       Into a drinking hole.
     features:
       - id: s2-hinge
+        name: Opens on the denied word
         kind: structure
         thread: pity
         ru: не жаль → Жаль, Жалко
@@ -225,18 +234,21 @@ stanzas:
         en: sorry for → Sorry for, Sorry for
         state: carried
       - id: s2-a-little
+        name: Understatement
         kind: word
         ru: немного
         what: Understatement. It is what makes the self-pity believable.
         en: a little
         state: carried
       - id: s2-homeless
+        name: Homeless, literally
         kind: word
         ru: бездомных
         what: Literally "homeless".
         en: with no home
         state: carried
       - id: s2-rhyme-dogs-tavern
+        name: Dogs rhyme with tavern
         kind: sound
         ru: собак / кабак
         what: The only exact rhyme in the stanza, hard and masculine. It files him with the strays.
@@ -244,6 +256,7 @@ stanzas:
         state: changed
         note: Two stressed monosyllables on the same vowel, a slant rhyme. Softer than the original's slap.
       - id: s2-straight-road
+        name: The straight road
         kind: idiom
         thread: high
         ru: прямая дорога
@@ -251,12 +264,14 @@ stanzas:
         en: This straight road
         state: carried
       - id: s2-led
+        name: The road does the leading
         kind: grammar
         ru: привела
         what: The road led him. He did nothing.
         en: has led me
         state: carried
       - id: s2-tavern
+        name: A low word for the bar
         kind: register
         thread: low
         ru: кабак
@@ -265,6 +280,7 @@ stanzas:
         state: changed
         note: "'Hole' keeps the lowness. Slightly jokey where кабак is flat."
       - id: s2-into
+        name: Led into
         kind: grammar
         ru: в кабак
         what: Led into, with a weak opening syllable on the line.
@@ -365,12 +381,14 @@ stanzas:
       The shirt off his back for a shot.
     features:
       - id: s3-address
+        name: Speaks to the room
         kind: structure
         ru: вы
         what: The only stanza spoken to the room, and the only one with questions.
         en: you
         state: carried
       - id: s3-swear
+        name: The swear word
         kind: register
         ru: дьяволы
         what: Mid-strength abuse between equals, with some rough affection in it.
@@ -378,6 +396,7 @@ stanzas:
         state: changed
         note: The modern equivalent in function. The literal word reads as a joke in an English bar.
       - id: s3-retort
+        name: Answering a charge
         kind: grammar
         ru: Иль
         what: "'Or' at the head of line 2 makes it an answer to a charge we do not hear."
@@ -385,18 +404,21 @@ stanzas:
         state: moved
         note: From the start of the line to a tag at the end.
       - id: s3-we
+        name: The only "we"
         kind: grammar
         ru: каждый из нас
         what: The only first-person plural in the poem.
         en: Each of us here
         state: carried
       - id: s3-habitual
+        name: A shared record
         kind: grammar
         ru: закладывал
         what: Habitual past. A shared record, not tonight's event.
         en: has pawned
         state: carried
       - id: s3-small-price
+        name: One small glass
         kind: word
         thread: low
         ru: за рюмку
@@ -404,6 +426,7 @@ stanzas:
         en: for a shot
         state: carried
       - id: s3-pants
+        name: Pawned pants
         kind: idiom
         thread: low
         ru: штаны
@@ -412,6 +435,7 @@ stanzas:
         state: changed
         note: The ready-made English idiom. A shirt is more dignified than pants, so the line is less comic.
       - id: s3-bathos-rhyme
+        name: Country rhymes with pants
         kind: sound
         thread: high
         ru: страны / штаны
@@ -420,6 +444,7 @@ stanzas:
         state: changed
         note: The rhyme is exact and hard, but "son" is no longer the rhyme word.
       - id: s3-spill
+        name: Lines that spill over
         kind: sound
         ru: дьяволы / закладывал
         what: Odd lines end in three-syllable words, so the loudest stanza spills over.
@@ -498,6 +523,7 @@ stanzas:
       In front of me is the street.
     features:
       - id: s4-bleary
+        name: Bleary gaze
         kind: word
         ru: мутно
         what: Murky, bleary. A drunk's gaze.
@@ -505,6 +531,7 @@ stanzas:
         state: changed
         note: Adds heat haze to the drunk eyes. "Bleary" would be closer.
       - id: s4-ache
+        name: Ache without an object
         kind: word
         ru: тоска
         what: Ache without an object. The only place the pain is named, and the name means it has no cause.
@@ -512,6 +539,7 @@ stanzas:
         state: changed
         note: "'Longing' implies longing for something. Kept for its sound."
       - id: s4-heart-then-heat
+        name: Heart first, heat last
         kind: structure
         thread: heat
         ru: В сердце … зной
@@ -519,18 +547,21 @@ stanzas:
         en: Heart … heat
         state: carried
       - id: s4-rhyme-heat-street
+        name: Exact rhyme
         kind: sound
         ru: зной / мной
         what: Exact masculine rhyme on the even lines.
         en: heat / street
         state: carried
       - id: s4-rolls
+        name: The street rolls
         kind: image
         ru: катится
         what: The street itself rolls. Stated flat, with no comparison.
         en: Rolling
         state: carried
       - id: s4-wet-word
+        name: The one wet word
         kind: image
         thread: heat
         ru: в солнце измокнув
@@ -539,12 +570,14 @@ stanzas:
         state: changed
         note: Victor's find. "Sun-soaked" is a dead phrase in English. Sweat keeps the wetness and ties it to the body.
       - id: s4-weak-beat
+        name: A slack middle beat
         kind: sound
         ru: передо
         what: The middle beat of line 4 falls on a preposition, so the line goes slack.
         en: is
         state: carried
       - id: s4-attack
+        name: Lines open on a stress
         kind: sound
         ru: Мутно, В сердце, Катится, Улица
         what: All four lines open on a stress.
@@ -552,6 +585,7 @@ stanzas:
         state: changed
         note: Line 4 opens on an unstressed "In".
       - id: s4-odd-rhyme
+        name: Slant rhyme on odd lines
         kind: sound
         ru: окна / измокнув
         what: A slant rhyme on the odd lines.
@@ -610,6 +644,7 @@ stanzas:
       And picking his nose.
     features:
       - id: s5-twins
+        name: Twin adjectives
         kind: sound
         ru: сопливый / счастливый
         what: >
@@ -619,6 +654,7 @@ stanzas:
         state: changed
         note: Same shape with the vowel shifted. A looser twin than the Russian pair.
       - id: s5-snotty
+        name: Snot-nosed
         kind: word
         thread: soul
         ru: сопливый
@@ -627,24 +663,28 @@ stanzas:
         state: changed
         note: Keeps the wet and the nose. "Snot" as a word and the smallness it implies are gone.
       - id: s5-adjective-after
+        name: Adjective after the noun
         kind: grammar
         ru: мальчик сопливый
         what: The adjective follows the noun.
         en: a kid, nose drippy
         state: carried
       - id: s5-run-in
+        name: Two light syllables first
         kind: sound
         ru: А на
         what: Two light syllables before the first beat. The smoothest line in the poem.
         en: In the
         state: carried
       - id: s5-and
+        name: The turning "and"
         kind: grammar
         ru: А
         what: A contrastive "and" marking the turn from him to the boy.
         en: (stanza break)
         state: lost
       - id: s5-fried-dry
+        name: Fried and dry
         kind: image
         thread: heat
         ru: поджарен и сух
@@ -652,12 +692,14 @@ stanzas:
         en: fried dry
         state: carried
       - id: s5-boy-twice
+        name: The boy, twice
         kind: structure
         ru: мальчик … Мальчик
         what: The noun is repeated in lines 1 and 3.
         en: kid … kid
         state: carried
       - id: s5-happy-not-joy
+        name: Happy, not joy
         kind: word
         thread: joy
         ru: счастливый
@@ -665,18 +707,21 @@ stanzas:
         en: happy
         state: carried
       - id: s5-lucky
+        name: Happy also means lucky
         kind: word
         ru: счастливый
         what: Also means lucky.
         en: happy
         state: lost
       - id: s5-weak-and
+        name: A weak opening beat
         kind: sound
         ru: И
         what: Line 4 opens on a weak beat and has two real stresses.
         en: And
         state: carried
       - id: s5-loose-rhyme
+        name: The loosest rhyme
         kind: sound
         ru: сух / носу
         what: The loosest even-line rhyme in the poem.
@@ -791,6 +836,7 @@ stanzas:
       Digging in your own soul.
     features:
       - id: s6-pick-again
+        name: Picks up the verb
         kind: structure
         thread: soul
         ru: ковыряет → Ковыряй, ковыряй
@@ -798,6 +844,7 @@ stanzas:
         en: picking → Pick away, pick away
         state: carried
       - id: s6-endearment
+        name: The only endearment
         kind: register
         ru: мой милый
         what: The only endearment in the poem, and it goes to a stranger's child.
@@ -805,12 +852,14 @@ stanzas:
         state: carried
         note: Slightly more genteel than the rest of the voice. Left as is.
       - id: s6-shove-rhythm
+        name: Six syllables, three beats
         kind: sound
         ru: Суй туда палец весь
         what: Six syllables, beats on the first, fourth and sixth.
         en: Shove in your finger whole
         state: carried
       - id: s6-nose-to-soul
+        name: From nose to soul
         kind: image
         thread: soul
         ru: с эфтой силой … в душу … не лезь
@@ -818,6 +867,7 @@ stanzas:
         en: that hard … digging in your own soul
         state: carried
       - id: s6-dialect
+        name: A village word
         kind: register
         ru: эфтой
         what: >
@@ -828,24 +878,28 @@ stanzas:
         note: From a pointing word to the grammar of the warning.
         source: https://www.culture.ru/lectures/dictionaries/57424/evtot
       - id: s6-only
+        name: '"Only, mind you"'
         kind: word
         ru: Только вот
         what: "'Only, mind you.'"
         en: Just
         state: carried
       - id: s6-force
+        name: Force
         kind: word
         ru: силой
         what: Force, strength.
         en: that hard
         state: changed
       - id: s6-your-own
+        name: Your own
         kind: word
         ru: свою
         what: Your own.
         en: your own
         state: carried
       - id: s6-rhyme-whole-soul
+        name: Exact rhyme
         kind: sound
         ru: весь / лезь
         what: Exact masculine rhyme.
@@ -935,24 +989,28 @@ stanzas:
       To plug this soul of mine.
     features:
       - id: s7-gone
+        name: Drunk and finished
         kind: word
         ru: готов
         what: Said of a drunk, it means he has had it. Both drunk and finished.
         en: gone
         state: carried
       - id: s7-already
+        name: Already
         kind: word
         ru: уж
         what: "'Already', a light particle."
         en: (dropped)
         state: lost
       - id: s7-timid
+        name: A flat confession
         kind: word
         ru: робкий
         what: A flat confession. Closer to fearful than bashful.
         en: timid
         state: carried
       - id: s7-three-i
+        name: '"I" three times'
         kind: structure
         ru: Я … Я … Я
         what: "'I' three times."
@@ -960,6 +1018,7 @@ stanzas:
         state: carried
         note: Uncontracted, which also slows him down the way a drunk speaks carefully.
       - id: s7-host
+        name: A grand word for many
         kind: register
         thread: high
         ru: рать
@@ -968,6 +1027,7 @@ stanzas:
         state: lost
         note: Arrangement survives. The multitude and the mock-poetry do not.
       - id: s7-empties
+        name: Empty, unsaid
         kind: image
         thread: low
         ru: бутылок
@@ -975,6 +1035,7 @@ stanzas:
         en: bottles
         state: carried
       - id: s7-plug
+        name: Plugging the soul itself
         kind: image
         thread: soul
         ru: Душу мою затыкать
@@ -982,12 +1043,14 @@ stanzas:
         en: To plug this soul of mine
         state: carried
       - id: s7-mine
+        name: Mine
         kind: word
         ru: мою
         what: "'Mine', answering свою in stanza 6."
         en: of mine
         state: carried
       - id: s7-rhyme-line-mine
+        name: Exact closing rhyme
         kind: sound
         ru: рать / затыкать
         what: Exact masculine rhyme to close the poem.
