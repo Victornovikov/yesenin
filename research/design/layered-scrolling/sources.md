@@ -1,0 +1,64 @@
+# Source review and reading guide
+
+13 December 2026 · [Design findings](README.md) · [Report as supplied](original.md)
+
+**What the evidence supports.** Keep ordinary scrolling available, make the important comparisons visible, and give readers explicit controls for exploring a passage. The studies below tested explainers, journalism and web tasks. The choice between a stepper and a continuous annotated poem remains open. Translatory offers a close literary precedent.
+
+Nine PDFs in [papers/](papers/) are unmodified research copies. The links beside each one identify the original host. Interactive examples, standards and the Newcastle thesis are linked online. The report preserves the wider list of leads, including restricted and unverified examples. This review concentrates on claims that affect design decisions.
+
+## Navigation and comprehension
+
+**Zhi, Ottley and Metoyer, *Linking and Layout* (2019).** Of 180 recruits, 167 contributed to the analysis. People answered questions about a story that combined text and charts. The authors report an advantage for the slideshow on a score combining response time and accuracy. The labels on the numerical means in §5.1 conflict with the direction in Figure 5 and the authors’ conclusion. Use the direction cautiously and avoid quoting the size of that advantage. Overall recall did not differ significantly by layout. Linking text and charts increased engagement. Testing a tap between two languages is an extrapolation. See §§4.4–5.3. [Local PDF](papers/zhi-2019-linking-and-layout.pdf) · [Original](https://visualdata.wustl.edu/files/linking.pdf)
+
+**McKenna et al., *Visual Narrative Flow* (2017).** The eight-person pilot split five for scrolling and three for stepping. Usability scores were 62 for stepping and 60 for scrolling. In the 240-person experiment, there was no significant difference in perceived engagement between the two controls. Only two participants reported touch devices. The authors’ seven dimensions help isolate what changes in a prototype. Keep layout, progress feedback, sequencing and content stable while comparing inputs. See §4.1 and Figure 4. [Local PDF](papers/mckenna-2017-visual-narrative-flow.pdf) · [Original](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/08/VisualNarrativeFlow-EuroVis2017.pdf)
+
+**Tjärnhage and Söderström, *The Impact of Scrollytelling on the Reading Experience of Long-Form Journalism* (2023).** The reported 58% represents seven of twelve people, ages 21–26. Three preferred the static article and two had no preference. Readers described trouble revisiting earlier sections. For poetry, test how easily someone can return to the previous stanza. See §§4.1–4.5. [Local PDF](papers/scrollytelling-2023.pdf) · [Original](https://umu.diva-portal.org/smash/get/diva2%3A1810221/FULLTEXT01.pdf)
+
+**Voinea and Murano, *A Usability and Universal Design Investigation into Scrolljacking for Web Pages*.** Twenty participants performed tasks in two prototypes. Altered scrolling reduced accuracy and satisfaction. The time difference was statistically inconclusive. A stationary stanza beside ordinary scrolling notes is a different interaction from altering wheel speed or direction. [Local PDF](papers/scrolljacking.pdf) · [Original](https://pietromurano.org/Papers/Voinea%20Murano%20Published%20Version.pdf)
+
+## What readers actually used
+
+Conlen, Kale and Heer’s *Capture & Analysis of Active Reading Behaviors for Interactive Articles on the Web* (2019) confirms the figures flagged as secondhand in the original report. The authors logged 72,248 sessions across three articles. Repeat visits count as sessions. See §§6.1–6.3. [Local PDF](papers/conlen-2019-active-reading.pdf) · [Original](https://idl.cs.washington.edu/files/2019-IdyllAnalytics-EuroVis.pdf)
+
+| Article | Sessions | Desktop median time | Mobile median time |
+| --- | ---: | ---: | ---: |
+| Beat Basics | 10,000 | 86 s | 20 s |
+| Dimensionality Reduction | 7,055 | 116 s | 40 s |
+| Guitar | 55,193 | 78 s | 41 s |
+
+In Beat Basics, 85% of desktop readers used playback. In the algorithm article, the desktop median number of interactions with a details button was zero. Among those who reached the end, 59% on desktop and 38% on mobile explored another algorithm. The purpose of the control and the population being counted both matter. A reader might happily play a voice recording and skip every draft.
+
+**Archie Tse, *Why We Are Doing Fewer Interactives* (2016).** The original slides are available. Slides 9–11 and 22 give the newsroom’s reasoning about hidden information, cross-platform cost and scroll-led storytelling. They offer editorial guidance. [Local PDF](papers/tse-2016-fewer-interactives.pdf) · [Original](https://raw.githubusercontent.com/archietse/malofiej-2016/master/tse-malofiej-2016-slides.pdf)
+
+**Gregor Aisch’s clarification (2017).** The frequently cited 15% click rate concerned a prominent button in a couple of graphics in 2015. It says little about whether people read the surrounding story. Use it as a reason to make the key loss visible before a reader opens the drafts. [In Defense of Interactive Graphics](https://www.vis4.net/blog/in-defense-of-interactive-graphics/)
+
+## Literary and editorial precedents
+
+| Question | Reference and what to inspect |
+| --- | --- |
+| How can someone explore translation without speaking the source language? | Arc’s **Translatory** lets people try choices phrase by phrase. Compare a small selection of alternatives after the finished English. The Newcastle thesis discusses the interface on pp. 77–84, figures 10–14. [Publisher](https://www.arcpublications.co.uk/blog/translatory-app-launched-268) · [Hebden, *Poetry in Digital Media*](https://theses.ncl.ac.uk/jspui/handle/10443/5900) |
+| What should a tapped phrase select? | **Yousef et al., *Translation Alignment with Ugarit* (2022)**. See figures 4–6 for one-to-one, one-to-many, many-to-one, many-to-many and unaligned tokens. A link expresses an editorial correspondence. A feature verdict records a separate judgment about its effect. [Local PDF](papers/ugarit.pdf) · [Original](https://mdpi-res.com/d_attachment/information/information-13-00065/article_deploy/information-13-00065.pdf) · [Article](https://doi.org/10.3390/info13020065) |
+| How should sound patterns overlap? | **McCurdy et al., *Poemage***. Figure 1 links sound sets, verse and relationships. The poets explored interacting patterns. Starting with a single visible thread is our hypothesis for novice readers. The project labels its downloadable binaries unsupported. [Local PDF](papers/poemage.pdf) · [Original](https://www.sci.utah.edu/~nmccurdy/Poemage/images/Poemage.pdf) · [Project](https://www.sci.utah.edu/~nmccurdy/Poemage/) |
+| When does a word-level comparison break down? | **Jänicke and Wrisley, *Visualizing Mouvance***. See p. 4 and Figure 2 on complex variants in Juxta. The case supports a legibility check. The proposed 50% word overlap cutoff has no empirical basis here. [Local PDF](papers/visualizing-mouvance.pdf) · [Original](https://imada.sdu.dk/~stjaenicke/data/papers/mouvance.pdf) |
+| How do revisions move? | **Versioning Machine** provides explicit alignment for displaced lines. **Shelley-Godwin** lets readers examine different hands and orderings. Review draft attribution separately from the line comparison. [Documentation](https://v-machine.org/documentation/) · [Frankenstein notebooks](https://shelleygodwinarchive.org/contents/frankenstein/) |
+| How can readers hear the verse? | **The Waste Land** pairs recorded performances with highlighted lines, notes and manuscript edits. The US listing describes these features. Current device behavior remains untested. [App listing](https://apps.apple.com/us/app/the-waste-land/id427434046) |
+
+## Examples to open during design
+
+- **Guided close reading.** The O’Hara piece is a reference supplied with the report and may require a subscription. Closeread documents line and span highlights in an accessible example. Try a note that connects two consecutive stanzas. [NYT Close Read](https://www.nytimes.com/interactive/2024/04/11/books/frank-ohara-having-a-coke-poem.html) · [Closeread focus effects](https://closeread.dev/guide/focus-effects.html)
+- **Reading on a phone.** Compare the decision to stack independent steps with a continuous animated explainer. Watch for lost context when moving backwards. [The Pudding](https://pudding.cool/process/responsive-scrollytelling/) · [R2D3](http://www.r2d3.us/visual-intro-to-machine-learning-part-1/) · [Distill’s research overview](https://distill.pub/2020/communicating-with-interactive-articles/)
+- **Notes beside a line.** Compare a margin note that moves inline, a pop-up and an expansion within the paragraph. Check that the selected line stays visible on a phone. [Tufte CSS](https://edwardtufte.github.io/tufte-css/) · [Gwern’s sidenote survey](https://gwern.net/sidenote) · [Nutshell](https://ncase.me/nutshell/)
+- **Reading interruptions.** Try stopping mid-scroll and selecting text while a note changes. Look for movement that delays reading or changes the reader’s intended position. [NN/g on scrolljacking](https://www.nngroup.com/articles/scrolljacking-101/) · [NN/g on animated text](https://www.nngroup.com/articles/scroll-animations/)
+- **Preservation.** Broussard and Boss surveyed 76 news apps. Nineteen lacked maintenance. Heravi and colleagues document the effects of losing a runtime such as Flash. The practical question for Yesenin is what someone can read from a saved HTML page when scripts or remote assets fail. [Survey](https://doi.org/10.1080/21670811.2018.1505437) · [Nieman Lab summary](https://www.niemanlab.org/2018/08/were-getting-closer-to-the-day-when-news-apps-and-interactives-can-be-easily-preserved-in-perpetuity/) · [Preservation review](https://doi.org/10.1080/17512786.2021.1903972)
+
+## Technical checks on the proposed example
+
+**Scroll observer.** In the report’s code, both vertical margins of `-45%` resolve against the width of the root. On an 800 × 400 landscape viewport this removes 360px at each end, leaving no useful center band. For a guided prototype, measure the available height below the stanza and above the bottom bar. Compute pixel margins from that space. Rebuild the observer after a resize or a change in stanza height. Resolve simultaneous entries to one active note, and recover the appropriate selection after rapid jumps in either direction. [Intersection Observer specification](https://w3c.github.io/IntersectionObserver/#dom-intersectionobserver-rootmargin) · [MDN guide](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
+
+**Plain HTML.** The sample includes an empty pinned element. Render each stanza in the document before enhancing it so a failed script leaves the verse beside its notes. Fragment links require matching IDs. The browser keeps fragments client-side, so server logs alone cannot count section visits. [URI fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment)
+
+**Touch and focus.** WCAG 2.2 AA criterion 2.5.8 sets a 24 × 24 CSS pixel target with exceptions including inline text and sufficient spacing. Treat 44–48px as a usability goal for primary controls. Keep focus above the fixed bar. Use native buttons for disclosures, expose `aria-expanded` and connect the controlled panel where useful. Passive scrolling should leave keyboard focus alone. [Target sizing](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [Obscured focus](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110) · [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)
+
+**Language and stress.** Preserve complete words in the underlying text, set `lang="ru"` on Russian passages, and test selection, search and speech with the same line before and after highlighting. Generic spans cannot use `aria-label` to replace the spoken word. Give genuine controls a name and provide a visible text cue wherever color carries meaning. [ARIA in HTML](https://www.w3.org/TR/html-aria/) · [Use of color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)
+
+**Animation support as of this review.** Scroll-driven animation reached Baseline in October 2026. The separate `timeline-trigger` feature still has limited availability. Firefox 162 confirms cross-document transitions for same-origin navigation, resolving one uncertainty in the report. All of these effects can be optional. Honor reduced motion and keep reading, highlighting and navigation immediate. [October platform update](https://web.dev/blog/web-platform-10-2026) · [Trigger compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/timeline-trigger) · [Firefox 162](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/162) · [Reduced motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39)
