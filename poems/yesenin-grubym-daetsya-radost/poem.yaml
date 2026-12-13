@@ -1,4 +1,5 @@
 slug: yesenin-grubym-daetsya-radost
+homepage: true
 title_ru: Грубым дается радость…
 title_en: Joy is given to the rough
 author: Sergei Yesenin
@@ -38,3 +39,4 @@ files:
   translation_marked: translation.marked.en.md
   path: path.yaml
   reading: reading.md
+  essay: essay.yaml

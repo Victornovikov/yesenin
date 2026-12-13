@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Compile a poem folder into the data file the site reads.
+"""Compile a poem folder into a static reading edition and its data.
 
     python3 tools/build.py poems/yesenin-grubym-daetsya-radost
 
 Reads the marked texts, the gloss, poem.yaml and path.yaml, and writes
-docs/data/<slug>.js, which sets window.POEM. Requires PyYAML.
+docs/data/<slug>.js. An essay also produces docs/index.html. Requires PyYAML.
 
 Each line of verse becomes a list of runs:
     t   text
@@ -81,6 +81,28 @@ def find(fragment, text):
     return [(m.start(), m.end()) for m in re.finditer(pattern, text, flags)]
 
 
+def explicit_anchors(entries, lines):
+    """Resolve [line, exact phrase, occurrence] triples to zero-based ranges."""
+    if not isinstance(entries, list):
+        raise ValueError("expected a list of anchors")
+    for entry in entries:
+        if not isinstance(entry, list) or len(entry) != 3:
+            raise ValueError(f"expected [line, phrase, occurrence], got {entry!r}")
+        line, phrase, occurrence = entry
+        if (type(line) is not int or not 1 <= line <= len(lines)
+                or not isinstance(phrase, str) or not phrase.strip()
+                or type(occurrence) is not int or occurrence < 1):
+            raise ValueError(f"invalid anchor {entry!r}")
+        text = lines[line - 1]
+        end = 0
+        for _ in range(occurrence):
+            start = text.find(phrase, end)
+            if start < 0:
+                raise ValueError(f"missing occurrence {occurrence} of {phrase!r} on line {line}")
+            end = start + len(phrase)
+        yield line - 1, start, end
+
+
 def to_runs(chars, anchors):
     """Group characters that share beat, thread and feature set."""
     runs = []
@@ -114,8 +136,8 @@ def stanzas_of(path):
 def build(folder):
     folder = pathlib.Path(folder)
     meta = yaml.safe_load((folder / "poem.yaml").read_text(encoding="utf-8"))
-    path = yaml.safe_load((folder / "path.yaml").read_text(encoding="utf-8"))
     files = meta["files"]
+    path = yaml.safe_load((folder / files["path"]).read_text(encoding="utf-8"))
     ru = stanzas_of(folder / files["original_marked"])
     en = stanzas_of(folder / files["translation_marked"])
     gloss = stanzas_of(folder / files["gloss"])
@@ -130,6 +152,10 @@ def build(folder):
             plain = ["".join(c[0] for c in line) for line in lines]
             per_line = [[] for _ in lines]
             for f in s["features"]:
+                if side in f.get("anchors", {}):
+                    for li, a, b in explicit_anchors(f["anchors"][side], plain):
+                        per_line[li].append((f["id"], a, b))
+                    continue
                 hit = False
                 for frag in fragments(f.get(side)):
                     for li, text in enumerate(plain):
@@ -152,12 +178,24 @@ def build(folder):
 
     data = {
         "meta": {k: meta[k] for k in ("slug", "title_ru", "title_en", "author", "author_ru", "dated", "translation")},
+        "form": meta.get("form", {}),
         "states": path["states"],
         "threads": path["threads"],
         "principles": path["principles"],
         "additions": path["additions"],
         "stanzas": stanzas,
     }
+    if "essay" in files:
+        from render import render
+        home = meta.get("homepage", False)
+        directory = pathlib.Path("docs")
+        if not home:
+            directory /= meta["slug"]
+        directory.mkdir(parents=True, exist_ok=True)
+        page = directory / "index.html"
+        html = render(data, folder, files["essay"], base="" if home else "../")
+        page.write_text(html, encoding="utf-8")
+        print(f"wrote {page} ({page.stat().st_size // 1024} KB)")
     out = pathlib.Path("docs/data") / f"{meta['slug']}.js"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("window.POEM = " + json.dumps(data, ensure_ascii=False, default=str) + ";\n", encoding="utf-8")

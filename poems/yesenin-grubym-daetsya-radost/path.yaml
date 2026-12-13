@@ -99,6 +99,7 @@ stanzas:
         state: changed
         note: An end rhyme became an echo between two parallel phrases.
       - id: s1-three-beats
+        anchors: {ru: [], en: []}
         name: Three beats a line
         kind: sound
         ru: three stresses per line
@@ -122,6 +123,7 @@ stanzas:
         state: changed
         note: The English closes on a light beat, softer than the Russian.
       - id: s1-emotion-last
+        anchors: {ru: [[1, радость, 1], [2, печаль, 1]], en: [[1, rough, 1], [2, tender, 1]]}
         name: Emotion ends the line
         kind: structure
         ru: радость, печаль at the line ends
@@ -396,6 +398,7 @@ stanzas:
         state: changed
         note: The modern equivalent in function. The literal word reads as a joke in an English bar.
       - id: s3-retort
+        anchors: {ru: [[2, Иль, 1]], en: [[2, "or not?", 1]]}
         name: Answering a charge
         kind: grammar
         ru: Иль
@@ -426,6 +429,7 @@ stanzas:
         en: for a shot
         state: carried
       - id: s3-pants
+        anchors: {ru: [[4, штаны, 1]], en: [[4, The shirt off his back, 1]]}
         name: Pawned pants
         kind: idiom
         thread: low
@@ -663,6 +667,7 @@ stanzas:
         state: changed
         note: Keeps the wet and the nose. "Snot" as a word and the smallness it implies are gone.
       - id: s5-adjective-after
+        anchors: {en: [[1, "a kid, nose drippy", 1]]}
         name: Adjective after the noun
         kind: grammar
         ru: мальчик сопливый
@@ -677,6 +682,7 @@ stanzas:
         en: In the
         state: carried
       - id: s5-and
+        anchors: {ru: [[1, А, 1]], en: []}
         name: The turning "and"
         kind: grammar
         ru: А
@@ -721,6 +727,7 @@ stanzas:
         en: And
         state: carried
       - id: s5-loose-rhyme
+        anchors: {en: [[2, dry, 1], [4, nose, 1]]}
         name: The loosest rhyme
         kind: sound
         ru: сух / носу
@@ -996,6 +1003,7 @@ stanzas:
         en: gone
         state: carried
       - id: s7-already
+        anchors: {ru: [[1, уж, 1]], en: []}
         name: Already
         kind: word
         ru: уж

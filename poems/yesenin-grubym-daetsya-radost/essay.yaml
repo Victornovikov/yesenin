@@ -1,0 +1,108 @@
+# Edited prose (HTML) and the passages it refers to. Verse comes from the marked texts.
+portrait: images/yesenin.webp
+portrait_source: https://commons.wikimedia.org/wiki/File:Есенин_Сергей_1924.jpg
+portrait_credit: AI illustration after a 1924 photograph
+performance: https://staroeradio.ru/audio/18186
+reader: Rafael Kleiner
+intro: >
+  A man in a tavern tells us who gets to be happy in this world.
+  The rough get joy. The tender get sorrow. He seems sure he can stand
+  outside that bargain. Listen to how long he manages to keep it up.
+reading: |
+  <h2>How long does he last?</h2>
+  <p>Exactly one stanza. He says he pities no one. Across the stanza break, the very word he used to deny it comes back. He pities himself a little, and then the homeless dogs.</p>
+  <p>For a moment he tries to belong to the rough crowd. This is the only time he says “us.” What makes them brothers? They’ve all pawned their pants for a drink. Nobody answers. He turns to the window.</p>
+  <p>Outside, a happy boy is picking his nose. The man calls him “my dear” and offers the only advice he gives anyone in the poem. Go ahead, dig as hard as you like. Just be careful where you dig. By the last line, the man has found a use for the corks from all those bottles.</p>
+  <p>One way to read the poem is as the story of a man who feels too much and wants to stop. What hurt him? Yesenin leaves that open.</p>
+  <details class="note"><summary>Where the poem appeared</summary>
+    <p>A draft of the tavern stanza bears the date 1923. In the 1924 collection <i lang="ru">Стихи (1920–24)</i>, the poem is the fourth of five in the section <i>Moscow of the Taverns</i>. The separate book of that name had appeared without it.</p>
+    <a href="https://github.com/Victornovikov/yesenin/blob/main/sources.md#the-russian-poem">Editions and correspondence</a>
+  </details>
+sound: |
+  <p>Listen to the ends of the second and fourth lines. <i lang="ru">Печа́ль</i> (<i>pechál’</i>, sorrow) rhymes with <i lang="ru">жа́ль</i> (<i>zhál’</i>, pity). The sound has already tied the speaker’s sorrow to the feeling he denies. The next stanza opens with that same word, <i lang="ru">Жаль</i>.</p>
+  <p>Try tapping three beats to each line. Between <b lang="ru">Гру</b> and <b lang="ru">ет</b> in the opening line, two light syllables go by. Between <b lang="ru">ет</b> and <b lang="ru">ра</b>, just one. That freedom between beats gives the Russian <i>dolnik</i> its uneven gait.</p>
+  <p>Most odd lines trail off after the third beat. The even lines land on it. In the third stanza even the two extra syllables after the stress in <i lang="ru">дья́волы</i> (devils) make the next line’s abrupt stop more striking.</p>
+# Rhyme IDs come from path.yaml. Each passage can include lines over a stanza break.
+passages:
+  - rhyme: s1-rhyme-sorrow-pity
+    following: 2
+    cue: The rhyme on sorrow and pity gives way to a repetition. Hear how the voice has to start again on “pity.”
+  - rhyme: s2-rhyme-dogs-tavern
+    cue: Dogs and tavern end on the same sharp sound, sobák and kabák. The straight road lands us in a bar.
+  - rhyme: s3-bathos-rhyme
+    cue: Listen for straný (country) and shtaný (pants). The rhyme brings a lofty claim down to earth.
+  - rhyme: s4-rhyme-heat-street
+    cue: Znoy (heat) rhymes with mnoy (me). Even the weather belongs to the speaker.
+  - rhyme: s5-loose-rhyme
+    cue: Sukh (dry) and nosú (in the nose) share a vowel. The closer pair comes on the odd lines, soplívy and schastlívy.
+  - rhyme: s6-rhyme-whole-soul
+    cue: Ves’ (whole) and lez’ (climb) close the two commands. Say them as if the second were an afterthought.
+  - rhyme: s7-rhyme-line-mine
+    cue: Rat’ (a multitude) and zatykát’ (to plug) end on the same sound. The grand word for the bottles meets the small, practical verb.
+parallels: |
+  <h3>Try it in English</h3>
+  <p>In the Scottish ballad <a href="https://sites.williams.edu/sirpatrickspens/the-ballad/">“Sir Patrick Spens,”</a> the longer first and third lines have four beats. Listen for the rhyme on the two shorter, three-beat lines. Now give all four lines three beats, as Yesenin does.</p>
+  <p>Try that with the opening of W. H. Auden’s <a href="https://poets.org/poem/i-walked-out-one-evening">“As I Walked Out One Evening.”</a> Hear how firmly “Street” and “wheat” close the second and fourth lines. That gives an English ear a way into <i>pechál’</i> and <i>zhál’</i>.</p>
+  <p>English has room for this rhythm and rhyme. Can we put the same ideas on those beats and make them rhyme while the man still sounds like himself?</p>
+meaning: |
+  <h3>From a nose to a soul</h3>
+  <p>The boy picks his nose. In the next stanza the man takes up the same verb and turns it into an invitation. Pick away, pick away. And then a warning. What would happen if the boy dug that hard into his own soul?</p>
+  <p>The last line answers him. A soul is a hole you can stop up. Everything the man needs to do it is already there on the table.</p>
+# One observation per contiguous marked occurrence, in reading order.
+threads:
+  pity:
+    - Sorrow is the tender person’s lot. Listen for its echo at the end of the stanza.
+    - He denies feeling pity for anyone.
+    - The denial has barely left his lips when he admits a little pity for himself.
+    - Now the dogs. Even the word for pity softens, from zhal’ to zhálko.
+  joy:
+    - The opening rule promises joy to the rough.
+    - The only person we see happy is a child. The two Russian words are linked by sense alone.
+  high:
+    - A straight road sounds like a moral example. See where it takes him.
+    - He claims his place as a son of the country. Two lines later, country rhymes with pants.
+    - A grand word for a multitude describes the empty bottles.
+  low:
+    - The straight road ends at the tavern.
+    - All it took was a small glass.
+    - The men have pawned their pants for it.
+    - The speaker surveys the bottles as if reviewing a parade.
+    - He has a use for the corks.
+  heat:
+    - The heat begins inside his chest.
+    - The street is soaked in sunlight.
+    - The air is fried dry. Look at the boy’s running nose.
+  soul:
+    - The boy has a runny nose. This is our first glimpse of him.
+    - Watch his finger.
+    - Picking becomes an invitation. The speaker says it twice.
+    - He urges the boy to put his whole finger in.
+    - The gesture stays the same. Now it could hurt.
+    - The soul has become an opening the man can plug.
+assessment: |
+  <p>The English keeps the speaker’s abrupt reversal especially well. It struggles most where two Russian words need to sound alike for their meanings to come together.</p>
+  <h3>One word across a stanza break</h3>
+  $reversal
+  <p>“Sorry” carries the denial straight into the confession. “Sorrow” and “sorry” also echo each other, but the English line ends are “tender” and “for.” We hear the connection without the snap of the Russian rhyme.</p>
+  <h3>Why give up “runny” and “sunny”?</h3>
+  <p>The boy is <i lang="ru">сопли́вый</i> (<i>soplívy</i>, snotty) and <i lang="ru">счастли́вый</i> (<i>schastlívy</i>, happy). The two descriptions sound almost like one. Read the two versions of <a href="#english-s5">stanza five</a> aloud.</p>
+  $comparison
+  <p>“Runny” and “sunny” rhyme beautifully. But “sunny” pulls the child into the heat and sunlight of the previous stanza. The final choice lets him be happy on his own terms.</p>
+  <p>“Drippy” and “happy” keep a little of the likeness. The vowel changes, and “dry” and “nose” give up even the <a href="#s5-loose-rhyme">loose rhyme</a> of the Russian second and fourth lines. The last line, “And picking his nose,” has only two marked beats. Try stressing “And” to hear what a third would cost.</p>
+  <h3>What the English adds</h3>
+  $closing
+  <p>“Plug” keeps the physical absurdity of using a cork on the soul. The English also makes a sound of its own. Listen back to “home,” “hole,” “nose,” “whole,” and “soul.” The echo of “hole” in “whole” prepares the ear for the ending.</p>
+quotes:
+  reversal: [[1, 4, 4], [2, 1, 2]]
+  closing: [[7, 3, 4]]
+compare: [5, 4, 5]
+method: |
+  <p>Victor Novikov translated this poem in December 2026 with Claude, Anthropic’s AI assistant. Both proposed lines and challenged readings. Victor made the final decisions about the Russian and what sounded natural in English.</p>
+  <p>Before drafting, we read the whole poem for its turns, its register and its sounds. We compared <a href="https://ruverses.com/sergey-esenin/rude-men-are-good-in-laughing/5342/">Anton Yakovlev’s translation</a> against those features. His repeated “I pity” keeps the reversal. We wanted the rhyme that leads into it, too.</p>
+  <p>We began with three beats a line and exact rhyme on even lines. For each stanza we made a literal gloss, ranked the features and tested drafts against them. Some exact rhymes gave way to slant rhymes. After each decision we read both texts side by side, marking beats and following threads.</p>
+  <p>A later stanza could reopen an earlier choice. In <a href="#drafts-s2">stanza two</a> we took out a second “straight” because the Russian says it only once.</p>
+  <p>We scanned the lines on the page. The translation still needs a human reading aloud and an independent reader’s judgment. Our evidence for <i lang="ru">эфтой</i> comes from <a href="https://www.culture.ru/lectures/dictionaries/57424/evtot">one dictionary entry in Dahl</a>. How widely that form was used remains open.</p>
+alignment: |
+  Why do a man’s pants become “the shirt off his back”? Start with
+  <a href="#s3-pants" lang="ru">штаны</a> in stanza three. Compare a word that
+  <a href="#s3-retort">changes places</a> with one that <a href="#s7-already">drops out</a>.

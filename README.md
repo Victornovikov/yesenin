@@ -2,7 +2,7 @@
 
 Russian poems, starting with Yesenin, their English translations, and the path from one to the other.
 
-The aim is a website where a reader can peel a poem layer by layer: see what the Russian is doing, watch each attempt at the English, and see what survived the crossing and what did not.
+Each poem is a continuous essay for someone who knows no Russian. The original and a literal gloss lead into a close reading, the finished translation and an assessment of the choices behind it.
 
 ## Layout
 
@@ -17,11 +17,10 @@ poems/
     translation.marked.en.md    translation with beats and threads
     path.yaml                   features, choices, attempts, reasons
     reading.md                  the interpretation behind the translation
+    essay.yaml                  edited prose, selected passages and references
 ```
 
-Adding a poem means adding a folder.
-
-The site lives in `docs/` and is plain HTML, CSS and JavaScript with no framework. `tools/` holds the two scripts that go with it.
+GitHub Pages serves plain HTML, CSS, JavaScript and local fonts from `docs/`. The poem with `homepage: true` builds to `docs/index.html`. A second poem with an essay builds to `docs/<slug>/index.html`. Add its link to the homepage and the list below when it is ready.
 
 ## Markup
 
@@ -55,32 +54,36 @@ Every verdict cites the features it `serves` or `breaks`. That link is what lets
 
 The file also keeps a list of `additions`: things the English does that the Russian does not. They are recorded so they are not mistaken for fidelity.
 
-## The seven steps the site will show
+## Reading and editing
 
-1. Original
-2. Word-for-word gloss
-3. Sound: beats and rhyme
-4. Threads across stanzas
-5. Attempts and reasons
-6. Final English
-7. The English with the same layers, linked back to the Russian, each feature marked carried, moved, changed or lost
+The shared template is `tools/page.html`. Edit the introduction, commentary, thread observations and draft selection in the poem’s `essay.yaml`. Its HTML is trusted editorial copy. The builder takes quoted lines and drafts from the poem files. In the assessment, `$reversal` and `$closing` refer to lists of inclusive `[stanza, first line, last line]` ranges. `$comparison` uses the two attempt numbers in `compare`. Numbers start at one.
+
+The four destinations are `#original`, `#how`, `#english` and `#assessment`. The previous numeric links still reach the original, gloss, sound, meaning, drafts, translation and assessment, respectively. Link to a particular passage with `#original-s5`, `#english-s5`, `#draft-s5-4` or a feature ID such as `#s3-pants`.
 
 ## Building the site
 
 ```
 python3 tools/check.py poems/yesenin-grubym-daetsya-radost
 python3 tools/build.py poems/yesenin-grubym-daetsya-radost
+python3 -m unittest discover -s tools
+python3 -m http.server --directory docs 8000
 ```
 
-`check.py` confirms that every reason in `path.yaml` points at a real feature and that the marked texts match the clean ones. `build.py` compiles the folder into `docs/data/<slug>.js`, which the page reads. Both need PyYAML. The compiled file is committed, so GitHub Pages can serve `docs/` as it is.
+`check.py` checks the clean and marked verse, line counts, decisions and feature references. `build.py` generates the HTML and a standalone data export in `docs/data/<slug>.js`. Both scripts require Python 3.10+ and PyYAML. Keep both generated files under version control. Open [the local site](http://localhost:8000/) with and without JavaScript. The reading and notebook are in the HTML. JavaScript adds the lenses, paired selections, filters and reading preferences.
 
-`build.py` places each feature in the text by looking for the words in its `ru` and `en` fields, so those fields should quote the poem where they can.
+`build.py` normally matches quotations in the feature’s `ru` and `en` fields. For ambiguous matches add `anchors` to the feature. Each entry specifies a line, exact case-sensitive phrase and occurrence on that line, counted from one. An empty list indicates no matching words on that side. Omitting a side keeps automatic matching.
+
+```yaml
+anchors:
+  ru: [[1, уж, 1]]
+  en: []
+```
 
 ## Rights
 
 Originals must be in the public domain. Translations by other people are not stored here; cite and link them instead.
 
-Everything written for this repository is under the MIT license in `LICENSE`.
+Project code and translations use the MIT license in `LICENSE`. Font licenses are included in `docs/fonts/`. See [sources and acknowledgments](sources.md) for editions, readings and artwork.
 
 ## Poems
 
