@@ -8,9 +8,9 @@ acts:
 - The Russian poem
 - How the lines work
 - The English takes shape
-- The combined reading
+- Full comparison
 - The English poem
-- Read it another way
+- Drafts and sources
 redirects:
   v03-2: v03-1
   v04-2: v04-3
@@ -23,9 +23,10 @@ redirects:
   v15-2: v15-1
   v16-2: v16-1
   v22-2: v22-1
-  v23-1: v23-4
-  v23-2: v23-4
-  v23-3: v23-4
+  v23-1: combined
+  v23-2: combined
+  v23-3: combined
+  v23-4: combined
   v24-1: english
 scenes:
 - title: The opening claim
@@ -730,7 +731,7 @@ scenes:
     - A patch repairs a damaged surface. A cork closes an opening. “Plug” preserves the physical connection
       between the bottles, the corks and the soul itself.
 - title: A new echo in English
-  act: 5
+  act: 4
   shots:
   - id: v22-1
     move: Z
@@ -747,26 +748,6 @@ scenes:
     - Choosing “drinking hole” introduced a sound that links the dogs’ missing home, the tavern, the boy’s
       nose and the soul. “Hole” and “whole” sound identical. The English suggests an opening before the
       speaker mentions his soul.
-- title: The combined reading
-  act: 5
-  shots:
-  - id: v23-4
-    move: Z
-    view: band 01-06
-    through: 28
-    beats: 1-28
-    sound: '1'
-    threads: pity joy
-    phone: page 01-05
-- title: The English poem
-  act: 6
-  shots:
-  - id: v24-2
-    move: B
-    view: solo 01-12
-    laptop: solo 01-08
-    phone: solo 01-06
-    through: 28
 pairs:
   '1':
     lines:

@@ -9,10 +9,8 @@
   const menu = byId('menu'),
     mast = byId('mast'),
     book = byId('book');
-  const translation = byId('translation');
   const mobile = matchMedia('(max-width:759.98px)');
-  const acts = ['original', 'v03-1', 'v12-1', 'v15-1', 'v22-1', 'english', 'v26-1'];
-  const labels = { beat: 'Beats', sound: 'Rhyme and echo', meaning: 'Meaning' };
+  const labels = { beat: 'Rhythm', sound: 'Rhyme', meaning: 'Meaning' };
   const keys = {
     pity: 'Pity',
     joy: 'Joy',
@@ -24,7 +22,10 @@
   const names = Object.keys(keys);
   const step = (n) => Math.floor((n - 1) / 4) + 1;
   const top = (el) => el.getBoundingClientRect().top;
-  const inset = () => mast.offsetHeight + (byId('lensbar').hidden ? 0 : byId('lensbar').offsetHeight);
+  const dock = byId('turn');
+  const bottom = () => innerHeight - dock.offsetHeight;
+  const modes = mast.querySelector('.mobile-modes');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
   const show = (el, yes) => {
     el.hidden = !yes;
   };
@@ -36,27 +37,12 @@
     if (!el.matches('a,button,select,input,summary')) el.tabIndex = -1;
     el.focus({ preventScroll: true });
   };
-  const row = (line, section = translation) => section.querySelector('[data-line="' + line + '"]');
-  const blank = () => ({
-    beat: false,
-    sound: false,
-    meaning: false,
-    arcs: true,
-    russian: false,
-    gloss: true,
-    lower: 'poetic',
-    thread: 'all',
-    open: false,
-    exploring: false,
-  });
-  let lens = blank(),
-    appendix = '',
+  let appendix = '',
     resume = null,
     fromMenu,
     busy = false,
-    tick = 0;
-  let chosen,
-    occurrences = [],
+    tick = 0,
+    movement,
     place,
     lastID;
   const archive = {
@@ -72,38 +58,38 @@
   const camera = window.PoemCamera?.create(edition.pairs, () => {
     lastID = null;
   });
-  const readRows = many('#original .pair'),
-    englishRows = many('#translation .trip');
   const takes = many('.take');
   const nextButton = byId('next-view');
   const endLinks = byId('v26-2').querySelector('nav');
-  const originalStops = many('#original .stanza');
-  const englishStops = many('#english, #translation .stanza, #v26-1, #v26-2');
+  const original = byId('original');
+  const readRows = many('.pair', original);
+  const combined = reader('combined', 5, 'compare-');
+  const english = reader('english', 6, 'english-s');
+  const editions = [combined, english];
+  const forAct = (act) => editions.find((r) => r.act === act);
+  const forElement = (el) => editions.find((r) => r.section.contains(el));
 
   function knownPlace() {
     if (appendix) return { id: appendix, y: scrollY };
     const shot = camera?.here();
     if (shot) return shot;
     const y = mast.offsetHeight + 34;
-    if (
-      (!lens.exploring && top(byId('v26-1')) < innerHeight * 0.61) ||
-      top(byId('v26-2')) < innerHeight * 0.42
-    ) {
-      const id = top(byId('v26-2')) < innerHeight * 0.76 ? 'v26-2' : 'v26-1';
-      return { id, act: 7, offset: top(byId(id)) };
-    }
-    if (top(byId('english')) <= y) {
-      if (top(englishRows[0]) > inset() + 36)
-        return { id: 'english', act: 6, offset: top(byId('english')) };
-      return anchorLine();
+    if (top(byId('v26-2')) <= y || scrollY >= root.scrollHeight - innerHeight - 1)
+      return { id: 'v26-2', act: 7, offset: top(byId('v26-2')) };
+    for (const r of [english, combined]) {
+      if (top(r.section) <= y) {
+        if (top(r.rows[0]) > r.inset() + 36)
+          return { id: r.section.id, act: r.act, offset: top(r.section) };
+        return r.anchorLine();
+      }
     }
     if (top(byId('guided')) <= y) {
       const el = camera?.active ? takes.at(-1) : takes.findLast((el) => top(el) <= y + 65) || takes[0];
       return { id: el.id, name: el.dataset.name, act: +el.dataset.act, offset: top(el) };
     }
-    if (top(byId('original')) > y) return { id: 'opening', act: 1, offset: top(byId('opening')) };
-    const el = readRows.findLast((el) => top(el) <= y);
-    if (!el) return { id: 'original', act: 1, offset: top(byId('original')) };
+    if (top(original) > y) return { id: 'opening', act: 1, offset: top(byId('opening')) };
+    const el = readRows.findLast((el) => top(el) <= y + modes.offsetHeight);
+    if (!el) return { id: 'original', act: 1, offset: top(original) };
     return {
       id: 'original-s' + step(+el.dataset.line),
       act: 1,
@@ -116,10 +102,6 @@
     if (busy) return;
     place = knownPlace();
     const { act, id } = place;
-    if (act < 6 && lens.exploring) {
-      lens = blank();
-      paintLenses();
-    }
     if (lastID !== id) {
       lastID = id;
       byId('step-label').textContent = appendix ? 'Appendix' : act + ' of 7';
@@ -137,8 +119,7 @@
         mast.querySelector('.mobile-modes'),
         !appendix &&
           mobile.matches &&
-          (act === 4 ||
-            (act === 5 && id !== 'v22-1') ||
+          ((act === 4 && id !== 'v22-1') ||
             ((act === 1 || act === 2 || act === 3) && root.dataset.language !== 'auto')),
       );
       const mode = root.dataset.language;
@@ -152,9 +133,15 @@
         byId('scene-ref').textContent = 'Literal until the verse arrives';
     }
     const end = document.documentElement.scrollHeight - innerHeight;
-    // The footer has blank space after its links. Stop once they are in view.
-    show(nextButton, !appendix && !lens.exploring && scrollY < end - 1 &&
-      endLinks.getBoundingClientRect().bottom > innerHeight);
+    if (!appendix && !movement) {
+      const next = nextStop();
+      dock.toggleAttribute('data-end', !next);
+      if (next) {
+        const label = byId('turn-label'), context = byId('turn-context');
+        if (label.textContent !== next.label) label.textContent = next.label;
+        if (context.textContent !== (next.context || '')) context.textContent = next.context || '';
+      }
+    }
     const progress = scrollY / Math.max(1, end);
     byId('progress').style.transform = 'scaleX(' + progress + ')';
   }
@@ -167,21 +154,7 @@
     const params = new URLSearchParams();
     if (p.line) params.set('line', p.line);
     if (root.dataset.language !== 'auto') params.set('language', root.dataset.language);
-    if (!appendix && lens.exploring && p.act >= 6) {
-      params.set(
-        'layers',
-        Object.keys(labels)
-          .filter((k) => lens[k])
-          .join('.'),
-      );
-      if (lens.russian) params.set('parallel', '1');
-      if (!lens.gloss) params.set('gloss', 'off');
-      if (lens.lower === 'literal') params.set('lower', 'literal');
-      if (!lens.arcs) params.set('arcs', 'off');
-      if (lens.thread !== 'all') params.set('thread', lens.thread);
-      if (chosen) params.set('hit', chosen.id);
-      if (lens.open) params.set('panel', 'open');
-    }
+    if (!appendix) forAct(p.act)?.writeParams(params);
     if (appendix === 'ax06') {
       if (archive.filter !== 'all') params.set('filter', archive.filter);
       if (archive.group !== 'all') params.set('group', archive.group);
@@ -205,12 +178,11 @@
     return {
       p,
       language: root.dataset.language,
-      lens: { ...lens },
+      readings: editions.map((r) => r.save()),
       archive: { ...archive },
-      selected: chosen?.id,
       resume,
       appendix,
-      opened: many('#translation details[open],.appendix-page:not([hidden]) details[open]').map(
+      opened: many('.annotated details[open],.appendix-page:not([hidden]) details[open]').map(
         (el) => el.id || el.closest('[id]')?.id + ':' + el.querySelector('summary').textContent,
       ),
     };
@@ -233,11 +205,14 @@
     }
   }
   function locate(p, giveFocus = false) {
-    const el = p.line ? row(p.line, p.act === 1 ? byId('original') : translation) : byId(p.id);
+    const reader = forAct(p.act);
+    const el = p.line ? (reader?.rows || readRows)[p.line - 1] : byId(p.id);
     if (!el) return;
     let target = camera?.position(p.id, p.progress, p.continuation);
     if (target == null) {
-      let offset = p.offset ?? (el === byId('opening') ? mast.offsetHeight : inset() + 14);
+      const inVerse = el.closest('.annotated .continuous');
+      const edge = inVerse ? forElement(el).inset() : mast.offsetHeight;
+      let offset = p.offset ?? (el === byId('opening') ? edge : edge + 14);
       if (el.matches('.take') && p.progress != null) offset = mast.offsetHeight;
       target = scrollY + top(el) - offset;
     }
@@ -247,44 +222,111 @@
     lastID = null;
   }
 
-  // Outside the camera the article itself supplies the stops. Leave an overlap
-  // if a tall stanza or a linear reading excerpt needs more than one screen.
-  function advanceArticle() {
-    const edge = inset() + mast.querySelector('.mobile-modes').offsetHeight + 14;
-    const stops = camera?.active ? [byId('guided')] : takes;
-    const target = [...originalStops, ...stops, ...englishStops].find((el) =>
-      top(el) > (el.id === 'guided' ? mast.offsetHeight : edge + 16));
-    const remaining = root.scrollHeight - innerHeight - scrollY;
-    const distance = target ? Math.min(remaining, top(target) - edge) : remaining;
-    if (target !== originalStops[0] && distance > innerHeight - edge) {
-      const pages = Math.ceil(distance / Math.max(1, innerHeight - edge - 36));
-      scrollBy(0, distance / pages);
-    } else if (!target) {
-      scrollBy(0, remaining);
-    } else if (target.id === 'guided') {
-      locate({ id: takes[0].id });
-    } else {
-      locate({ id: target.id, offset: edge });
+  // A page of verse overlaps by the last fully visible line, including its
+  // second language. If a note fills the screen, keep a few lines of context.
+  function nextPage(rows, edge, destination) {
+    const limit = bottom() - 6;
+    const visible = rows.filter((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.top >= edge - 4 && rect.bottom <= limit;
+    });
+    const last = visible.at(-1);
+    const context = last ? 'Lines ' + visible[0].dataset.line + '–' + last.dataset.line + ' of 28' : '';
+    const end = rows.at(-1).closest('.stanza').getBoundingClientRect().bottom;
+    if (end <= limit) return { ...destination, context };
+    const overlap = last ? top(last) - edge - 10 : 0;
+    const height = Math.max(1, limit - edge - 42);
+    const distance = overlap > 32 ? overlap : Math.min(height, end - edge - 30);
+    return { y: scrollY + distance, label: 'Continue', context };
+  }
+
+  function nextStop() {
+    const end = root.scrollHeight - innerHeight;
+    if (scrollY >= end - 1 || endLinks.getBoundingClientRect().bottom <= bottom()) return null;
+    const { act, id } = place;
+    const edge = mast.offsetHeight + 14;
+    const to = (el, label) => ({ y: scrollY + top(el) - edge, label });
+    if (id === 'opening') return to(readRows[0], 'Begin');
+    if (act === 1) {
+      const first = camera?.position(takes[0].id);
+      return nextPage(readRows, mast.offsetHeight + modes.offsetHeight, {
+        y: first ?? scrollY + top(takes[0]) - edge, label: 'Close reading',
+      });
     }
+    if (act < 5) {
+      const i = takes.indexOf(byId(id));
+      const context = 'Note ' + (i + 1) + ' of ' + takes.length;
+      if (camera?.active) {
+        const next = camera.next();
+        if (!next || next.id === 'combined') return to(combined.section, 'Full comparison');
+        return {
+          y: camera.position(next.id, 1, next.continuation),
+          range: next.range,
+          label: next.id === id ? 'Continue' : 'Next note',
+          context,
+        };
+      }
+      const following = takes[i + 1];
+      const target = following || combined.section;
+      const distance = top(target) - edge;
+      if (distance > bottom() - edge)
+        return { y: scrollY + Math.max(1, bottom() - edge - modes.offsetHeight - 40), label: 'Continue', context };
+      return { ...to(target, following ? 'Next note' : 'Full comparison'), context };
+    }
+    if (act === 5) return nextPage(combined.rows, combined.inset(), to(english.section, 'English poem'));
+    const footer = to(byId('v26-2'), 'Drafts & sources');
+    if (act === 6) return nextPage(english.rows, english.inset(), footer);
+    return { y: end, label: 'Continue' };
+  }
+
+  function cancelAdvance() {
+    if (!movement) return;
+    movement.kill();
+    movement = null;
+    delete dock.dataset.moving;
+    requestUpdate();
   }
 
   function advance() {
-    historyWrite(false);
-    const shot = camera?.next();
-    if (shot) locate(shot);
-    else advanceArticle();
+    if (movement || appendix) return;
     update();
-    historyWrite(true);
-    // Keep focus on Next for repeated keyboard activation until the last stop.
-    if (nextButton.hidden) focus(byId(place.id));
-    else if (place.name) status(place.name + '. ' + byId(place.id).querySelector('.caption').innerText);
-    else status(edition.acts[place.act - 1] + (place.line ? ', stanza ' + step(place.line) : ''));
+    const next = nextStop();
+    if (!next) return;
+    const y = Math.min(root.scrollHeight - innerHeight, next.y);
+    const distance = y - scrollY;
+    if (distance <= 0) return;
+    historyWrite(false);
+    function finish() {
+      movement = null;
+      delete dock.dataset.moving;
+      scrollTo(0, y);
+      camera?.update();
+      update();
+      historyWrite(true);
+      if (dock.hasAttribute('data-end')) focus(byId('v26-2'));
+      else if (place.name) status(place.name + '. ' + byId(place.id).querySelector('.caption').innerText);
+      else status(edition.acts[place.act - 1] + (place.line ? ', stanza ' + step(place.line) : ''));
+    }
+    if (still.matches || byId('reduce').checked || byId('linear').checked || !window.gsap) {
+      finish();
+      return;
+    }
+    // Animate only explicit turns. Manual input always owns the native scroller.
+    const position = { y: next.range?.start ?? scrollY };
+    dock.dataset.moving = 'true';
+    movement = gsap.to(position, {
+      y: next.range?.end ?? y,
+      duration: next.range ? 0.5 : Math.max(0.38, Math.min(0.55, 0.25 + 0.34 * distance / innerHeight)),
+      ease: next.range ? 'none' : 'sine.inOut',
+      onUpdate: () => scrollTo(0, position.y),
+      onComplete: finish,
+    });
   }
   function applySize(p) {
     const before = p || place || knownPlace();
     if (!appendix) {
       measure();
-      drawReading();
+      editions.forEach((r) => r.drawReading());
       locate(before);
     }
     update();
@@ -332,15 +374,6 @@
     historyWrite(false);
   }
 
-  // The same English quatrains become the interactive edition at the reader's request.
-  function drawReading() {
-    for (const stanza of many('.stanza', translation)) {
-      const pairs = Object.keys(edition.pairs).filter(
-        (k) => step(edition.pairs[k].lines[0]) === +stanza.dataset.n,
-      );
-      window.PoemCamera?.drawArcs(stanza, edition.pairs, lens.sound && lens.arcs ? pairs : []);
-    }
-  }
   function selectedSpans(el) {
     // Merge contiguous pieces separated by a stress or feature boundary.
     const parts = [];
@@ -352,212 +385,267 @@
     }
     return parts;
   }
-  function collect() {
-    const counts = {};
-    const hits = [];
-    for (const el of englishRows) {
-      const n = +el.dataset.line;
-      const ru = selectedSpans(el.querySelector('.ru'));
-      const en = selectedSpans(el.querySelector('.en'));
-      const gl = selectedSpans(el.querySelector('.gl'));
-      const items = ru.map((part, i) => {
-        const key = part.key;
-        const j = n === 12 ? 1 - i : en.findIndex((other) => other.key === key);
-        const index = counts[key] || 0;
-        counts[key] = index + 1;
-        const text =
-          n === 12 && !lens.russian
-            ? i
-              ? 'The shirt off his back is an English idiom for giving up almost everything. In Russian he pawns his pants.'
-              : 'A single shot is the price he receives. “Shirt” and “shot” begin with the same sound.'
-            : edition.observations[key][index];
-        return {
-          key,
-          id: key + '-' + index,
-          n,
-          text,
-          english: en[j],
-          nodes: [...part.nodes, ...(gl[i]?.nodes || []), ...(en[j]?.nodes || [])],
-        };
-      });
-      if (!lens.russian && n === 12) items.reverse();
-      hits.push(
-        ...items.filter(
-          (x) => (lens.russian || x.english) && (lens.thread === 'all' || lens.thread === x.key),
-        ),
-      );
-    }
-    return hits;
-  }
-  function clearOccurrence() {
-    chosen = null;
-    many('.hit', translation).forEach((el) => el.classList.remove('hit'));
-    many('.occurrence', translation).forEach((el) => el.remove());
-  }
-  function selectOccurrence(hit, jump) {
-    clearOccurrence();
-    if (!hit) return;
-    chosen = hit;
-    hit.nodes.forEach((el) => el.classList.add('hit'));
-    const info = document.createElement('div');
-    info.className = 'occurrence';
-    const label =
-      keys[hit.key] +
-      ' · Occurrence ' +
-      (occurrences.indexOf(hit) + 1) +
-      ' of ' +
-      occurrences.length +
-      ' · Line ' +
-      hit.n;
-    info.innerHTML = '<small></small><p></p><a></a>';
-    info.firstChild.textContent = label;
-    const comment = info.querySelector('p');
-    for (const part of hit.text.split(/([А-Яа-яЁё]+(?: [А-Яа-яЁё]+)*)/)) {
-      if (!/[А-Яа-яЁё]/.test(part)) comment.append(part);
-      else {
-        const ru = document.createElement('span');
-        ru.lang = 'ru';
-        ru.textContent = part;
-        comment.append(ru);
-      }
-    }
-    const a = info.querySelector('a');
-    a.href = '#features-' + step(hit.n);
-    a.textContent = 'See the evidence';
-    row(hit.n).closest('.stanza').querySelector('details').before(info);
-    if (jump) {
-      locate({ id: 'english-s' + step(hit.n), line: hit.n, act: 6 }, true);
-      status(label + '. ' + hit.text);
-    }
-    drawReading();
-  }
-  function paintLenses() {
-    const active = lens.exploring;
-    root.classList.toggle('exploring', active);
-    const panel = byId('lens-options');
-    show(byId('lensbar'), active);
-    show(panel, lens.open);
-    byId('toggle-lenses').setAttribute('aria-expanded', String(lens.open));
-    const destination = active ? panel : byId('lens-home');
-    if (byId('lenses').parentNode !== destination) destination.append(byId('lenses'));
-    byId('summary').textContent =
-      Object.keys(labels)
-        .filter((k) => lens[k])
-        .map((k) => labels[k])
-        .join(' · ') || 'English';
-    for (const key of [...Object.keys(labels), 'russian']) {
-      translation.classList.toggle('show-' + key, !!lens[key]);
-      show(document.querySelector('[data-help="' + key + '"]'), lens[key]);
-    }
-    translation.classList.toggle('lower-literal', lens.lower === 'literal');
-    translation.classList.toggle('no-gloss', !lens.gloss);
-    byId('syllables').textContent = '';
-    translation.dataset.threadChoice = lens.thread;
-    many('[data-thread-key]').forEach((el) => pressed(el, lens.thread === el.dataset.threadKey));
-    many('[data-lens]').forEach((el) => pressed(el, lens[el.dataset.lens]));
-    many('[data-lower]').forEach((el) => pressed(el, lens.lower === el.dataset.lower));
-    for (const key of ['russian', 'arcs', 'gloss']) {
-      const el = document.querySelector('[data-action="' + key + '"]');
-      pressed(el, lens[key]);
-      if (key === 'russian') el.textContent = lens.russian ? 'Hide Russian' : 'Show Russian';
-    }
-    if (!active) many('details', translation).forEach((el) => (el.open = false));
-    clearOccurrence();
-    occurrences = collect();
-    drawReading();
-  }
-  function anchorLine() {
-    const y = inset();
-    const visible = englishRows.find((el) => top(el) >= y - 4 && top(el) < innerHeight);
-    const el = visible || englishRows.findLast((item) => top(item) < y) || englishRows[0];
-    return {
-      id: 'english-s' + step(+el.dataset.line),
-      act: 6,
-      line: +el.dataset.line,
-      offset: top(el),
+  // Two instances use the same markup and annotations. Each owns its settings,
+  // active occurrence and line anchor, even when scrolled out of view.
+  function reader(id, act, prefix) {
+    const section = byId(id);
+    const translation = section.querySelector('.continuous');
+    const rows = many('.trip', translation);
+    const row = (n) => rows[n - 1];
+    const bar = section.querySelector('.marks');
+    const panel = bar.querySelector('.mark-options');
+    const more = bar.querySelector('[data-action=options]');
+    const selector = bar.querySelector('.language-pair');
+    const inset = () => mast.offsetHeight + bar.offsetHeight;
+    const comparison = act === 5;
+    const defaults = {
+      beat: comparison, sound: comparison, meaning: comparison, russian: comparison,
+      gloss: false, lower: 'poetic', arcs: true, thread: 'all', open: false, notes: false,
     };
-  }
-  function adjustLenses(btn) {
-    const { action, lens: key, threadKey, lower } = btn.dataset;
-    const p = anchorLine();
-    const gap = p.offset - inset();
-    const before = chosen;
-    if (action === 'syllables') {
-      const line = chosen?.n || p.line;
-      const text = many('.en strong', row(line))
-        .map((x) => x.textContent)
-        .join(' · ');
-      byId('syllables').textContent = 'Line ' + line + ' · ' + text;
-      return;
+    let lens = { ...defaults }, chosen, occurrences = [];
+
+    function drawReading() {
+      for (const stanza of many('.stanza', translation)) {
+        const pairs = Object.keys(edition.pairs).filter(
+          (k) => step(edition.pairs[k].lines[0]) === +stanza.dataset.n,
+        );
+        window.PoemCamera?.drawArcs(stanza, edition.pairs, lens.sound && lens.arcs ? pairs : []);
+      }
     }
-    if (action === 'previous' || action === 'next') {
-      const count = occurrences.length;
-      if (!count) return;
-      historyWrite(false);
-      let index = occurrences.indexOf(chosen);
-      const direction = action === 'previous' ? -1 : 1;
-      if (index === -1) index = direction === 1 ? -1 : 0;
-      selectOccurrence(occurrences[(index + direction + count) % count], true);
-      historyWrite(true);
-      return;
+    function collect() {
+      const counts = {};
+      const hits = [];
+      for (const el of rows) {
+        const n = +el.dataset.line;
+        const ru = selectedSpans(el.querySelector('.ru'));
+        const en = selectedSpans(el.querySelector('.en'));
+        const gl = selectedSpans(el.querySelector('.gl'));
+        const items = ru.map((part, i) => {
+          const key = part.key;
+          const j = n === 12 ? 1 - i : en.findIndex((other) => other.key === key);
+          const index = counts[key] || 0;
+          counts[key] = index + 1;
+          const text =
+            n === 12 && !lens.russian
+              ? i
+                ? 'The shirt off his back is an English idiom for giving up almost everything. In Russian he pawns his pants.'
+                : 'A single shot is the price he receives. “Shirt” and “shot” begin with the same sound.'
+              : edition.observations[key][index];
+          return {
+            key,
+            id: key + '-' + index,
+            n,
+            text,
+            english: en[j],
+            nodes: [...part.nodes, ...(gl[i]?.nodes || []), ...(en[j]?.nodes || [])],
+          };
+        });
+        if (!lens.russian && n === 12) items.reverse();
+        hits.push(
+          ...items.filter(
+            (x) => (lens.russian || x.english) && (lens.thread === 'all' || lens.thread === x.key),
+          ),
+        );
+      }
+      return hits;
     }
-    if (action === 'pairs') {
-      const note = byId('note-' + step(p.line));
-      const pairs = note.querySelector('details');
-      const opening = !(note.open && pairs.open);
-      pairs.open = opening;
-      note.open = opening;
-      if (opening) {
-        const panel = byId('toggle-lenses');
-        if (lens.open) {
-          lens.open = false;
-          show(byId('lens-options'), false);
-          panel.setAttribute('aria-expanded', 'false');
+    function clearOccurrence() {
+      chosen = null;
+      many('.hit', translation).forEach((el) => el.classList.remove('hit'));
+      many('.occurrence', translation).forEach((el) => el.remove());
+    }
+    function selectOccurrence(hit, jump) {
+      clearOccurrence();
+      if (!hit) return;
+      chosen = hit;
+      hit.nodes.forEach((el) => el.classList.add('hit'));
+      const info = document.createElement('div');
+      info.className = 'occurrence';
+      const label =
+        keys[hit.key] +
+        ' · Occurrence ' +
+        (occurrences.indexOf(hit) + 1) +
+        ' of ' +
+        occurrences.length +
+        ' · Line ' +
+        hit.n;
+      info.innerHTML = '<small></small><p></p><a></a>';
+      info.firstChild.textContent = label;
+      const comment = info.querySelector('p');
+      for (const part of hit.text.split(/([А-Яа-яЁё]+(?: [А-Яа-яЁё]+)*)/)) {
+        if (!/[А-Яа-яЁё]/.test(part)) comment.append(part);
+        else {
+          const ru = document.createElement('span');
+          ru.lang = 'ru';
+          ru.textContent = part;
+          comment.append(ru);
         }
-        scrollTo(0, scrollY + top(note) - inset() - 20);
+      }
+      const a = info.querySelector('a');
+      a.href = '#features-' + step(hit.n);
+      a.textContent = 'See the evidence';
+      row(hit.n).closest('.stanza').querySelector('details').before(info);
+      if (jump) {
+        locate({ id: prefix + step(hit.n), line: hit.n, act }, true);
+        status(label + '. ' + hit.text);
+      }
+      drawReading();
+    }
+
+    function anchorLine() {
+      const y = inset();
+      const el = rows.find((item) => top(item) >= y - 4 && top(item) < bottom()) ||
+        rows.findLast((item) => top(item) < y) || rows[0];
+      const line = +el.dataset.line;
+      return { id: prefix + step(line), act, line, offset: top(el) };
+    }
+
+    function paint(selected = chosen?.id) {
+      show(panel, lens.open);
+      more.setAttribute('aria-expanded', String(lens.open));
+      for (const key of [...Object.keys(labels), 'russian', 'notes'])
+        translation.classList.toggle('show-' + key, lens[key]);
+      for (const el of many('[data-help]', bar)) show(el, lens[el.dataset.help]);
+      for (const el of many('[data-thread-key]', bar)) pressed(el, lens.thread === el.dataset.threadKey);
+      for (const el of many('[data-lens]', bar)) pressed(el, lens[el.dataset.lens]);
+      for (const el of many('[data-action]', bar)) {
+        const key = el.dataset.action;
+        if (key in lens) pressed(el, lens[key]);
+      }
+      selector.value = lens.russian ? lens.lower : 'english';
+      translation.classList.toggle('lower-literal', lens.lower === 'literal');
+      translation.classList.toggle('no-gloss', !lens.gloss);
+      translation.dataset.threadChoice = lens.thread;
+      bar.querySelector('output').textContent = '';
+      clearOccurrence();
+      occurrences = collect();
+      if (selected && lens.meaning) selectOccurrence(occurrences.find((x) => x.id === selected), false);
+      drawReading();
+    }
+
+    function writeParams(params) {
+      if (Object.keys(labels).some((key) => lens[key] !== defaults[key]))
+        params.set('layers', Object.keys(labels).filter((key) => lens[key]).join('.'));
+      if (lens.russian !== defaults.russian) params.set('parallel', lens.russian ? '1' : '0');
+      if (lens.gloss) params.set('gloss', 'on');
+      if (lens.lower === 'literal') params.set('lower', 'literal');
+      if (!lens.arcs) params.set('arcs', 'off');
+      if (lens.thread !== 'all') params.set('thread', lens.thread);
+      if (chosen) params.set('hit', chosen.id);
+      if (lens.open) params.set('panel', 'open');
+      if (lens.notes) params.set('notes', '1');
+    }
+
+    function readParams(params, mode, thread) {
+      if (mode || ['layers', 'parallel', 'lower', 'gloss', 'arcs', 'thread', 'hit', 'panel', 'notes', 'note']
+        .some((key) => params.has(key))) {
+        lens = { ...defaults };
+        if (mode === 'sound') Object.assign(lens, { beat: true, sound: true, russian: true });
+        if (thread) Object.assign(lens, { meaning: true, russian: true, thread });
+        if (params.has('layers')) {
+          const layers = params.get('layers').split('.');
+          lens.beat = layers.includes('beat');
+          lens.sound = layers.includes('sound') || layers.includes('rhyme');
+          lens.meaning = layers.includes('thread') || layers.includes('meaning');
+        }
+        if (params.has('parallel')) lens.russian = params.get('parallel') !== '0';
+        if (names.includes(params.get('thread'))) lens.thread = params.get('thread');
+        lens.arcs = params.get('arcs') !== 'off';
+        lens.gloss = params.get('gloss') === 'on';
+        lens.lower = params.get('lower') === 'literal' ? 'literal' : 'poetic';
+        lens.notes = params.has('notes') || params.has('note');
+        lens.open = params.get('panel') === 'open';
+        paint(params.get('hit'));
+      }
+    }
+
+    function adjust(btn) {
+      const { action, lens: key, threadKey } = btn.dataset;
+      const p = anchorLine();
+      const gap = p.offset - inset();
+      if (action === 'syllables') {
+        const line = chosen?.n || p.line;
+        const side = lens.russian && mobile.matches && lens.lower === 'literal' ? '.ru' : '.en';
+        const beats = many(side + ' strong', row(line)).map((x) => x.textContent);
+        bar.querySelector('output').textContent = 'Line ' + line + ' · ' + beats.join(' · ');
+        return;
+      }
+      if (action === 'previous' || action === 'next') {
+        const count = occurrences.length;
+        if (!count) return;
+        historyWrite(false);
+        let index = occurrences.indexOf(chosen);
+        const direction = action === 'previous' ? -1 : 1;
+        if (index === -1) index = direction === 1 ? -1 : 0;
+        selectOccurrence(occurrences[(index + direction + count) % count], true);
+        historyWrite(true);
+        return;
+      }
+      if (action === 'pairs') {
+        lens.notes = true;
+        lens.open = false;
+        paint();
+        const note = row(p.line).closest('.stanza').querySelector('details');
+        const pairs = note.querySelector('details');
+        note.open = true;
+        pairs.open = true;
+        scrollTo(0, scrollY + top(note) - inset() - 14);
         focus(pairs.querySelector('summary'));
+        historyWrite(false);
+        return;
       }
-      return;
+      if (btn === selector) {
+        lens.russian = selector.value !== 'english';
+        if (lens.russian) lens.lower = selector.value;
+      } else if (action === 'clear') {
+        Object.assign(lens, { beat: false, sound: false, meaning: false, thread: 'all', open: false });
+      } else if (action === 'options') lens.open = !lens.open;
+      else if (threadKey) lens.thread = threadKey;
+      else if (key) lens[key] = !lens[key];
+      else if (action in lens) {
+        lens[action] = !lens[action];
+        if (action === 'gloss' && lens.gloss) lens.russian = true;
+        if (action === 'russian' && !lens.russian) lens.gloss = false;
+      }
+      paint();
+      if (threadKey && lens.meaning) {
+        const hit = occurrences.find((x) => x.n >= p.line) || occurrences[0];
+        selectOccurrence(hit, true);
+      } else {
+        // Hold the same line under the toolbar, even when a language wraps.
+        p.offset = Math.max(inset() + 4, Math.min(inset() + gap, bottom() - row(p.line).offsetHeight));
+        locate(p);
+      }
+      if (btn.hidden || btn.closest('[hidden]')) focus(more);
+      requestUpdate();
+      historyWrite(false);
     }
-    const first = !lens.exploring;
-    if (action === 'exit') lens = blank();
-    else if (action === 'clear') {
-      Object.assign(lens, { beat: false, meaning: false, sound: false, thread: 'all' });
-      for (const item of many('.stanza-note details:first-of-type', translation)) item.open = false;
-    } else {
-      lens.exploring = true;
-      if (first) lens.open = true;
-      if (key) lens[key] = !lens[key];
-      if (threadKey) lens.thread = threadKey;
-      if (lower) lens.lower = lower;
-      if (['russian', 'gloss', 'arcs'].includes(action)) lens[action] = !lens[action];
-      if (btn.id === 'toggle-lenses') lens.open = !lens.open;
-    }
-    paintLenses();
-    const id = before?.id;
-    if (id && lens.meaning)
-      selectOccurrence(
-        occurrences.find((x) => x.id === id),
-        false,
-      );
-    if (threadKey && lens.meaning) {
-      const hit = occurrences.find((x) => x.n >= p.line) || occurrences[0];
-      selectOccurrence(hit, true);
-    } else if (!first || lens.exploring) {
-      const initialRow = row(p.line);
-      p.offset = Math.max(
-        inset() + 8,
-        Math.min(inset() + gap, innerHeight - initialRow.offsetHeight - 16),
-      );
-      locate(p);
-      if (first && lens.exploring) {
-        if (p.line >= 25) locate({ id: 'english-s7', act: 6, line: 25, offset: inset() + 25 });
-        focus(btn);
+
+    function select(part) {
+      if (!lens.meaning) return;
+      const hit = occurrences.find((x) => x.nodes.includes(part));
+      if (hit) {
+        selectOccurrence(hit, false);
+        historyWrite(false);
       }
     }
-    status(lens.exploring ? byId('summary').textContent : 'Plain English');
-    requestUpdate();
-    historyWrite(false);
+
+    translation.addEventListener('toggle', drawReading, true);
+    return {
+      act, section, rows, bar, inset, anchorLine, drawReading, adjust, select, writeParams, readParams,
+      save: () => ({ ...lens, selected: chosen?.id }),
+      restore(state) {
+        const { selected = null, ...marks } = state || defaults;
+        lens = { ...defaults, ...marks };
+        paint(selected);
+      },
+      close() {
+        if (lens.open) {
+          adjust(more);
+          focus(more);
+        }
+      },
+    };
   }
 
   // The full archive is already in the document. Only comparisons are assembled on demand.
@@ -790,25 +878,8 @@
     id = aliases[id] || id;
     return { id, params };
   }
-  function applyLink(params, mode) {
-    if (params.has('language') && ['literal', 'poetic', 'auto'].includes(params.get('language')))
-      root.dataset.language = params.get('language');
-    if (params.has('layers')) {
-      const layers = params.get('layers').split('.');
-      lens.beat = layers.includes('beat');
-      lens.sound = layers.includes('sound') || layers.includes('rhyme');
-      lens.meaning = layers.includes('thread') || layers.includes('meaning');
-    }
-    if (params.has('parallel')) lens.russian = true;
-    if (mode) lens.russian = true;
-    if (names.includes(params.get('thread'))) lens.thread = params.get('thread');
-    lens.arcs = params.get('arcs') !== 'off';
-    lens.gloss = params.get('gloss') !== 'off';
-    lens.lower = params.get('lower') === 'literal' ? 'literal' : 'poetic';
-    if (params.has('layers') || lens.russian) lens.exploring = true;
-    if (params.get('panel') === 'open') lens.open = true;
-  }
   function route(raw, saved, evidence, giveFocus = true) {
+    cancelAdvance();
     busy = true;
     const { params, id: requested } = parseAddress(raw);
     let id = aliases[saved?.p.id] || saved?.p.id || requested;
@@ -824,7 +895,6 @@
           ...snapshot(),
           appendix: '',
           resume: null,
-          lens: blank(),
           p: { id: from.id, act: +from.dataset.act, name: from.dataset.name },
         };
     }
@@ -834,11 +904,10 @@
     }
     const cameFromArchive = !!appendix;
     if (saved) {
-      lens = { ...saved.lens };
       root.dataset.language = saved.language;
       resume = saved.resume;
       Object.assign(archive, saved.archive);
-      for (const el of many('#translation details,.appendix-page details')) {
+      for (const el of many('.annotated details,.appendix-page details')) {
         el.open = saved.opened.includes(
           el.id || el.closest('[id]')?.id + ':' + el.querySelector('summary').textContent,
         );
@@ -855,25 +924,20 @@
       appendix = '';
       show(byId('appendices'), false);
       show(book, true);
-      const jump = id.match(/^(plain|sound|meaning-(\w+)|compare)-(\d)$/);
-      if (!saved && (jump || params.has('layers') || id === 'v26-1' || target.matches('.take')))
-        lens = blank();
-      if (jump) {
-        const [, key, thread, n] = jump;
-        if (key === 'plain') lens = blank();
-        if (key === 'compare' && !evidence)
-          Object.assign(lens, { beat: true, meaning: true, sound: true });
-        if (key === 'sound') Object.assign(lens, { beat: true, sound: true });
-        if (thread) Object.assign(lens, { meaning: true, thread });
-        id = (key === 'plain' ? 'original' : 'english') + '-s' + n;
-      }
+      const shortcut = id.match(/^(plain|sound|meaning-(\w+))-(\d)$/);
+      if (shortcut) id = (shortcut[1] === 'plain' ? 'original' : 'english') + '-s' + shortcut[3];
+      const reader = forElement(byId(id));
       if (!saved) {
-        if (id === 'english' || id === 'opening') lens = blank();
         if (id === 'original' || id.startsWith('original-')) root.dataset.language = 'auto';
-        applyLink(params, jump && jump[1] !== 'plain');
+        if (['literal', 'poetic', 'auto'].includes(params.get('language')))
+          root.dataset.language = params.get('language');
       }
       settings();
-      paintLenses();
+      if (saved) editions.forEach((r, i) => r.restore(saved.readings?.[i]));
+      else {
+        reader?.readParams(params, shortcut?.[1], shortcut?.[2]);
+        editions.forEach((r) => r.drawReading());
+      }
       if (
         cameFromArchive ||
         saved ||
@@ -882,20 +946,14 @@
         id.startsWith('original')
       )
         measure();
-      const selected = saved?.selected || params.get('hit');
-      if (selected)
-        selectOccurrence(
-          occurrences.find((x) => x.id === selected),
-          false,
-        );
-      if (params.has('note')) byId('note-1').open = true;
-      if (evidence) {
-        for (const el of many('[data-f~="' + CSS.escape(evidence) + '"]', translation))
+      if (params.has('note') && reader) reader.section.querySelector('details').open = true;
+      if (evidence && reader) {
+        for (const el of many('[data-f~="' + CSS.escape(evidence) + '"]', reader.section))
           el.classList.add('hit');
       }
       let line = +params.get('line');
       if (!Number.isInteger(line) || line < 1 || line > 28) line = null;
-      const p = saved?.p || { id, line, act: id.startsWith('original') ? 1 : 6 };
+      const p = saved?.p || { id, line, act: reader?.act || 1 };
       locate(p, giveFocus);
     }
     busy = false;
@@ -923,13 +981,7 @@
     const el = e.target.closest('a,button');
     if (!el) {
       const part = e.target.closest('.trip [data-thread]');
-      if (part && lens.meaning && !String(getSelection())) {
-        const hit = occurrences.find((x) => x.nodes.includes(part));
-        if (hit) {
-          selectOccurrence(hit, false);
-          historyWrite(false);
-        }
-      }
+      if (part && !String(getSelection())) forElement(part)?.select(part);
       return;
     }
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -986,8 +1038,8 @@
         setPreference(id, false);
       }
       configure('lang', 'auto');
-    } else if (el.closest('#explorer') && el.matches('button')) {
-      adjustLenses(el);
+    } else if (el.closest('.marks') && el.matches('button')) {
+      forElement(el).adjust(el);
     } else if (d.filter || 'clear' in d) {
       if ('clear' in d) archive.group = 'all';
       archive.filter = d.filter || 'all';
@@ -1001,6 +1053,7 @@
   }
   function change(e) {
     const { id, value, checked, selectedIndex } = e.target;
+    if (e.target.matches('.language-pair')) return forElement(e.target).adjust(e.target);
     if (['reduce', 'linear', 'say'].includes(id)) return configure(id, checked);
     if (id === 'feature-stanza') {
       archive.group = value;
@@ -1032,6 +1085,7 @@
     menu.append(byId('contents'));
     root.classList.add('js');
     settings();
+    editions.forEach((r) => r.restore());
     history.scrollRestoration = 'manual';
     // ScrollTrigger otherwise restores its initial 'auto' mode on refresh,
     // letting the browser override the passage restored by popstate.
@@ -1039,11 +1093,14 @@
     document.addEventListener('click', click);
     document.addEventListener('change', change);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.open && lens.open) {
-        adjustLenses(byId('toggle-lenses'));
-        byId('toggle-lenses').focus();
-      }
+      if (e.key === 'Escape' && !menu.open) (forElement(e.target) || forAct(place?.act))?.close();
+      if (e.target !== nextButton || !['Enter', ' '].includes(e.key)) cancelAdvance();
     });
+    for (const event of ['wheel', 'touchstart', 'touchmove', 'pointerdown']) {
+      window.addEventListener(event, (e) => {
+        if (event === 'wheel' || event === 'touchmove' || !e.composedPath().includes(nextButton)) cancelAdvance();
+      }, { passive: true });
+    }
     window.addEventListener('scroll', requestUpdate, { passive: true });
     // Refreshing after a long reading should not lose the last stop.
     window.addEventListener('pagehide', () => {
@@ -1061,6 +1118,7 @@
     });
     let timer, resizePlace;
     const resize = () => {
+      cancelAdvance();
       resizePlace ??= place;
       clearTimeout(timer);
       timer = setTimeout(() => {
@@ -1070,7 +1128,6 @@
     };
     window.addEventListener('resize', resize);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', resize);
-    byId('translation').addEventListener('toggle', drawReading, true);
     const raw = location.hash;
     route(
       raw === '#contents' ? '#opening' : raw || '#opening',

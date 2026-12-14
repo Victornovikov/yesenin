@@ -51,7 +51,7 @@
       return { id: frame.id, continuation: continuation + remaining / pages };
     }
     const next = frames[frame.i + 1];
-    return { id: next ? next.id : 'english' };
+    return { id: next ? next.id : 'combined' };
   }
   if (typeof document === 'undefined') {
     module.exports = { measureTravel, frameAt, nextFrame };
@@ -142,12 +142,10 @@
     let frames = [],
       travel = 0,
       trigger,
-      finish,
       active,
       current,
       timeline;
     const root = document.documentElement;
-    const solo = element('english');
     const normal = () =>
       !available ||
       innerHeight < 440 ||
@@ -173,9 +171,6 @@
       clearFrame();
       trigger?.kill();
       trigger = null;
-      finish?.scrollTrigger?.kill();
-      finish?.revert();
-      finish = null;
       guide.style.height = '';
       root.classList.remove('camera');
       for (const node of takes) node.querySelector('.composition').style.top = '';
@@ -338,7 +333,8 @@
       for (const svg of all(stage, '.arcs')) svg.remove();
       const header = element('mast').querySelector('.top').offsetHeight + 1;
       const top = compact.matches ? 76 : 88;
-      const height = Math.max(180, innerHeight - header);
+      const dock = element('turn').offsetHeight;
+      const height = Math.max(180, innerHeight - header - dock);
       guide.style.setProperty('--top', header + 'px');
       guide.style.setProperty('--height', height + 'px');
       travel = 0;
@@ -367,20 +363,6 @@
         onUpdate: (self) => paint(self.progress * travel),
         onRefresh: (self) => paint(self.progress * travel),
       });
-      // The actual continuous E poem is the final shot. There is no clone.
-      finish = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: solo, start: 'top bottom', end: 'top 48%', scrub: true },
-      });
-      const tail = frames.at(-1).body;
-      finish.to(all(tail, '.ru,.gl,.pron,.arcs,.caption'), { opacity: 0, duration: 0.48 }, 0.12);
-      finish.to(all(tail, '.en'), { opacity: 0, duration: 0.34 }, 0.43);
-      finish.fromTo(
-        solo.querySelector('.english-title'),
-        { x: compact.matches ? 0 : 48, opacity: 0.28 },
-        { x: 0, opacity: 1, duration: 0.7 },
-        0.3,
-      );
       paint(trigger.progress * travel);
     }
 
@@ -401,11 +383,25 @@
         name: frame.node.dataset.name,
       };
     }
+    function next() {
+      if (!here()) return null;
+      const y = scrollY - trigger.start;
+      const target = nextFrame(frames, y);
+      const incoming = frames[frameAt(frames, y).frame.i + 1];
+      if (incoming && incoming.id === target.id) {
+        // Skip the stationary reading time on either side of a button turn.
+        // The passage itself eases in and out in transition().
+        const start = trigger.start + incoming.start;
+        const end = start + incoming.arrival * (motion[incoming.move][3] + 0.04);
+        target.range = { start, end };
+      }
+      return target;
+    }
     return {
       rebuild,
       position,
       here,
-      next: () => here() && nextFrame(frames, scrollY - trigger.start),
+      next,
       destroy,
       update: () => trigger && ScrollTrigger.update(),
       refresh: () => trigger && ScrollTrigger.refresh(),

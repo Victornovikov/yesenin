@@ -24,7 +24,7 @@ LEGACY = {
     "choices": "ax05", "comparison": "ax03", "six": "ax03", "sunny": "w5-2",
     "village": "w6-2", "voice": "ax09-5", "endings": "ax02-4", "host": "w7-3",
     "method": "ax08", "credits": "ax10", "colophon": "ax10", "appendix": "ax01",
-    "v01-1": "opening", "v24-2": "english", "explore": "v26-1",
+    "v01-1": "opening", "v01-2": "opening", "v24-2": "english", "explore": "v26-1",
     "ax01-1": "ax01", "ax01-2": "english", "ax04-1": "ax04", "ax04-2": "d1-1",
     "ax04-3": "attempts-2", "ax04-4": "attempts-2", "ax04-5": "ax04",
     "ax05-1": "ax05", "ax05-2": "w1-3", "ax05-3": "wordbook-1",
@@ -200,11 +200,6 @@ class Edition:
         if key == 'v03-5':
             quote = ('<div class="word-change" lang="ru">'
                      '<span>ни<b>че</b>го</span><span>ни<b>ко</b>го</span></div>')
-        if key == 'v23-4':
-            note = ('<p class="reading-key"><b>Bold · beats</b><i>Italics · rhyme and echo</i>'
-                    '<span>Color · recurring meanings</span></p>'
-                    '<p class="arc-key">Solid arcs join rhymes. Dotted arcs join echoes.</p>'
-                    '<a class="enhanced" href="#compare-1">All seven stanzas with lenses ↗</a>')
         if copy and 'through' in shot and not shot.get('english_only'):
             verse = '<br>'.join(self.rows[n]["en"] for n in (added or lines))
             quote = f'<div class="translation-quote"><small>In the translation</small>{verse}</div>' + quote
@@ -221,38 +216,40 @@ class Edition:
           </div>
         </section>'''
 
-    def poem(self, english=False):
+    def poem(self, kind='original'):
         stanzas = []
         for s in self.stanzas:
             n = s['n']
-            kind = 'english' if english else 'original'
-            step = f'v{25 if english else 2:02}-{n}'
-            self.aliases[step] = f'{kind}-s{n}'
-            self.aliases[('read-' if english else 'rus-') + str(n)] = f'{kind}-s{n}'
-            start = f'<section class="stanza" id="{kind}-s{n}" data-n="{n}" aria-label="Stanza {n}">'
-            if english:
-                start += f'<span id="plain-{n}"></span><span id="sound-{n}"></span><span id="compare-{n}"></span>'
+            target = f'compare-{n}' if kind == 'comparison' else f'{kind}-s{n}'
+            if kind != 'comparison':
+                english = kind == 'english'
+                self.aliases[f'v{25 if english else 2:02}-{n}'] = target
+                self.aliases[('read-' if english else 'rus-') + str(n)] = target
+            start = f'<section class="stanza" id="{target}" data-n="{n}" aria-label="Stanza {n}">'
+            if kind == 'english':
+                start += f'<span id="plain-{n}"></span><span id="sound-{n}"></span>'
                 start += ''.join(f'<span id="meaning-{key}-{n}"></span>' for key in THREADS)
             for i in line_numbers(n):
                 r = self.rows[i]
                 ru = f'<div class="ru" lang="ru">{r["ru"]}</div><div class="gl">{r["gl"]}</div>'
                 en = f'<div class="en">{r["en"]}</div>'
-                if english:
+                if kind != "original":
                     line = f'<div class="counterpart">{ru}</div>{en}'
                     rowclass = "trip"
                 else:
                     line = ru + f'<div class="pron" lang="ru-Latn">{r["pron"]}</div>' + en
                     rowclass = "pair"
                 start += f'<div class="{rowclass}" data-line="{i}">{line}</div>'
-            if english:
-                start += self.stanza_note(n, s)
+            if kind != "original":
+                start += self.stanza_note(n, s, target)
             elif n == 1:
                 start += ('<aside id="v01-3" class="gloss-note" aria-label="Hyphens in the literal English">'
                           f'{rich(self.book["gloss_note"])}</aside>')
             stanzas.append(start + '</section>')
         return '\n'.join(stanzas)
 
-    def stanza_note(self, n, stanza):
+    def stanza_note(self, n, stanza, target):
+        prefix = 'compare-' if target.startswith('compare-') else ''
         evidence = ''.join(link(f['id'], self.names[f['id']]) for f in stanza["features"])
         keys = []
         for k, p in self.book['pairs'].items():
@@ -267,12 +264,12 @@ class Edition:
                     keys.append(f'<div class="key-{side}"><small>{name} · {lo} / {hi}</small> '
                                 f'<i{lang}>{escape(a)} — {escape(b)}</i></div>')
             keys.append(f'<p>{prose(p["note"])}</p>')
-        return f'''<details class="stanza-note" id="note-{n}"><summary>Stanza {n} notes</summary>
+        return f'''<details class="stanza-note" id="{prefix}note-{n}"><summary>Stanza {n} notes</summary>
           {rich(self.notes["joint"][n-1])}
           <details><summary>Sound pairs</summary>{"".join(keys)}</details>
           <details><summary>See the evidence</summary><nav class="evidence-links">{evidence}</nav></details>
           <nav class="links">{link(f"attempts-{n}", "Drafts of this stanza")}
-          {link(f"wordbook-{n}", "Word choices")}<a href="#english-s{n}" data-fold>Return to the poem</a></nav>
+          {link(f"wordbook-{n}", "Word choices")}<a href="#{target}" data-fold>Return to the poem</a></nav>
         </details>'''
 
     def excerpt(self, lines, mode='both', selected=None, sound=False):
@@ -464,20 +461,57 @@ class Edition:
             first = scene["shots"][0]["id"]
             links.append(link(first, scene["title"]))
             for shot in scene['shots']:
-                if shot["id"] != "v24-2":
-                    scenes.append(self.frame(shot, scene))
-        for i, key in enumerate(["original", "v03-1", "v12-1", "v15-1", "v22-1", "english", "v26-1"]):
+                scenes.append(self.frame(shot, scene))
+        for i, key in enumerate(["original", "v03-1", "v12-1", "v15-1", "combined", "english", "v26-1"]):
             acts.append(link(key, self.book['acts'][i]))
-        original, english = self.poem(), self.poem(True)
+        original, comparison, english = self.poem(), self.poem("comparison"), self.poem("english")
         appendix = self.appendix()
         chapters = ''.join(acts)
         for key in THREADS:
             first = next(n for n, r in self.rows.items() if f'data-thread="{key}"' in r['ru'])
             self.aliases[f'thread-{key}'] = f'meaning-{key}-{stanza_of(first)}'
         aliases = ''.join(alias(old, dest) for old, dest in self.aliases.items())
-        return dict(guided='\n'.join(scenes), original=original, english=english, appendix=appendix,
+        return dict(guided='\n'.join(scenes), original=original, comparison=comparison, english=english, appendix=appendix,
+                    comparison_controls=self.controls('comparison'), english_controls=self.controls('english'),
                     chapters=chapters, scenes=''.join(links), aliases=aliases,
                     stanza_links=''.join(f'<div>{ref(name)}<nav class="links">'
-                                         + ''.join(link(f'{key}-s{j}',str(j)) for j in range(1,8))+'</nav></div>'
-                                         for key, name in [('original','Original with literal English'),('english','English translation')]),
-                    thread_buttons=''.join(f'<button data-thread-key="{k}">{v}</button>' for k,v in THREADS.items()))
+                                         + ''.join(link(f'{key}{j}', str(j)) for j in range(1,8))+'</nav></div>'
+                                         for key, name in [('original-s','Original with literal English'),
+                                                           ('compare-','Full comparison'), ('english-s','English translation')]))
+
+    def controls(self, section):
+        threads = ''.join(f'<button data-thread-key="{k}">{v}</button>' for k, v in THREADS.items())
+        return f'''<div class="marks enhanced" role="group" aria-label="Reading options">
+          <div class="mark-row">
+            <div class="switches">
+              <button data-lens="beat">Rhythm</button>
+              <button data-lens="sound">Rhyme</button>
+              <button data-lens="meaning">Meaning</button>
+            </div>
+            <div class="switches languages-wide">
+              <button data-action="russian">Russian</button>
+              <button data-action="gloss">Literal English</button>
+            </div>
+            <select class="language-pair" aria-label="Languages">
+              <option value="poetic">Russian + English</option>
+              <option value="literal">Russian + literal English</option>
+              <option value="english">English only</option>
+            </select>
+            <button data-action="options" aria-expanded="false" aria-controls="{section}-options">More</button>
+          </div>
+          <div id="{section}-options" class="mark-options" hidden>
+            <div class="links"><button data-action="notes">Stanza notes</button>
+              <button data-action="clear">Clear marks</button></div>
+            <div data-help="beat"><button data-action="syllables">Show beats for this line</button> <output></output></div>
+            <div data-help="sound">
+              <p>Solid arcs join rhymes. Dotted arcs join echoes.</p>
+              <div class="links"><button data-action="arcs">Show arcs</button>
+                <button data-action="pairs">Sound pairs</button></div>
+            </div>
+            <div data-help="meaning">
+              <div class="links"><button data-thread-key="all">All meanings</button>{threads}</div>
+              <div class="links"><button data-action="previous">← Previous occurrence</button>
+                <button data-action="next">Next occurrence →</button></div>
+            </div>
+          </div>
+        </div>'''

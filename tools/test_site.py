@@ -93,8 +93,11 @@ class EditionTests(unittest.TestCase):
     def test_continuous_readings_and_lenses(self):
         self.assertEqual(len(self.edition["acts"]), 7)
         self.assertEqual(self.page.classes["pair"], 28)
-        self.assertEqual(self.page.classes["stanza-note"], len(self.stanzas))
-        self.assertEqual(self.page.classes["trip"], 28)
+        self.assertEqual(self.page.classes["stanza-note"], 2 * len(self.stanzas))
+        self.assertEqual(self.page.classes["trip"], 56)
+        self.assertEqual(self.page.classes["marks"], 2)
+        self.assertEqual(self.page.aliases["v23-4"], "combined")
+        self.assertEqual(self.page.aliases["v01-2"], "opening")
         self.assertEqual(self.page.classes["study-draft"], 6)
         self.assertEqual(self.page.classes["appendix-page"], 10)
         self.assertTrue(self.page.anchors <= {f["id"] for s in self.stanzas for f in s["features"]})
@@ -104,14 +107,14 @@ class EditionTests(unittest.TestCase):
 
     def test_english_reveal_schedule(self):
         frames = self.page.frames
-        self.assertEqual(len(frames), 63)
+        self.assertEqual(len(frames), 62)
         self.assertEqual({move for _, move in frames.values()}, set("PIZHCB"))
-        self.assertEqual({int(key[1:3]) for key in frames}, set(range(3, 24)))
+        self.assertEqual({int(key[1:3]) for key in frames}, set(range(3, 23)))
         self.assertEqual(self.page.classes['map'], 0)
         self.assertEqual(self.page.classes['return-map'], 0)
         self.assertEqual(self.page.classes['earlier-verse'], 13)
         for old, new in {'v04-2': 'v04-3', 'v04-4': 'v04-3', 'v15-2': 'v15-1',
-                         'v23-3': 'v23-4', 'v24-1': 'english', 'v24-2': 'english'}.items():
+                         'v23-3': 'combined', 'v24-1': 'english', 'v24-2': 'english'}.items():
             self.assertEqual(self.page.aliases[old], new)
         self.assertEqual(list(frames)[list(frames).index('v04-1') + 1], 'v04-3')
         reveals = [[2, 2, 4], [6, 8, 8], [9, 10, 12], [13, 14, 16],
@@ -124,13 +127,13 @@ class EditionTests(unittest.TestCase):
             self.assertIn(key, self.page.ids)
 
     def test_rendered_text(self):
-        # The last 28 lines in each language are the aligned, interactive edition.
+        # Both complete editions must preserve all three witnesses.
         for key, path in [("ru", "original.ru.txt"), ("gl", "gloss.en.txt"), ("en", "translation.en.txt")]:
             blocks = build.stanzas_of(POEM / path)
             if blocks[-1] == [self.date]:
                 blocks.pop()
             original = [line for stanza in blocks for line in stanza]
-            self.assertEqual(self.page.lines[key][-len(original):], original)
+            self.assertEqual(self.page.lines[key][-2 * len(original):], original * 2)
 
     def test_gloss_links(self):
         for invalid in [{"missed": ["a"]}, {"dogs": ["missing"]}, {"dogs": ["a"], "dog": ["a"]}]:

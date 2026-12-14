@@ -79,46 +79,122 @@ async function checkRevisions(page) {
   assert.equal(await page.locator('.live .en:visible').count(), 5);
   assert.equal(await page.locator('.live .ru:visible').count(), 0);
   await visit(page, 'v23-4');
-  await page.click('.live .caption a[href="#compare-1"]');
-  assert.equal(await page.locator('#translation.show-sound.show-beat.show-meaning .trip').count(), 28);
+  assert.equal(await page.locator('#parallel.show-sound.show-beat.show-meaning .trip').count(), 28);
+  assert.equal(await page.locator('#parallel .arcs').count(), 7);
+  assert.equal(await page.locator('#translation .ru:visible').count(), 0);
+  assert.equal(await page.locator('#start, #mast #next-view').count(), 0);
 }
 
 async function checkNext(page) {
-  const button = page.getByRole('button', { name: 'Next reading position' });
+  const button = page.locator('#next-view');
+  const { width, height } = page.viewportSize();
   const rect = await button.boundingBox();
-  assert.ok(rect.width >= 44 && rect.height >= 44 && rect.y >= 0 && rect.y < 20);
+  assert.ok(rect.width >= 44 && rect.height >= 44 && rect.x > width / 2);
+  assert.ok(width < 1000 ? rect.y > height - 64 : Math.abs(rect.y + rect.height / 2 - height / 2) < 1);
+  assert.match(await button.innerText(), /Begin/);
+  // A trackpad or touch gesture must take over an unfinished turn.
+  await button.click();
+  await page.waitForFunction(() => scrollY > 5 && document.querySelector('#turn').hasAttribute('data-moving'));
+  await page.evaluate((type) => window.dispatchEvent(new Event(type)), width < 760 ? 'touchstart' : 'wheel');
+  const stopped = await page.evaluate(() => scrollY);
+  await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => scrollY), stopped);
+  assert.equal(await page.locator('#turn').getAttribute('data-moving'), null);
+  await visit(page, 'opening');
   await button.click();
   await page.waitForURL(/#original-s1/);
   await button.press('Enter');
-  await page.waitForURL(/#original-s2/);
+  await page.waitForFunction(() => document.querySelector('#turn').hasAttribute('data-moving'));
+  await page.waitForURL(/#original-s[2-7]/);
   await page.goBack();
   await page.waitForURL(/#original-s1/);
   const result = await page.evaluate(async () => {
+    const dock = document.querySelector('#turn');
     const next = document.querySelector('#next-view');
-    const visited = new Set();
-    const stanzas = [...document.querySelectorAll('.continuous .stanza')];
-    const expected = [...stanzas, ...document.querySelectorAll('.take')].map((el) => el.id);
+    const sections = [...document.querySelectorAll('.reading')];
+    const visited = new Set(), labels = new Set();
+    const lines = [...document.querySelectorAll('.continuous [data-line]')];
+    const expected = [...document.querySelectorAll('.take')].map((el) => el.id);
+    const frame = () => new Promise(requestAnimationFrame);
+    const last = new Map();
+    const limit = () => innerHeight - dock.offsetHeight;
+    const header = document.querySelector('#mast').offsetHeight;
+    const name = (line) => line.closest('.reading').id + '/' + line.dataset.line;
     let count = 0;
-    while (!next.hidden && count++ < 160) {
-      for (const stanza of stanzas) {
-        const box = stanza.getBoundingClientRect();
-        if (box.top >= document.querySelector('#mast').offsetHeight && box.bottom <= innerHeight)
-          visited.add(stanza.id);
+    // The opening turns above run at normal speed. Speed up the exhaustive pass.
+    gsap.globalTimeline.timeScale(12);
+    try {
+      while (count++ < 220) {
+        for (const section of sections) {
+          const edge = header + (section.querySelector('.marks')?.offsetHeight || 0);
+          const rows = [...section.querySelectorAll('.continuous [data-line]')].filter((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.top >= edge - 1 && rect.bottom <= limit() + 1;
+          });
+          rows.forEach((el) => visited.add(name(el)));
+          if (rows.length && last.has(section) && !rows.includes(last.get(section)))
+            throw Error('No overlap at ' + name(rows[0]) + ' after ' + name(last.get(section)));
+          if (rows.length) last.set(section, rows.at(-1));
+        }
+        if (dock.hasAttribute('data-end')) break;
+        const before = scrollY;
+        labels.add(document.querySelector('#turn-label').textContent);
+        next.click();
+        do { await frame(); } while (dock.hasAttribute('data-moving'));
+        if (scrollY <= before) throw Error('Next stalled at ' + location.hash + ' on ' + innerWidth);
+        const live = document.querySelector('.take.live');
+        if (!live || Math.abs(document.querySelector('#stage').getBoundingClientRect().top - header) > 1) continue;
+        const body = live.querySelector('.composition').getBoundingClientRect();
+        if (body.bottom <= limit() + 1 && +getComputedStyle(live.querySelector('.caption')).opacity === 1)
+          visited.add(live.id);
       }
-      const before = scrollY;
-      next.click();
-      await new Promise(requestAnimationFrame);
-      if (scrollY <= before) throw Error('Next stalled at ' + location.hash);
-      const live = document.querySelector('.take.live');
-      if (!live || document.querySelector('#stage').getBoundingClientRect().top >
-        document.querySelector('#mast').offsetHeight + 1) continue;
-      const body = live.querySelector('.composition').getBoundingClientRect();
-      if (body.bottom <= innerHeight + 1 && +getComputedStyle(live.querySelector('.caption')).opacity === 1)
-        visited.add(live.id);
-    }
-    return { missing: expected.filter((id) => !visited.has(id)), done: next.hidden };
+    } finally { gsap.globalTimeline.timeScale(1); }
+    return {
+      missing: [...expected, ...lines.map(name)].filter((id) => !visited.has(id)),
+      done: dock.hasAttribute('data-end'), labels: [...labels],
+    };
   });
-  assert.deepEqual(result, { missing: [], done: true });
+  assert.deepEqual(result.missing, [], 'Unread positions at ' + width + ' ' + result.missing.join(', '));
+  assert.ok(result.done);
+  for (const label of ['Continue', 'Close reading', 'Next note', 'Full comparison', 'English poem'])
+    assert.ok(result.labels.includes(label), label);
+}
+
+async function checkComparison(page) {
+  const section = page.locator('#combined');
+  const marks = section.locator('[data-lens]');
+  await visit(page, 'compare-1');
+  const line = section.locator('[data-line="1"]');
+  assert.equal(await marks.count(), 3);
+  assert.equal(await section.locator('[data-lens][aria-pressed=true]').count(), 3);
+  await page.mouse.wheel(0, -450);
+  await page.waitForTimeout(140);
+  await page.mouse.wheel(0, 450);
+  await page.waitForTimeout(140);
+  assert.equal(await section.locator('[data-lens][aria-pressed=true]').count(), 3);
+  assert.ok(await line.locator('.ru').isVisible());
+  await visit(page, 'compare-3?line=10');
+  const position = () => section.locator('[data-line="10"]').evaluate(el => el.getBoundingClientRect().top);
+  const before = await position();
+  await marks.first().click();
+  assert.ok(Math.abs(await position() - before) < 2);
+  if (page.viewportSize().width < 760) {
+    await section.locator('select').selectOption('literal');
+    assert.equal(await section.locator('.trip .gl:visible').count(), 28);
+    assert.equal(await section.locator('.trip .en:visible').count(), 0);
+    await section.locator('select').selectOption('poetic');
+  } else {
+    await section.locator('[data-action=gloss]').click();
+    assert.equal(await section.locator('.trip .gl:visible').count(), 28);
+    await section.locator('[data-action=gloss]').click();
+  }
+  assert.ok(Math.abs(await position() - before) < 2);
+  await visit(page, 'english');
+  assert.equal(await page.locator('#english [data-lens][aria-pressed=true]').count(), 0);
+  await page.click('#english [data-lens=sound]');
+  await visit(page, 'compare-2');
+  assert.equal(await marks.first().getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.locator('#english [data-lens=sound]').getAttribute('aria-pressed'), 'true');
 }
 
 async function walkthrough(page) {
@@ -151,10 +227,11 @@ async function walkthrough(page) {
     }
     return [stops.size, reverse.size, ...errors];
   });
-  assert.deepEqual(summary, [63, 63]);
+  assert.deepEqual(summary, [62, 62]);
   assert.equal(await page.locator('#original .pair').count(), 28);
   assert.equal(await page.locator('#translation .trip').count(), 28);
   await checkRevisions(page);
+  await checkComparison(page);
   await visit(page, 'v16-1');
   const { width } = page.viewportSize();
   if (width < 760) {
@@ -182,35 +259,38 @@ async function walkthrough(page) {
   await page.click('#menu [data-resume]');
   assert.equal(await page.locator('.live').getAttribute('id'), 'v16-1');
   await visit(page, 'english-s3?line=12&layers=beat.sound.meaning&panel=open');
-  assert.equal(await page.locator('#next-view').isVisible(), false);
   const combos = await page.evaluate(() => {
     const seen = new Set(),
       lines = new Set();
     for (const key of ['beat', 'sound', 'beat', 'meaning', 'beat', 'sound', 'beat', 'meaning']) {
-      document.querySelector('[data-lens=' + key + ']').click();
+      document.querySelector('#english [data-lens=' + key + ']').click();
       seen.add(document.querySelector('#translation').className);
       lines.add(new URLSearchParams(location.hash.split('?')[1]).get('line'));
     }
     return [seen.size, ...lines];
   });
   assert.deepEqual(combos, [8, '12']);
-  await page.click('[data-thread-key=low]');
+  await page.click('#english [data-thread-key=low]');
   assert.match(await page.innerText('.occurrence'), /shirt/);
-  await page.click('[data-action=next]');
+  await page.click('#english [data-action=next]');
   assert.match(await page.innerText('.occurrence'), /shot/);
-  await page.click('[data-thread-key=high]');
+  await page.click('#english [data-thread-key=high]');
   assert.match(await page.innerText('.occurrence'), /of 2/i);
-  await page.click('[data-action=russian]');
+  if (width < 760) await page.selectOption('#english .language-pair', 'poetic');
+  else await page.click('#english [data-action=russian]');
   assert.match(await page.innerText('.occurrence'), /of 3/i);
   await visit(page, 'together/24');
-  await page.click('#note-6>summary');
-  await page.click('#note-6 details:last-of-type summary');
-  await page.click('#note-6 a[href="#s6-dialect"]');
+  await page.click('#combined [data-action=options]');
+  await page.click('#combined [data-action=notes]');
+  await page.click('#combined [data-action=options]');
+  await page.click('#compare-note-6>summary');
+  await page.click('#compare-note-6 details:last-of-type summary');
+  await page.click('#compare-note-6 a[href="#s6-dialect"]');
   await page.click('#s6-dialect a[href="#w6-2"]');
   await page.goBack();
   await page.waitForSelector('#s6-dialect[open]');
   await page.click('#ax06 a[data-resume]');
-  await page.waitForSelector('#note-6[open] details[open]');
+  await page.waitForSelector('#compare-note-6[open] details[open]');
   await visit(page, 'drafts/5?draft=6&show=compare');
   assert.equal(await page.locator('#attempts-2 .compare-lines').count(), 4);
   assert.equal(await page.locator('#attempts-2 ins').first().innerText(), 'Into');
@@ -241,15 +321,17 @@ async function walkthrough(page) {
       [844, 390, {}],
     ]) {
       const page = await open(browser, w, h, options);
-      assert.equal(await page.locator('.take:visible').count(), 63);
+      assert.equal(await page.locator('.take:visible').count(), 62);
       assert.equal(await page.locator('.pair .gl:visible').count(), 28);
-      assert.equal(await page.locator('.trip .en:visible').count(), 28);
+      assert.equal(await page.locator('.trip .en:visible').count(), 56);
       if (options.javaScriptEnabled === false) {
         assert.equal(await page.locator('.draft:visible').count(), 28);
         assert.equal(await page.locator('#next-view').isVisible(), false);
       } else {
         await visit(page, 'v03-1');
         await page.click('#next-view');
+        if (options.reducedMotion) assert.equal(await page.locator('#turn').getAttribute('data-moving'), null);
+        await page.waitForFunction(() => !document.querySelector('#turn').hasAttribute('data-moving'));
         assert.ok(await page.evaluate(() => document.querySelector('#v03-1').getBoundingClientRect().top < 0));
       }
       await page.close();

@@ -54,5 +54,5 @@ test('Next finishes a reveal and pages through a tall note before leaving it', (
   assert.deepEqual(nextFrame(frames, 570), { id: 'b', continuation: 540 });
   assert.deepEqual(nextFrame(frames, 830), { id: 'c' });
   assert.deepEqual(nextFrame(frames, 839.8), { id: 'c' });
-  assert.deepEqual(nextFrame(frames, 1120), { id: 'english' });
+  assert.deepEqual(nextFrame(frames, 1120), { id: 'combined' });
 });
