@@ -225,7 +225,8 @@
       if (el.matches('.take') && p.progress != null) offset = mast.offsetHeight;
       target = scrollY + top(el) - offset;
     }
-    scrollTo(0, Math.max(0, target));
+    // A no-op scroll can still interrupt native momentum on touch screens.
+    if (Math.abs(target - scrollY) >= 0.5) scrollTo(0, Math.max(0, target));
     camera?.update();
     if (giveFocus) focus(el);
     lastID = null;
@@ -1167,14 +1168,23 @@
       if (previousHash !== location.hash) route(location.hash, null);
       previousHash = null;
     });
-    let timer, resizePlace;
-    const resize = () => {
+    let timer, width = innerWidth, height = innerHeight;
+    const resize = (event) => {
+      // Mobile browser bars change the viewport during a swipe. Keep the
+      // camera stable unless we cross the short-screen layout boundary.
+      if (event.type === 'resize' && matchMedia('(pointer: coarse)').matches &&
+          width === innerWidth && Math.abs(innerHeight - height) < height * 0.25 &&
+          (height < 440) === (innerHeight < 440)) {
+        requestUpdate();
+        return;
+      }
       cancelAdvance();
-      resizePlace ??= place;
       clearTimeout(timer);
       timer = setTimeout(() => {
-        applySize(resizePlace);
-        resizePlace = null;
+        width = innerWidth;
+        height = innerHeight;
+        // Use the position reached during the debounce, including any jump.
+        applySize(knownPlace());
       }, 110);
     };
     window.addEventListener('resize', resize);
@@ -1194,9 +1204,9 @@
       if (location.hash !== raw) return;
       if (appendix) {
         const target = byId(parseAddress(raw).id);
-        if (target && target.id !== appendix && Math.abs(scrollY - landing) < 150)
+        if (target && target.id !== appendix && scrollY === landing)
           scrollTo(0, scrollY + top(target) - mast.offsetHeight - 30);
-      } else applySize(Math.abs(scrollY - landing) < 150 ? initial : knownPlace());
+      } else applySize(scrollY === landing ? initial : knownPlace());
     });
   }
 

@@ -65,7 +65,10 @@
   const compact = matchMedia('(max-width:759.98px)');
   const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
   const available = Boolean(window.gsap && window.ScrollTrigger);
-  if (available) gsap.registerPlugin(ScrollTrigger);
+  if (available) {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  }
 
   // An italic word can be split across several spans at beat/meaning boundaries.
   // Measure the ink, including any wrapped lines between the two words, so the
