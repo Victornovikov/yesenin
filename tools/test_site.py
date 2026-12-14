@@ -29,6 +29,7 @@ class Page(HTMLParser):
         self.active = None
         self.aliases = {}
         self.anchors = set()
+        self.frames = {}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -40,6 +41,8 @@ class Page(HTMLParser):
         if attrs.get("href", "").startswith("#"):
             self.links.add(attrs["href"][1:])
         self.classes.update(attrs.get("class", "").split())
+        if "take" in attrs.get("class", "").split():
+            self.frames[attrs["id"]] = (int(attrs["data-built"]), attrs["data-move"])
         if tag == "div" and attrs.get("class") in ("ru", "gl", "en"):
             self.active = attrs["class"]
             self.lines.setdefault(self.active, []).append("")
@@ -86,16 +89,33 @@ class EditionTests(unittest.TestCase):
             for feature in s["features"]:
                 self.assertIn(feature["id"], self.page.ids)
 
-    def test_stitch_reading_and_lenses(self):
-        self.assertEqual(self.page.classes["chapter"], 5)
-        self.assertEqual(self.page.classes["unit"], 28)
-        self.assertEqual(self.page.classes["inspect"], len(self.stanzas))
+    def test_continuous_readings_and_lenses(self):
+        self.assertEqual(len(self.edition["acts"]), 7)
+        self.assertEqual(self.page.classes["pair"], 28)
+        self.assertEqual(self.page.classes["stanza-note"], len(self.stanzas))
         self.assertEqual(self.page.classes["trip"], 28)
-        self.assertEqual(self.page.classes["draftblock"], 6 + 2 * 5)
+        self.assertEqual(self.page.classes["study-draft"], 6)
+        self.assertEqual(self.page.classes["appendix-page"], 10)
         self.assertTrue(self.page.anchors <= {f["id"] for s in self.stanzas for f in s["features"]})
         for s in self.stanzas:
             for lens in ["plain", "meaning-pity", "sound", "compare", "rus", "read"]:
                 self.assertIn(f'{lens}-{s["n"]}', self.page.ids)
+
+    def test_english_reveal_schedule(self):
+        frames = self.page.frames
+        self.assertEqual(len(frames), 74)
+        self.assertEqual({move for _, move in frames.values()}, set("PIZHCB"))
+        self.assertEqual(self.page.aliases['v24-2'], 'english')
+        self.assertEqual({int(key[1:3]) for key in frames}, set(range(3, 25)))
+        reveals = [[0, 2, 4, 4], [5, 6, 8], [10, 10, 12], [14, 15, 16],
+                   [18, 19, 20], [21, 22, 24], [25, 27, 28]]
+        for key, (through, _) in frames.items():
+            scene, shot = map(int, key[1:].split('-'))
+            want = 0 if scene < 15 else 28 if scene > 21 else reveals[scene-15][shot-1]
+            self.assertEqual(through, want, key)
+        self.assertEqual(self.page.classes["entering"], 28)
+        for key in ["v04-3", "v16-1", "v23-4", "v24-1", "ax03", "d2-6", "w1-3", "s6-dialect"]:
+            self.assertIn(key, self.page.ids)
 
     def test_rendered_text(self):
         # The last 28 lines in each language are the aligned, interactive edition.

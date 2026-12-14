@@ -1,0 +1,1330 @@
+# Compiled by tools/screenplay.py alongside the clean verse and the ledger.
+# View presets use inclusive line numbers. A comma folds the gap between extracts.
+# Each focus cue reads 'line:Russian|literal English|poetic English'.
+# Empty fields skip that language. Through is the last line built in English.
+intro: A man in a tavern tells us who gets to be happy. By the end he’s collecting corks. How does he
+  get from one to the other?
+legend: Each Russian line has its English meaning underneath. Hyphens join words that stand for a single
+  Russian word.
+acts:
+- First reading
+- A man in a tavern
+- How the lines work
+- The English takes shape
+- Together
+- The English poem
+- Read it another way
+scenes:
+- title: Who gets what?
+  act: 2
+  shots:
+  - id: v03-1
+    move: Z
+    view: wide 01-08
+    laptop: wide 01-06
+    phone: page 01-04
+    copy:
+    - Let’s go back to his rule.
+  - id: v03-2
+    move: I
+    view: close 01-02
+    focus:
+    - 1:Грубым|To-the-coarse|rough
+    - 2:Нежным|To-the-tender|tender
+    - 1:радость|joy|Joy
+    - 2:печаль|sorrow|Sorrow
+    copy:
+    - The coarse get joy. The tender get sorrow. Run a finger over those first two words. They could describe
+      the feel of skin.
+  - id: v03-3
+    move: H
+    view: close 01-02
+    focus:
+    - 1:дается|is-given|is given
+    - 2:дается|is-given|given
+    copy:
+    - Who hands out these gifts? The same verb comes twice. We never see the giver.
+  - id: v03-4
+    move: P
+    view: page 01-04
+    phone: page 03-04
+    focus:
+    - 3:Мне|To-me|There
+    - 4:Мне|To-me|No
+    - 3:ничего|nothing|nothing
+    - 4:никого|no one|No one
+    copy:
+    - Now he starts two lines with “to me”. He needs nothing. He pities nobody. Is he one of the coarse
+      or one of the tender?
+- title: One word across the white space
+  act: 2
+  shots:
+  - id: v04-1
+    move: C
+    view: page 01-04
+    laptop: page 02-04
+    sound: '1'
+    focus:
+    - 2:|sorrow
+    - 4:|pity
+    copy:
+    - pechál’ · zhál’
+    - Sorrow and pity rhyme. Listen to the way the last word shuts the stanza. One syllable.
+  - id: v04-2
+    move: P
+    view: page 02-07
+    laptop: page 03-06
+    phone: page 04-06
+    threads: pity:4
+    focus:
+    - 4:|no one is a pity
+  - id: v04-3
+    move: H
+    view: page 02-07
+    laptop: page 03-06
+    phone: page 04-06
+    threads: pity:4-6
+  - id: v04-4
+    move: H
+    view: page 02-07
+    laptop: page 03-06
+    phone: page 04-06
+    threads: pity:4-6
+    copy:
+    - The word that ends his denial begins his confession.
+  - id: v04-5
+    move: I
+    view: close 05-06
+    focus:
+    - 5:немного|a-little|a little
+    - 6:бездомных|homeless|with no home
+    copy:
+    - A little pity for himself. He measures it out. For the dogs, he puts no limit on it.
+- title: Who does the walking?
+  act: 2
+  shots:
+  - id: v05-1
+    move: P
+    view: page 05-08
+    threads: high low
+    copy:
+    - A straight road. Where would you expect an honest path to take him?
+  - id: v05-2
+    move: H
+    view: page 05-08
+    focus:
+    - 7:дорога|road|road
+    - 8:привела|has-led|
+    - 7:||has led
+    copy:
+    - Into a tavern. And look who does the leading. The road does. He never says why he went.
+  - id: v05-3
+    move: H
+    view: page 05-08
+    sound: '2'
+    copy:
+    - sobák · kabák
+    - Dogs and tavern. The rhyme puts him in the company of the strays.
+- title: The room
+  act: 2
+  shots:
+  - id: v06-1
+    move: P
+    view: wide 07-12
+    laptop: page 09-12
+    focus:
+    - 9:вы|you|you
+    - 9:дьяволы|devils|bastards
+    - 10:Иль|Or|or not?
+    copy:
+    - He speaks to the room. “Or” makes the second question sound like an answer to a charge we haven’t
+      heard.
+  - id: v06-2
+    move: I
+    view: close 10-12
+    phone: page 10-12
+    focus:
+    - 10:сын страны|son of the country|country's son
+    - 11:Каждый из нас|Each of us|Each of us
+    - 11:закладывал|has-pawned (at some time)|has pawned
+    copy:
+    - For the only time in the poem he can say “us”. What have they all done, at one time or another?
+  - id: v06-3
+    move: H
+    view: close 10-12
+    phone: page 10-12
+    sound: '3'
+    threads: high low
+    copy:
+    - straný · shtaný
+    - Country rhymes with pants. The proof that he belongs is that they’ve all pawned their trousers for
+      a small glass.
+  - id: v06-4
+    move: P
+    view: page 10-14
+    laptop: page 11-14
+    phone: page 12-13
+    copy:
+    - Nobody answers.
+- title: Through the glass
+  act: 2
+  shots:
+  - id: v07-1
+    move: P
+    view: page 13-16
+    focus:
+    - 13:Мутно|Blearily|Hazy
+    - 14:В сердце|In the heart|Heart
+    copy:
+    - He turns to the window. Before he tells us what he sees, he tells us what’s in his chest.
+  - id: v07-2
+    move: I
+    view: word 14
+    focus:
+    - 14:тоска|aching|longing
+    copy:
+    - toská
+    - An ache. For whom? For what? This is as close as we get to a name for the pain.
+  - id: v07-3
+    move: Z
+    view: page 13-16
+    phone: page 14-16
+    threads: heat
+    focus:
+    - 15:Катится|Rolls|Rolling
+    - 16:Улица|The street|the street
+    copy:
+    - Something rolls towards him, soaked in sunlight. We have to wait a line to find out what it is.
+      The whole street.
+- title: The one happy person
+  act: 2
+  shots:
+  - id: v08-1
+    move: P
+    view: wide 15-20
+    laptop: page 16-20
+    phone: page 16-19
+    focus:
+    - 16:Улица|street|street
+    - 17:улице|street|street
+    - 17:мальчик|boy|kid
+    - 19:Мальчик|boy|kid
+    copy:
+    - First a street. Then a boy in it. Watch the two lines that end by describing him.
+  - id: v08-2
+    move: H
+    view: wide 15-20
+    laptop: page 16-20
+    phone: page 16-19
+    sound: 5a
+    focus:
+    - 17:|snotty|nose drippy
+    - 19:|happy|happy
+    copy:
+    - soplívy · schastlívy
+    - Say them one after the other. For a moment it seems impossible for him to be snotty without being
+      happy.
+  - id: v08-3
+    move: Z
+    view: map 01-28
+    threads: joy
+    detail: 1,19
+    copy:
+    - Where have we seen happiness before?
+  - id: v08-4
+    move: C
+    view: pair 01,19-20
+    threads: joy
+    copy:
+    - Joy was supposed to go to the coarse. The only person we actually see happy is a child. How thick
+      is his skin? We have no idea.
+- title: An instruction to a stranger
+  act: 2
+  shots:
+  - id: v09-1
+    move: P
+    view: page 18-22
+    laptop: page 19-22
+    threads: soul:20-21
+    copy:
+    - The boy picks his nose. The man takes up the boy’s verb, says it twice and starts talking to him.
+  - id: v09-2
+    move: I
+    view: close 21-22
+    focus:
+    - 21:мой милый|my dear one|my dear
+    - 22:весь|whole|whole
+    copy:
+    - “My dear one.” His only endearment goes to a child in the street. How far should the boy put his
+      finger in? All the way.
+  - id: v09-3
+    move: P
+    view: page 21-24
+    focus:
+    - 23:эфтой|this-here|don't you go
+    - 23:силой|force|that hard
+    - 24:свою|your own|your own
+    copy:
+    - éftoy
+    - At the tenderest moment a village word slips out. “This here” points back to the force of the boy’s
+      finger.
+  - id: v09-4
+    move: H
+    view: page 21-24
+    sound: '6'
+    threads: soul:22,24
+    copy:
+    - ves’ · lez’
+    - Go as deep as you like in your nose. Just be careful where else you dig.
+- title: What his hands are doing
+  act: 2
+  shots:
+  - id: v10-1
+    move: P
+    view: page 23-28
+    laptop: page 24-28
+    phone: page 24-27
+    focus:
+    - 25:Я|I am|I am
+    - 27:Я|I am|I am
+    copy:
+    - I … I … I. The man who knew how the world worked can barely get through a sentence about himself.
+  - id: v10-2
+    move: I
+    view: close 25-27
+    phone: page 25-27
+    threads: high low
+    copy:
+    - A whole host of bottles. He’s collecting the corks. What does he mean to stop up?
+  - id: v10-3
+    move: P
+    view: page 25-28
+    sound: '7'
+    threads: low:27 soul
+    copy:
+    - rat’ · zatykát’
+    - The last word tells us what the corks are for.
+- title: Why corks?
+  act: 2
+  shots:
+  - id: v11-1
+    move: Z
+    view: wide 17-28
+    laptop: wide 20-28
+    phone: page 20-28
+    threads: soul:20-28 low:27
+    copy:
+    - The boy has a finger. The man has a cork.
+  - id: v11-2
+    move: C
+    view: pair 20-22,24,27-28
+    threads: soul low:27
+    focus:
+    - 24:свою|your own|your own
+    - 28:мою|My|mine
+    copy:
+    - Perhaps the boy is happy because he hasn’t looked inside himself yet. The man sounds as though he
+      has.
+  - id: v11-3
+    move: C
+    view: pair 04,27-28
+    threads: pity soul
+    copy:
+    - We read the drink as a way to seal himself off. A man who says he feels nothing has to keep plugging
+      the place where feeling gets in.
+- title: What keeps time
+  act: 3
+  shots:
+  - id: v12-1
+    move: I
+    view: close 01-02
+    beats: '1'
+    pron: '1'
+    copy:
+    - Tap out the line with a finger. Three beats. Between the first two beats, two light syllables go
+      by. Between the next two, just one.
+  - id: v12-2
+    move: Z
+    view: page 01-04
+    beats: 1-4
+    pron: 1-4
+    copy:
+    - The distances change. The three beats keep coming back. This particular gait has a name in Russian
+      verse, dolnik.
+  - id: v12-3
+    move: P
+    view: page 09-12
+    beats: 9-12
+    pron: 9-12
+    copy:
+    - When he shouts at the room, each odd line runs two syllables past its last beat. Each even line
+      stops on the beat.
+  - id: v12-4
+    move: P
+    view: page 16-20
+    beats: 16-20
+    pron: 16-20
+    focus:
+    - 17:А на||
+    copy:
+    - Two light syllables, “A na”, ease us into the street. Try the last line with a light beat on its
+      first syllable. The gesture almost goes by itself.
+  - id: v12-5
+    move: P
+    view: page 25-28
+    beats: 25-28
+    pron: 25-28
+    copy:
+    - Even here the three beats hold. The breaks in his voice are there in the dots.
+- title: The ends of the lines
+  act: 3
+  shots:
+  - id: v13-1
+    move: Z
+    view: map 01-28
+    sound: all
+    detail: 2-4
+    copy:
+    - Follow the ends of the lines. Most of the firm landings are on the second and fourth. Two stanzas
+      complicate the pattern.
+  - id: v13-2
+    move: I
+    view: page 13-16
+    pron: 13-16
+    sound: 4a 4b
+    focus:
+    - 13:|windows
+    - 15:|having-got-soaked
+    - 14:|heat
+    - 16:|me
+    copy:
+    - Say *ókna* and *izmóknuv*. Windows and a soaking. Those endings just brush against each other. Heat
+      and “me” ring out together.
+  - id: v13-3
+    move: P
+    view: page 17-20
+    pron: 17-20
+    sound: 5b 5a
+    copy:
+    - sukh · nosú
+    - Dry air and a nose make a faint pair. This time listen to the odd lines. The boy’s two adjectives
+      are doing the work.
+- title: Where the words go
+  act: 3
+  shots:
+  - id: v14-1
+    move: Z
+    view: map 01-28
+    threads: high low
+    detail: 7-8,10,12,26-27
+    copy:
+    - Straight road, tavern. Son of the country, pants. A host of bottles, corks. He keeps bringing his
+      grand words down to earth.
+  - id: v14-2
+    move: C
+    view: pair 07-08,10,12,26-27
+    threads: high low
+    copy:
+    - What would happen to his voice if we made any of those low words more dignified?
+  - id: v14-3
+    move: Z
+    view: map 01-28
+    threads: all
+    detail: 4-6
+    copy:
+    - We’ll need his tenderness and his bad manners. Can the same English voice carry both?
+  - id: v14-4
+    move: H
+    view: map 01-28
+    threads: pity:4-6
+    detail: 4-6
+    copy:
+    - Begin with the word he takes back.
+- title: A place for the English
+  act: 4
+  shots:
+  - id: v15-1
+    move: B
+    view: band 01-04
+    phone: page 01-04
+    through: 0
+    copy:
+    - Listen for the first heavy syllable in each line.
+  - id: v15-2
+    move: H
+    view: band 01-04
+    phone: page 01-04
+    through: 2
+    focus:
+    - 1:радость|joy|Joy
+    - 2:печаль|sorrow|Sorrow
+    - 1:дается|is-given|is given
+    - 2:дается|is-given|given
+    copy:
+    - Joy. Sorrow. The two words at the ends of the Russian lines have come to the front. The giving stays.
+  - id: v15-3
+    move: H
+    view: band 01-04
+    phone: page 01-04
+    through: 4
+    beats: 1-4
+    focus:
+    - 3:Мне|To-me|There
+    - 4:Мне|To-me|No
+    copy:
+    - Try starting each English line on the beat. Leave a breath after “for”.
+  - id: v15-4
+    move: C
+    view: band 02-04
+    phone: page 02-04
+    through: 4
+    sound: '1'
+    copy:
+    - pechál’ · zhál’
+    - Sorrow · sorry
+    - Can you hear the end of the first stanza beginning to turn?
+- title: Carry a phrase across the gap
+  act: 4
+  shots:
+  - id: v16-1
+    move: P
+    view: band 03-06
+    laptop: band 04-06
+    phone: page 04-06
+    through: 5
+    threads: pity:4-5
+    focus:
+    - 4:не жаль|no one is a pity|sorry for
+    - 5:Жаль|A-pity|Sorry for
+  - id: v16-2
+    move: H
+    view: band 03-06
+    laptop: band 04-06
+    phone: page 04-06
+    through: 6
+    threads: pity:4-6
+    focus:
+    - 4:не жаль|no one is a pity|sorry for
+    - 5:Жаль|A-pity|Sorry for
+    - 6:Жалко|A-pity|Sorry for
+    - 5:немного|a-little|a little
+    copy:
+    - He finishes with “sorry for”. He starts again with “Sorry for”. Then he says it once more, for the
+      dogs.
+  - id: v16-3
+    move: P
+    view: band 05-08
+    phone: page 05-08
+    through: 8
+    sound: '2'
+    threads: high low
+    focus:
+    - 7:Эта прямая дорога|This straight road|This straight road
+    - 8:привела|has-led
+    - 7:||has led
+    - 8:в кабак|into|Into
+    copy:
+    - Read “home” and “hole” aloud. The vowel lingers. Keep that sound in your ear.
+- title: The turn of a question
+  act: 4
+  shots:
+  - id: v17-1
+    move: P
+    view: band 09-12
+    phone: page 09-12
+    through: 10
+    focus:
+    - 9:вы|you|you
+    - 9:дьяволы|devils|bastards
+    copy:
+    - “Bastards.” He wants an answer from these men. Hear how long he makes them wait for the question
+      to end.
+  - id: v17-2
+    move: H
+    view: band 09-12
+    phone: page 09-12
+    through: 10
+    focus:
+    - 10:Иль|Or|or not?
+    copy:
+    - The little “Or” that opened the Russian question is waiting at the very end of the English one.
+  - id: v17-3
+    move: H
+    view: band 09-12
+    phone: page 09-12
+    through: 12
+    sound: '3'
+    focus:
+    - 11:Каждый из нас|Each of us|Each of us
+    - 12:штаны|pants|shirt off his back
+    - 12:рюмку|a small glass|shot
+    copy:
+    - “The shirt off his back.” And what will they give him for it? One shot.
+- title: Where the heat begins
+  act: 4
+  shots:
+  - id: v18-1
+    move: P
+    view: band 12-16
+    laptop: band 13-16
+    phone: page 13-16
+    through: 14
+    focus:
+    - 13:Мутно|Blearily|Hazy
+    - 14:тоска|aching|longing
+    - 14:сердце|heart|Heart
+    - 14:зной|heat|heat
+    copy:
+    - “Heart” at one end of the line. “Heat” at the other. Longing sits between them.
+  - id: v18-2
+    move: H
+    view: band 13-16
+    phone: page 13-16
+    through: 15
+    threads: heat
+    focus:
+    - 15:Катится|Rolls|Rolling
+    copy:
+    - Rolling, sweating. What is?
+  - id: v18-3
+    move: H
+    view: band 13-16
+    phone: page 13-16
+    through: 16
+    beats: '16'
+    sound: 4b
+    focus:
+    - 16:Улица|The street|the street
+    copy:
+    - The street. It takes until the very last word of the English stanza for it to come into view.
+- title: How the boy comes in
+  act: 4
+  shots:
+  - id: v19-1
+    move: P
+    view: band 16-20
+    laptop: band 16-19
+    phone: page 16-19
+    through: 18
+    beats: '17'
+    threads: heat:18
+    focus:
+    - 16:Улица|The street|the street
+    - 17:улице|the street|the street
+    copy:
+    - One street ends the stanza. The same street opens the next. Suddenly there’s a kid in it.
+  - id: v19-2
+    move: H
+    view: band 16-20
+    laptop: band 16-19
+    phone: page 16-19
+    through: 19
+    sound: 5a
+    focus:
+    - 17:сопливый|snotty|nose drippy
+    - 19:счастливый|happy|happy
+    copy:
+    - The kid comes round twice. Each time the word that describes him waits at the very end. Drippy.
+      Happy.
+  - id: v19-3
+    move: P
+    view: band 17-20
+    phone: page 17-20
+    through: 20
+    beats: '20'
+    copy:
+    - And picking his nose.
+    - How many beats did you give him?
+- title: From the nose to the soul
+  act: 4
+  shots:
+  - id: v20-1
+    move: P
+    view: band 20-24
+    laptop: band 20-22
+    phone: page 20-22
+    through: 21
+    focus:
+    - 20:ковыряет|picks|picking
+    - 21:Ковыряй, ковыряй|Pick, pick|Pick away, pick away
+    - 21:мой милый|my dear one|my dear
+    copy:
+    - “Picking” becomes an invitation. Twice he gives the boy permission. Then, almost under his breath,
+      “my dear”.
+  - id: v20-2
+    move: I
+    view: band 21-22
+    phone: close 21-22
+    through: 22
+    beats: '22'
+    pron: '22'
+    copy:
+    - Shove. Finger. Whole.
+    - Three hard beats. Feel how firmly he presses.
+  - id: v20-3
+    move: P
+    view: band 21-24
+    phone: page 21-24
+    through: 24
+    sound: '6'
+    focus:
+    - 23:эфтой|this-here|don't you go
+    - 23:силой|force|that hard
+    - 24:свою|your own|your own
+    copy:
+    - “Don’t you go.” He’s talking to the boy as if he knew him. Listen to what comes after “whole”. Soul.
+- title: Finish with the corks
+  act: 4
+  shots:
+  - id: v21-1
+    move: P
+    view: band 24-28
+    laptop: band 25-28
+    phone: page 25-28
+    through: 25
+    focus:
+    - 25:Я|I am|I am
+    copy:
+    - The boy gets a warning. The man says “I am gone” and has to begin again.
+  - id: v21-2
+    move: H
+    view: band 24-28
+    laptop: band 25-28
+    phone: page 25-28
+    through: 27
+    focus:
+    - 26:бутылок|bottles'|bottles
+    - 27:пробки|corks|corks
+    - 27:Я|I am|I am
+    copy:
+    - He gets the third “I am” out. At last he can tell us what he’s doing.
+  - id: v21-3
+    move: H
+    view: band 24-28
+    laptop: band 25-28
+    phone: page 25-28
+    through: 28
+    sound: '7'
+    focus:
+    - 28:затыкать|to plug|To plug
+    - 28:мою|My|mine
+- title: Two possessives
+  act: 5
+  shots:
+  - id: v22-1
+    move: Z
+    view: band 21-28
+    laptop: band 23-28
+    phone: page 23-28
+    through: 28
+    threads: soul:24,28
+    focus:
+    - 24:свою|your own|your own
+    - 28:мою|My|mine
+    copy:
+    - Whose soul was he worrying about four lines ago?
+  - id: v22-2
+    move: C
+    view: pair 24,28
+    through: 28
+    threads: soul:24,28
+    focus:
+    - 24:свою|your own|your own
+    - 28:мою|My|mine
+    copy:
+    - Your own.
+    - Mine.
+- title: Together
+  act: 5
+  shots:
+  - id: v23-1
+    move: Z
+    view: band 01-08
+    laptop: band 01-06
+    phone: page 01-06
+    through: 28
+    beats: 1-28
+    copy:
+    - Beats
+    - Count them once in Russian, then in English.
+  - id: v23-2
+    move: H
+    view: band 01-08
+    laptop: band 01-06
+    phone: page 01-06
+    through: 28
+    beats: 1-28
+    sound: all
+    copy:
+    - Rhyme and echo
+    - Listen for the moment sorrow turns into sorry.
+  - id: v23-3
+    move: H
+    view: band 01-08
+    laptop: band 01-06
+    phone: page 01-06
+    through: 28
+    beats: 1-28
+    sound: all
+    threads: all
+    copy:
+    - Meaning
+    - One word can carry a beat, answer a sound and take back a thought.
+  - id: v23-4
+    move: Z
+    view: map 01-28
+    through: 28
+    beats: 1-28
+    sound: all
+    threads: all
+    detail: 2-5
+- title: Let the English stand
+  act: 6
+  shots:
+  - id: v24-1
+    move: H
+    view: map 01-28
+    through: 28
+    detail: 2-5
+  - id: v24-2
+    move: B
+    view: solo 01-12
+    laptop: solo 01-08
+    phone: solo 01-06
+    through: 28
+pairs:
+  '1':
+    lines:
+    - 2
+    - 4
+    ru: solid
+    en: dotted
+    note: Sorrow catches on pity. In English listen inside the line.
+  '2':
+    lines:
+    - 6
+    - 8
+    ru: solid
+    en: dotted
+    note: Dogs and tavern. English holds the vowel in home and hole.
+  '3':
+    lines:
+    - 10
+    - 12
+    ru: solid
+    en: solid
+    note: Country meets pants. The English question gets a one-syllable answer.
+  4a:
+    lines:
+    - 13
+    - 15
+    ru: dotted
+    note: Windows and a soaking. A faint echo.
+  4b:
+    lines:
+    - 14
+    - 16
+    ru: solid
+    en: solid
+    note: Heat meets me. In English heat meets the street.
+  5a:
+    lines:
+    - 17
+    - 19
+    ru: solid
+    en: dotted
+    note: The boy’s two adjectives almost merge. Try the two English endings.
+  5b:
+    lines:
+    - 18
+    - 20
+    ru: dotted
+    note: Dry air and a nose. A trace of the same vowel.
+  '6':
+    lines:
+    - 22
+    - 24
+    ru: solid
+    en: solid
+    note: First the whole finger, then a warning about the soul.
+  '7':
+    lines:
+    - 26
+    - 28
+    ru: solid
+    en: solid
+    note: A host of bottles meets the act of plugging. The English rhyme ends on mine.
+appendix:
+- title: How did we get here?
+  blocks:
+  - 'How did we get here?
+
+    Start with a single decision, or follow one stanza through all six drafts.'
+- title: What works and what slips away
+  blocks:
+  - 'The strongest thing in the English happens in the white space. You finish “No one I’m sorry for.”
+    You draw breath. You have to say “Sorry for myself.” The same little phrase has turned against you.
+
+
+    There’s a price. In Russian, sorrow and pity rhyme right at the ends of the lines. Our “sorrow” and
+    “sorry” catch each other from further away. And if you hear something like love in *жаль*, see how
+    little of it survives in “sorry for”.'
+  - Country and pants. For a second the grandeur of belonging to a country hangs on the trousers a man
+    has pawned. We get a good sharp answer in “not” and “shot”. The shirt off his back makes sense at
+    once in English. What a ridiculous thing to have to leave at the pawnbroker’s, though. Your pants.
+  - Try saying *soplívy* and *schastlívy*. Now try “drippy” and “happy”. The English lets the two words
+    drift apart. On the other two lines even the slight catch between *sukh* and *nosú* is gone. But watch
+    how quickly “picking” becomes “Pick away”.
+  - “Whole” makes a good, hard rhyme with “soul”. Then look at the bottles. In Russian a host of them
+    faces this timid man. In English we’ve stood them in a line. We can hear “mine” coming. We’ve given
+    up the scale of what he faces.
+  - 'The cork still fits. That is the test I keep coming back to. A finger, then a cork, and suddenly
+    the soul is a place you can put something into.
+
+    Read the English again · Follow the six drafts'
+  description: Hear what happened to the first rhyme and the last grand word.
+- title: Six drafts of stanza two
+  blocks:
+  - 'How do you get a man into a tavern?
+
+    He has just said “No one I''m sorry for.” The next line has to take it back. Four lines later he must
+    be inside.'
+  - “Dogs with no door.” We’ve given the dogs a missing door just so the tavern can have one too. What
+    they lack is a home.
+  - Try the colder “I pity”. You can no longer hear the words he has just said coming back. Now read “That
+    led me straight”. What led him? The pity? Yesenin lets the road do the leading. We don’t know why
+    he drinks.
+  - “A little” for himself. “Nothing more” for the dogs. We’ve given him two excuses. He allows himself
+    one. We’ve also lost the second “Sorry”.
+  - At last the dogs have what the line needs. “No home.” Both lines begin with “Sorry”. Say the last
+    word aloud. The weight of “barroom” falls too soon.
+  - “Home” and “hole.” Now he lands hard. So hard we’ve pointed him straight there twice. How many times
+    does Yesenin say it?
+  - Once. “Into” gets him across the threshold. A perfectly straight road has taken him into a drinking
+    hole.
+  - 'Go back one line. Read straight through the gap.
+
+    Why “sorry for”? · See all the drafts'
+  description: How do you get a man into a tavern?
+- title: All 28 drafts
+  blocks:
+  - 'Seven stanzas, 28 drafts. A rejected line sometimes gave us a word worth saving. Choose a stanza
+    to follow it.
+
+    Stanza 1 (4) · Stanza 2 (6) · Stanza 3 (3) · Stanza 4 (2) · Stanza 5 (5) · Stanza 6 (3) · Stanza 7
+    (5)
+
+    Whole stanza · Follow a line · Compare two drafts'
+  - Earlier draft · Later draft · Show changes · Show complete lines · Back to all drafts
+  - Runny and sunny nearly give us the sound. But “sunny” brings the sun across from the previous stanza.
+    The Russian leaves the boy’s happiness unexplained.
+  description: Read any stanza in order or follow one line through its revisions.
+- title: 22 word choices
+  blocks:
+  - 'What would you have said here?
+
+    Chosen · Words we tried · Why · Read it in the stanza · See the drafts'
+  - “I pity” sounds like something he does to somebody. “I’m sorry for” sounds like something he finds
+    himself feeling. Try “care for” and the loss changes again. Now he seems to be talking about affection.
+    And which of the three lets you hear “sorrow” coming back?
+  description: Why “sorry for”? Why a shirt?
+- title: What crossed into English
+  blocks:
+  - 'We marked 63 things we hoped to hear or see again in English. Some were sounds. Some were as small
+    as one pronoun. You may count them differently.
+
+    All 63 · Carried 38 · Moved 2 · Changed 15 · Lost 8 · Added in English 4
+
+    Carried — same work in the same place.
+
+    Moved — the work turns up elsewhere.
+
+    Changed — another device does some of the work.
+
+    Lost — we heard no equivalent.
+
+    Added in English — something the translation does on its own.'
+  description: Look up any of the 63 things we heard or saw in the Russian.
+- title: What English adds
+  blocks:
+  - Home. Hole. Nose. Whole. Soul. Say them slowly. In this English reading, a vowel has been running
+    from the dogs to the boy and on into the man.
+  - “Whole” tells us how far the finger goes. It also sounds exactly like “hole”. English has let an opening
+    into the line before the soul arrives.
+  - The shirt and the shot begin with the same sound. You can hear what the man gave and what he got in
+    exchange.
+  - '“Hazy” could be the man’s eyes. It could be the air shimmering between him and the street. English
+    lets the heat in a little early.
+
+    What crossed into English · Read the English again'
+  description: A vowel runs from a home to a soul.
+- title: How we worked
+  blocks:
+  - 'Before trying a line we wrote down what we wanted a reader to notice. A claim he takes back. A high
+    word that comes to a low end. A soul that has become an opening in the body.
+
+
+    We read [Anton Yakovlev’s translation](https://ruverses.com/sergey-esenin/rude-men-are-good-in-laughing/5342/).
+    His repeated “I pity” carries the reversal. Could we do that and still let the reader hear the rhyme
+    with sorrow?
+
+
+    We started with three strong beats and an exact rhyme on the even lines. We put each draft beside
+    the Russian, marked the beats, followed the recurring words and asked what we could still hear. Sometimes
+    a later line made us open a finished stanza again. The dogs and the tavern ended up sharing a vowel
+    in English. We let that be enough.'
+  - In [“Sir Patrick Spens”](https://sites.williams.edu/sirpatrickspens/the-ballad/), listen for the shorter
+    second and fourth lines coming together in rhyme. In the opening of [Auden’s “As I Walked Out One
+    Evening”](https://poets.org/poem/i-walked-out-one-evening), try three taps to the line. Listen for
+    “Street” and “wheat”. Then go back to “heat” and “street” here.
+  description: Seven rules we learned by breaking them.
+  rules:
+  - '**Leave the cause open.** “That led me” made pity responsible for the drinking. [Read draft 2](#d2-2).'
+  - '**Respect the gap between stanzas.** “Sunny” made the boy an answer to the weather. [Read draft 4](#d5-4).'
+  - '**Make the statement directly.** The word “like” invented a comparison where the street simply moves.
+    [Read draft 1](#d4-1).'
+  - '**Give the low word the landing.** “Barroom” runs past the stress. “Hole” stops there. [Compare drafts
+    4 and 5](#d2-4).'
+  - '**Try the first beat at once.** A row of weak openings softened the speaker’s rule. Save the light
+    syllables for a turn that needs them. [Read draft 1](#d1-1).'
+  - '**Give him one turn of local speech.** “That there” began to sound like an imitation. [Read draft
+    2](#d6-2).'
+  - '**Let a short line stay short.** We could cut “to the bone” and “goes on” without losing anything
+    the boy did. [Read draft 1](#d5-1).'
+- title: Sources and open questions
+  blocks:
+  - The fair copy has no date. A draft of the four lines addressed to the men in the tavern does. We follow
+    the collected edition in dating the poem to 1923. Volume IV prints the [poem on pages 186–187](https://predanie.ru/book/221931-tom-4-stihotvoreniya-ne-voshedshie-v-sobranie-sochineniy/full/#chapter-chapter_127),
+    variants on page 307 and [the editors’ notes on pages 413–414](https://predanie.ru/book/221931-tom-4-stihotvoreniya-ne-voshedshie-v-sobranie-sochineniy/full/#chapter-chapter_306).
+  - The separate 1924 book *Москва кабацкая* (*Moscow of the Taverns*) left this poem out. In *Стихи (1920–24)*,
+    published by Krug later that year, it appears on pages 39–40, fourth of the five poems in the section
+    of that name. On 29 October 1924 Yesenin asked Galina Benislavskaya to include it in the cycle in
+    a proposed collected edition. [Bibliography, volume VII, book 3, pages 377–379](https://biblio.imli.ru/images/abook/russliteratura/Esenin_PSS_7_t7-3_2001.pdf#page=378)
+    · [Letter excerpt, page 98](https://biblio.imli.ru/images/abook/russliteratura/Esenin_PSS_7_t7-3_2001.pdf#page=99).
+  - 'Yuri Libedinsky recalled questioning *эфтой*. Yesenin asked how else he would say it. [The editors](https://predanie.ru/book/221931-tom-4-stihotvoreniya-ne-voshedshie-v-sobranie-sochineniy/full/#chapter-chapter_306)
+    also quote A. Lezhnev’s 1925 review on the tenderness of the first eight lines.
+
+
+    [Dahl’s dictionary](https://www.culture.ru/lectures/dictionaries/57424/evtot) associates related forms
+    with Ryazan and Tambov. [See the 1903 page](https://ru.wikisource.org/wiki/Страница:Толковый_словарь._Том_1_%28Даль_1903%29.djvu/657).
+    How far this particular form traveled is still an open question. “Don’t you go” is our attempt to
+    keep a trace of the speaker’s everyday voice.'
+  - '[Rafael Kleiner reads the poem at Старое радио ↗](https://staroeradio.ru/audio/18186). The archive
+    gives 1922. The collected edition and [this transcript](https://teatr.audio/esenin-sergey-grubym-daetsya-radost)
+    give 1923. Our guide in Roman letters is provisional. Listen for which syllables the reader leans
+    on.'
+  - 'Does “my dear” sound too polished beside “don’t you go”? What else do you hear in *жаль*? We scanned
+    these lines on the page. A read-aloud test of the translation and an independent review have yet to
+    be documented. We welcome other ears.
+
+    [Reading notes](https://github.com/Victornovikov/yesenin/blob/main/poems/yesenin-grubym-daetsya-radost/reading.md)
+    · [Sources and acknowledgments](https://github.com/Victornovikov/yesenin/blob/main/sources.md)'
+  description: The date, the village word and a voice reading the poem.
+- title: Colophon
+  blocks:
+  - 'Sergei Yesenin wrote *Грубым дается радость…* in 1923. Victor Novikov translated it into English
+    on 4–5 December 2026, working with Claude, Anthropic’s AI assistant. Both proposed lines and challenged
+    readings. Victor chose the final wording. The interpretation, scansion and judgments in this edition
+    are our own.
+
+
+    The opening uses a generated stage illustration. The typefaces are Oranienbaum, Spectral and Golos
+    Text. Rafael Kleiner’s performance is linked at its archive.
+
+
+    See something we missed? A line number and what you hear there would help.
+
+    [Drafts and decisions](https://github.com/Victornovikov/yesenin/blob/main/poems/yesenin-grubym-daetsya-radost/path.yaml)
+    · [Suggest a correction ↗](https://github.com/Victornovikov/yesenin/issues) · Back to the opening
+    · Return to the poem'
+  description: Who made this and where to send a correction.
+drafts:
+- - The line has room for “given” and three beats. But all four lines start with a weak “The” or “There’s”.
+    The man sounds slow to make his claim.
+  - Joy and sorrow strike at once. “Care for” makes the denial sound like a refusal of affection. How
+    then will he feel sorry for himself?
+  - “Sorry for” gives us the next stanza. The first two lines have lost a beat each, and we’ve lost the
+    sense of something being handed out.
+  - Take the first word of each line from draft 3 and the act of giving from draft 1. Try all four openings
+    aloud.
+- - The dogs have been made to lack a door so that “door” can rhyme with itself.
+  - “Bar door” has two firm stresses. But “I pity” breaks the repetition, and “That” blames his pity for
+    taking him to the bar.
+  - “Nothing more” adds a second excuse. The stray dogs no longer get their own “Sorry”.
+  - Both apologies are back. The dogs have no home. The last word, “barroom”, trails off after its first
+    syllable.
+  - The dogs’ missing home answers the drinker’s hole. Two “straights” make the speaker press the joke.
+  - Let the road be straight just once. “Into” puts him inside the tavern.
+- - The men sound oddly mild as “devils”. The trousers are hard to believe in this English idiom, and
+    we never learn what “just one” buys.
+  - We can hear him swear and see the shot. The trousers still feel less natural than an English expression
+    for parting with everything.
+  - “The shirt off his back” says how much he gave. Turn the question round and it demands an answer.
+    “Not” meets “shot”.
+- - Keep the sweat and the delayed street. “Like” makes a comparison, and “heart” has no answering sound
+    in the last line.
+  - The street itself rolls and sweats. Heat goes back to the end of its line, ready to rhyme with street.
+- - “To the bone” and “goes on” lengthen the lines. “Full of joy” too neatly repeats the word that opened
+    the poem.
+  - The cuts help. We left the Russian word for happy in the line while we listened for its English partner.
+  - Repeating “kid” gives a sound back to itself. In Russian it is two different adjectives that sound
+    uncannily alike.
+  - “Runny” and “sunny” come wonderfully close. But “sunny” makes the boy part of the sunlight from the
+    previous stanza.
+  - Let the description trail the noun. “Drippy” keeps the nose wet and finds an imperfect answer in “happy”.
+- - The repeated invitation holds. The finger line runs long. “That there muscle” gets in the way of a
+    tender warning.
+  - The finger now goes in on three beats. “That there force” sounds like an impression of a country speaker.
+  - The local turn goes into “don’t you go”. “Your own” brings the warning home, with two adjacent stresses
+    on “own soul”.
+- - “Ready” sounds prepared. The invented holes make the soul a leaking vessel. Keep the act of gathering
+    corks.
+  - “Patrol” marches the bottles through the room. What matters here is how many of them the man sees.
+  - The bottles stand in rows. Read “rows” and “closed” together. The rhyme is still a little short of
+    the hard stop we want.
+  - “I am” comes three times and “line” meets “mine”. But these bottles sound as though they’re queuing,
+    and a patch would mend a tear.
+  - A single “a” puts the bottles in a line. “Plug” lets the man use the corks on the soul itself.
+choices:
+- - “Rough” answers “tender” through touch. “Rude” makes us think first of manners.
+  - The speaker needs a word for sorrow that can come back as part of “sorry”.
+  - “Sorry for myself” is ready to hand in ordinary speech. It lets us take back the very phrase we have
+    just used.
+  - “Is for” can mean “suits”. “Is given” adds a beat and leaves the giver out of sight.
+- - “Dive” has the right level of contempt. “Tavern” falls away at the end. “Saloon” suggests a Western.
+    “Hole” lands on the stress and answers “home”.
+  - The only straight thing Yesenin names is the road. “Into” gives us the direction of travel without
+    insisting on the irony.
+- - “Bastards” sounds like a plausible challenge in this room. “Dogs” would strike the strays he has just
+    pitied. “Swine” puts him above the men.
+  - The English expression conveys how little they have left to give. It costs us the comic specificity
+    of the trousers.
+  - A shot tells us exactly what he pawned the shirt for. “Just one” leaves us guessing.
+- - “Ache” gets nearer to pain with no object. We took the sound of “longing and heat” and accepted the
+    suggestion that he wants something.
+  - “Rolling” lets the street slide across his vision. “Swinging” would make it come back again.
+- - An offhand, small word for a child glimpsed from across the street.
+  - The nose stays in the line. A grin would give the boy an expression the man never mentions. “Sunny”
+    would bring back the sun. “Drippy” and “happy” let us keep two adjectives in answering positions.
+  - The stanza break already turns the eye toward the boy. “In the” supplies the two light syllables before
+    “street”.
+- - The English line can land in precisely the same three places. “Your finger” keeps the address direct
+    and avoids another gesture suggested by “the finger”.
+  - The Russian pointing word sounds local. Let the English warning sound familiar without giving the
+    speaker a specific American address.
+  - “That” still points to the finger. “Hard” measures how much force the boy is using.
+- - “Gone” can mean both very drunk and finished. “Ready” makes him sound prepared for something.
+  - Shyness would make him socially awkward. Timidity lets a little fear into his voice.
+  - “Host” has the grandeur. “Patrol” makes soldiers out of the bottles. Add the article to “in line”
+    and we can see an arrangement, with a rhyme for “mine”.
+  - A cork can stop up an opening. A patch would make us look for a tear.
+  - The corks let us infer that the bottles have been opened. Let the reader decide how empty they are.
+evidence:
+  s1-given:
+    lines: 01-02
+    note: Nobody hands out joy or sorrow by name. Both languages leave the giver outside the picture.
+  s1-rough-tender:
+    lines: 01-02
+    note: You could run a hand over these two words. The English keeps that contrast of textures.
+  s1-rhyme-sorrow-pity:
+    lines: 02,04
+    note: The end rhyme becomes an echo from the beginning of one line to the middle of another.
+  s1-three-beats:
+    lines: 01-04
+    note: Try three taps to each line in our reading of both openings.
+  s1-attack:
+    lines: 01-04
+    note: Each opening can take weight straight away, including the two declarations about himself.
+  s1-hard-close:
+    lines: '04'
+    note: We can put the weight on “for”, but an English preposition has a different finality from one
+      blunt word for pity.
+  s1-emotion-last:
+    lines: 01-02
+    note: The English gives us the feelings first. In Russian we wait until the end of each line to learn
+      the outcome.
+  s1-love-overtone:
+    lines: 04-05
+    note: We hear a possibility of affection in the Russian denial. “Sorry for” gives us little room to
+      hear love in it.
+  s2-hinge:
+    lines: 04-06
+    note: The phrase that closes the first stanza is the one that opens the second. It comes once more
+      for the dogs.
+  s2-a-little:
+    lines: '05'
+    note: He admits just enough pity for himself to let the denial come undone.
+  s2-homeless:
+    lines: '06'
+    note: What the dogs lack is a home. English says so at the point of rhyme.
+  s2-rhyme-dogs-tavern:
+    lines: 06,08
+    note: The Russian pair snaps shut. “Home” and “hole” share a vowel and part ways at the last consonant.
+  s2-straight-road:
+    lines: '07'
+    note: A road that might promise rectitude still leads to a tavern. He calls it straight once.
+  s2-led:
+    lines: 07-08
+    note: The road is the subject. The man is led. Nothing explains why.
+  s2-tavern:
+    lines: 08
+    note: “Hole” keeps the place disreputable. There’s a hint of a joke in the English.
+  s2-into:
+    lines: 08
+    note: He ends up inside. The first word of the English line takes him through the door.
+  s3-address:
+    lines: 09
+    note: The voice turns outward. The men in the room can hear the question.
+  s3-swear:
+    lines: 09
+    note: A religious insult makes way for something we can imagine hearing across a bar.
+  s3-retort:
+    lines: '10'
+    note: The small word of challenge at the start of the Russian waits until “or not?” to declare itself.
+  s3-we:
+    lines: '11'
+    note: “Each of us” lets him join the others on the strength of a shared disgrace.
+  s3-habitual:
+    lines: '11'
+    note: A past act stands on the record of every man here. They needn’t all have pawned their clothes
+      tonight.
+  s3-small-price:
+    lines: '12'
+    note: All that clothing goes for one small measure of drink.
+  s3-pants:
+    lines: '12'
+    note: The familiar English phrase makes the sacrifice plain. It puts a different garment on the man.
+  s3-bathos-rhyme:
+    lines: 10,12
+    note: The precise sound of English “not” and “shot” keeps the snap. Country and pants no longer collide
+      at the line ends.
+  s3-spill:
+    lines: 09,11
+    note: Russian lets two light syllables trail the last beat of each odd line. English shortens the
+      first tail and cuts off the second.
+  s4-bleary:
+    lines: '13'
+    note: The man sees through a blur. “Hazy” allows the weather into his vision as well.
+  s4-ache:
+    lines: '14'
+    note: The speaker gives his ache no object. “Longing” makes it easier to imagine that he wants something.
+  s4-heart-then-heat:
+    lines: '14'
+    note: The line begins inside the heart and ends in heat.
+  s4-rhyme-heat-street:
+    lines: 14,16
+    note: Both even lines still meet on a stressed rhyme. English brings the street into the rhyme where
+      Russian has “me”.
+  s4-rolls:
+    lines: 15-16
+    note: The street rolls. In both languages we have to wait until the next line to learn what is moving.
+  s4-wet-word:
+    lines: '15'
+    note: English gives the sun-soaked street a body that sweats. The wetness remains strange in so much
+      heat.
+  s4-weak-beat:
+    lines: '16'
+    note: The central beat can lean on a small grammatical word in each language.
+  s4-attack:
+    lines: 13-16
+    note: “Hazy”, “Heart” and “Rolling” begin with a beat. On the last line we wait through “In” for “front”.
+  s4-odd-rhyme:
+    lines: 13,15
+    note: The Russian odd endings brush against one another. Window and sunlight let that small echo go.
+  s5-twins:
+    lines: 17,19
+    note: Both English adjectives sit at line ends and share a sound. They come less close than the Russian
+      pair.
+  s5-snotty:
+    lines: '17'
+    note: We still see the running nose. The roughness of saying “snot” is missing.
+  s5-adjective-after:
+    lines: '17'
+    note: The boy comes into view first. The unflattering description follows him.
+  s5-run-in:
+    lines: '17'
+    note: Two light syllables take us into the street before the first strong beat.
+  s5-and:
+    lines: '17'
+    note: The break has to turn us toward the boy on its own. The opening conjunction disappears.
+  s5-fried-dry:
+    lines: '18'
+    note: The frying air is left as dry as it could be, beside a running nose.
+  s5-boy-twice:
+    lines: 17,19
+    note: He names the boy twice, once for each adjective.
+  s5-happy-not-joy:
+    lines: 01,19
+    note: The first line and the boy belong together in thought. The boy gets a different word for happiness.
+  s5-lucky:
+    lines: '19'
+    note: A possible sense of good fortune slips away in the ordinary English word for happiness.
+  s5-weak-and:
+    lines: '20'
+    note: The light opening lets the gesture slip past. Our Russian marking gives И a slight beat. English
+      shows two firm stresses.
+  s5-loose-rhyme:
+    lines: 18,20
+    note: The faint Russian sound between dry air and nose finds no echo in the English line endings.
+  s6-pick-again:
+    lines: 20-21
+    note: He borrows the boy’s action, addresses him directly and repeats the invitation.
+  s6-endearment:
+    lines: '21'
+    note: A child outside receives the poem’s only endearment. “My dear” may sound a little polished.
+  s6-shove-rhythm:
+    lines: '22'
+    note: Six syllables in each line. Try beating the first, fourth and sixth.
+  s6-nose-to-soul:
+    lines: 20-24
+    note: The warning keeps the same force and changes where the finger might go. The soul acquires an
+      opening.
+  s6-dialect:
+    lines: '23'
+    note: A local form of the pointing word becomes a familiar turn of English grammar. The warmth moves
+      into the warning.
+  s6-only:
+    lines: '23'
+    note: One small qualification changes permission into a warning.
+  s6-force:
+    lines: '23'
+    note: The noun becomes a way of describing how hard to press. You can still see the man pointing.
+  s6-your-own:
+    lines: 24,28
+    note: The boy’s own soul comes first. Four lines later the man speaks of his.
+  s6-rhyme-whole-soul:
+    lines: 22,24
+    note: The last syllables come down firmly together. The English rhyme puts the entire finger beside
+      the soul.
+  s7-gone:
+    lines: '25'
+    note: Drunk and finished can both be heard in “gone”.
+  s7-already:
+    lines: '25'
+    note: The little word that puts him beyond the point already has dropped out.
+  s7-timid:
+    lines: '25'
+    note: He admits to being timid as plainly as he said who gets joy.
+  s7-three-i:
+    lines: 25,27
+    note: Three starts on the self. English repeats “I am” on either side of the interruption as well
+      as within the broken line.
+  s7-host:
+    lines: '26'
+    note: We see how the bottles stand. We lose the imposing multitude facing him and the grand sound
+      of the word he gives it.
+  s7-empties:
+    lines: 26-27
+    note: The corks are evidence enough. Neither version tells us exactly how much is left in the bottles.
+  s7-plug:
+    lines: 27-28
+    note: He means to stop up his soul. The line needs no additional holes and no explanation of what
+      has been getting in.
+  s7-mine:
+    lines: 24,28
+    note: The final possessive brings the boy’s warning back to the man. The English makes it the last
+      word.
+  s7-rhyme-line-mine:
+    lines: 26,28
+    note: The last sound still closes firmly. Arrangement and possession take the place of a multitude
+      and the act of plugging.

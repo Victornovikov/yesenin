@@ -2,7 +2,7 @@
 
 Russian poems, starting with Yesenin, their English translations, and the path from one to the other.
 
-The reader opens on the complete Russian poem paired with a literal English gloss. An optional guided reading follows the speaker, the finished translation and the choices behind it.
+The reader opens on all seven Russian stanzas with a literal English gloss. A vertical close reading follows the speaker, reveals the English verse line by line and ends with the uninterrupted translation. The reader can then explore rhythm, sound and meaning or follow the drafts in the appendix.
 
 ## Layout
 
@@ -19,9 +19,10 @@ poems/
     reading.md                  the interpretation behind the translation
     essay.yaml                  edited prose, selected passages and references
     annotations.yaml            rhyme and echo spans, gloss threads and comparison notes
+    screenplay.yaml             shot order, line ranges, cues, commentary and appendix
 ```
 
-GitHub Pages serves plain HTML, CSS, JavaScript and local fonts from `docs/`. The poem with `homepage: true` builds to `docs/index.html`. A second poem with an essay builds to `docs/<slug>/index.html`. Add its link to the homepage and the list below when it is ready.
+GitHub Pages serves HTML, CSS, JavaScript and local fonts from `docs/` on main. The poem with `homepage: true` builds to `docs/index.html`. The seven-stanza screenplay and appendix are specific to this poem.
 
 ## Markup
 
@@ -57,11 +58,11 @@ The file also keeps a list of `additions`: things the English does that the Russ
 
 ## Reading and editing
 
-The template is `tools/page.html`. The five chapters in `essay.yaml` order the scenes of the guided reading. Its HTML is trusted editorial copy. The builder takes quoted lines and drafts from the poem files. Scene fields `lines` and `english` count from one across the poem. In a comparison of `attempts`, `lines` counts within the draft. The six consecutive drafts in chapter four belong to stanza two of this poem. Another poem would need its own selection and reading sequence.
+Edit `screenplay.yaml` for the seven acts. The builder uses `tools/screenplay.py` and `tools/page.html` to generate the two continuous readings, 74 guided positions and the appendix. The poem and draft texts come from the poem files. The pronunciation, artwork, performance reference, thread observations, gloss links and some draft comparisons still come from `essay.yaml`. Pronunciations are provisional.
 
-Choose Original, Sound, Meaning, Together, English, Drafts or Record to switch views at the current passage. Together lets readers combine beats, rhymes and threads independently. The pronunciation guide is provisional. Each entry in `gloss_links` matches an exact phrase in the corresponding gloss line to one or more feature IDs from that stanza.
+Each shot has an ID such as `v04-3`, a move and a desktop `view`. Optional `laptop` and `phone` values change the framing. Line ranges count from one across the poem. Commas separate distant passages. The `through` field records the last completed English line. Each `focus` entry matches literal phrases in the Russian, gloss and verse. The builder checks these against the text. In `docs/camera.js` the moves P, I, Z, H, C and B pan, move closer, widen, hold, compare and change columns. The reading uses native scrolling and adds travel for content taller than the viewport. Very short windows, reduced motion and unavailable animation libraries use the continuous article.
 
-Link to the reversal at `#together/4`, the guide at `#guide/reversal`, or two drafts at `#drafts/5?draft=6&show=compare`. Numbers after a slash refer to lines. Earlier stanza links such as `#sound-2`, `#meaning-soul-6`, `#compare-6/s6-dialect` and `#record-lost` still work.
+Use Contents to change text size, paper, pronunciation and motion or to copy a link. Try `#v04-3` for the reversal, `#v16-1` for the translation at the same break, `#english-s5` for the finished verse, `#together/4` for all lenses, `#ax03` for the six drafts, or `#s6-dialect` for an individual feature. Earlier links such as `#guide/reversal` and `#drafts/5?draft=6&show=compare` are supported.
 
 ## Building the site
 
@@ -69,11 +70,13 @@ Link to the reversal at `#together/4`, the guide at `#guide/reversal`, or two dr
 python3 tools/check.py poems/yesenin-grubym-daetsya-radost
 python3 tools/build.py poems/yesenin-grubym-daetsya-radost
 python3 -m unittest discover -s tools
-node --test tools/swipe.test.cjs
+node --test tools/camera.test.cjs
 python3 -m http.server --directory docs 8000
 ```
 
-`check.py` checks the clean and marked verse, line counts, decisions and feature references. `build.py` generates the HTML and a standalone data export in `docs/data/<slug>.js`. Both scripts require Python 3.10+ and PyYAML. Keep both generated files under version control. Open [the local site](http://localhost:8000/) with and without JavaScript. The reading and notebook are in the HTML. JavaScript adds the lenses, paired selections, filters and reading preferences.
+`check.py` checks the clean and marked verse, line counts, decisions and feature references. `build.py` generates the HTML and a standalone data export in `docs/data/<slug>.js`. Both scripts require Python 3.10+ and PyYAML. Rebuild after changing reader scripts or styles so the HTML references the new asset versions. Keep both generated files under version control.
+
+Open [the local site](http://localhost:8000/) with and without JavaScript. With Playwright and Chromium available, run `node tools/reader.browser.cjs` from another terminal. It checks forward and reverse scrolling, mobile glosses, lenses, appendix links, history and fallback layouts. It accepts an optional site URL.
 
 `build.py` normally matches quotations in the feature’s `ru` and `en` fields. For ambiguous matches add `anchors` to the feature. Each entry specifies a line, exact case-sensitive phrase and occurrence on that line, counted from one. An empty list indicates no matching words on that side. Omitting a side keeps automatic matching.
 
@@ -87,7 +90,7 @@ anchors:
 
 Originals must be in the public domain. Translations by other people are not stored here; cite and link them instead.
 
-Project code and translations use the MIT license in `LICENSE`. Font licenses are included in `docs/fonts/`. See [sources and acknowledgments](sources.md) for editions, readings and artwork.
+Project code and translations use the MIT license in `LICENSE`. Font licenses are included in `docs/fonts/`. The two unmodified browser files from the npm package `gsap@3.15.1` in `docs/vendor/gsap/` are distributed under the [GSAP standard license](https://gsap.com/standard-license/). See [sources and acknowledgments](sources.md) for editions, readings and artwork.
 
 ## Poems
 
