@@ -14,6 +14,19 @@ async function open(browser, width, height, options = {}) {
   const response = await page.goto(base);
   assert.equal(response.status(), 200);
   await page.evaluate(() => document.fonts.ready);
+  const noteFits = await page.locator('#original-s1').evaluate((stanza) => {
+    const note = stanza.querySelector('.gloss-note');
+    const box = note.getBoundingClientRect();
+    const pairs = [...stanza.querySelectorAll('.pair')];
+    const first = pairs[0].getBoundingClientRect();
+    const last = pairs.at(-1).getBoundingClientRect();
+    const size = (el) => parseFloat(getComputedStyle(el).fontSize);
+    return size(note) < size(stanza.querySelector('.ru')) && box.right <= innerWidth &&
+      (innerWidth < 760
+        ? box.top >= last.bottom && box.bottom <= stanza.nextElementSibling.getBoundingClientRect().top
+        : box.left >= first.right && box.top < first.bottom);
+  });
+  assert.ok(noteFits, 'Small hyphen note belongs beside stanza one or between stanzas on a phone');
   return page;
 }
 
@@ -70,7 +83,46 @@ async function checkRevisions(page) {
   assert.equal(await page.locator('#translation.show-sound.show-beat.show-meaning .trip').count(), 28);
 }
 
+async function checkNext(page) {
+  const button = page.getByRole('button', { name: 'Next reading position' });
+  const rect = await button.boundingBox();
+  assert.ok(rect.width >= 44 && rect.height >= 44 && rect.y >= 0 && rect.y < 20);
+  await button.click();
+  await page.waitForURL(/#original-s1/);
+  await button.press('Enter');
+  await page.waitForURL(/#original-s2/);
+  await page.goBack();
+  await page.waitForURL(/#original-s1/);
+  const result = await page.evaluate(async () => {
+    const next = document.querySelector('#next-view');
+    const visited = new Set();
+    const stanzas = [...document.querySelectorAll('.continuous .stanza')];
+    const expected = [...stanzas, ...document.querySelectorAll('.take')].map((el) => el.id);
+    let count = 0;
+    while (!next.hidden && count++ < 160) {
+      for (const stanza of stanzas) {
+        const box = stanza.getBoundingClientRect();
+        if (box.top >= document.querySelector('#mast').offsetHeight && box.bottom <= innerHeight)
+          visited.add(stanza.id);
+      }
+      const before = scrollY;
+      next.click();
+      await new Promise(requestAnimationFrame);
+      if (scrollY <= before) throw Error('Next stalled at ' + location.hash);
+      const live = document.querySelector('.take.live');
+      if (!live || document.querySelector('#stage').getBoundingClientRect().top >
+        document.querySelector('#mast').offsetHeight + 1) continue;
+      const body = live.querySelector('.composition').getBoundingClientRect();
+      if (body.bottom <= innerHeight + 1 && +getComputedStyle(live.querySelector('.caption')).opacity === 1)
+        visited.add(live.id);
+    }
+    return { missing: expected.filter((id) => !visited.has(id)), done: next.hidden };
+  });
+  assert.deepEqual(result, { missing: [], done: true });
+}
+
 async function walkthrough(page) {
+  await checkNext(page);
   const summary = await page.evaluate(() => {
     const trigger = ScrollTrigger.getAll().find((t) => t.trigger.id === 'guided');
     const stops = new Set(),
@@ -130,6 +182,7 @@ async function walkthrough(page) {
   await page.click('#menu [data-resume]');
   assert.equal(await page.locator('.live').getAttribute('id'), 'v16-1');
   await visit(page, 'english-s3?line=12&layers=beat.sound.meaning&panel=open');
+  assert.equal(await page.locator('#next-view').isVisible(), false);
   const combos = await page.evaluate(() => {
     const seen = new Set(),
       lines = new Set();
@@ -191,8 +244,14 @@ async function walkthrough(page) {
       assert.equal(await page.locator('.take:visible').count(), 63);
       assert.equal(await page.locator('.pair .gl:visible').count(), 28);
       assert.equal(await page.locator('.trip .en:visible').count(), 28);
-      if (options.javaScriptEnabled === false)
+      if (options.javaScriptEnabled === false) {
         assert.equal(await page.locator('.draft:visible').count(), 28);
+        assert.equal(await page.locator('#next-view').isVisible(), false);
+      } else {
+        await visit(page, 'v03-1');
+        await page.click('#next-view');
+        assert.ok(await page.evaluate(() => document.querySelector('#v03-1').getBoundingClientRect().top < 0));
+      }
       await page.close();
     }
     assert.deepEqual(errors, []);

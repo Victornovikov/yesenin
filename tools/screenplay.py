@@ -246,6 +246,9 @@ class Edition:
                 start += f'<div class="{rowclass}" data-line="{i}">{line}</div>'
             if english:
                 start += self.stanza_note(n, s)
+            elif n == 1:
+                start += ('<aside id="v01-3" class="gloss-note" aria-label="Hyphens in the literal English">'
+                          f'{rich(self.book["gloss_note"])}</aside>')
             stanzas.append(start + '</section>')
         return '\n'.join(stanzas)
 

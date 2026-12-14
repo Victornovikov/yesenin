@@ -2,6 +2,7 @@
 # View presets use inclusive line numbers. A comma folds the gap between extracts.
 # Each focus cue reads 'line:Russian|literal English|poetic English'.
 # Empty fields skip that language. Through is the last line built in English.
+gloss_note: The hyphen in *is-given* shows that both English words translate a single Russian word, *дается*.
 acts:
 - First reading
 - The Russian poem

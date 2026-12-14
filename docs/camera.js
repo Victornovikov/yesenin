@@ -12,6 +12,7 @@
   };
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const all = (el, selector) => Array.from(el.querySelectorAll(selector));
+  const bottomGap = 24;
 
   function measureTravel(move, height, overflow, hasNote) {
     const arrival = Math.max(height * motion[move][0], move === 'H' ? 98 : 140);
@@ -36,8 +37,24 @@
       continuation: Math.min(frame.overflow, Math.max(0, position - frame.arrival)),
     };
   }
+
+  // A tap partway through a reveal finishes it. On short screens keep the
+  // same shot until its last line is visible, with some overlap for context.
+  function nextFrame(frames, y) {
+    const { frame, progress, continuation } = frameAt(frames, y);
+    if (frame.i && progress < motion[frame.move][3] + 0.02) return { id: frame.id };
+    const remaining = frame.overflow - continuation;
+    // Do not spend a tap revealing bottom padding. Divide a long passage
+    // evenly so the final tap never moves just a few pixels.
+    if (remaining > bottomGap - 6) {
+      const pages = Math.ceil(remaining / Math.max(1, frame.space - 40));
+      return { id: frame.id, continuation: continuation + remaining / pages };
+    }
+    const next = frames[frame.i + 1];
+    return { id: next ? next.id : 'english' };
+  }
   if (typeof document === 'undefined') {
-    module.exports = { measureTravel, frameAt };
+    module.exports = { measureTravel, frameAt, nextFrame };
     return;
   }
 
@@ -175,7 +192,7 @@
       if (compact.matches && !node.classList.contains('solo') &&
           (node.classList.contains('parallel') || root.dataset.language !== 'auto'))
         top += 45;
-      const space = height - top - 24;
+      const space = height - top - bottomGap;
       const overflow = Math.max(0, body.offsetHeight - space);
       const offset = top + Math.min(44, Math.max(0, (space - body.offsetHeight) * 0.12));
       const travelForShot = measureTravel(move, space, overflow, !!caption.querySelector('p'));
@@ -201,6 +218,7 @@
         caption,
         move,
         offset,
+        space,
         overflow,
         metrics,
         start,
@@ -387,6 +405,7 @@
       rebuild,
       position,
       here,
+      next: () => here() && nextFrame(frames, scrollY - trigger.start),
       destroy,
       update: () => trigger && ScrollTrigger.update(),
       refresh: () => trigger && ScrollTrigger.refresh(),

@@ -75,6 +75,10 @@
   const readRows = many('#original .pair'),
     englishRows = many('#translation .trip');
   const takes = many('.take');
+  const nextButton = byId('next-view');
+  const endLinks = byId('v26-2').querySelector('nav');
+  const originalStops = many('#original .stanza');
+  const englishStops = many('#english, #translation .stanza, #v26-1, #v26-2');
 
   function knownPlace() {
     if (appendix) return { id: appendix, y: scrollY };
@@ -147,7 +151,11 @@
       if (mobile.matches && mode === 'auto' && act === 4 && count && pending)
         byId('scene-ref').textContent = 'Literal until the verse arrives';
     }
-    const progress = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const end = document.documentElement.scrollHeight - innerHeight;
+    // The footer has blank space after its links. Stop once they are in view.
+    show(nextButton, !appendix && !lens.exploring && scrollY < end - 1 &&
+      endLinks.getBoundingClientRect().bottom > innerHeight);
+    const progress = scrollY / Math.max(1, end);
     byId('progress').style.transform = 'scaleX(' + progress + ')';
   }
   function requestUpdate() {
@@ -237,6 +245,40 @@
     camera?.update();
     if (giveFocus) focus(el);
     lastID = null;
+  }
+
+  // Outside the camera the article itself supplies the stops. Leave an overlap
+  // if a tall stanza or a linear reading excerpt needs more than one screen.
+  function advanceArticle() {
+    const edge = inset() + mast.querySelector('.mobile-modes').offsetHeight + 14;
+    const stops = camera?.active ? [byId('guided')] : takes;
+    const target = [...originalStops, ...stops, ...englishStops].find((el) =>
+      top(el) > (el.id === 'guided' ? mast.offsetHeight : edge + 16));
+    const remaining = root.scrollHeight - innerHeight - scrollY;
+    const distance = target ? Math.min(remaining, top(target) - edge) : remaining;
+    if (target !== originalStops[0] && distance > innerHeight - edge) {
+      const pages = Math.ceil(distance / Math.max(1, innerHeight - edge - 36));
+      scrollBy(0, distance / pages);
+    } else if (!target) {
+      scrollBy(0, remaining);
+    } else if (target.id === 'guided') {
+      locate({ id: takes[0].id });
+    } else {
+      locate({ id: target.id, offset: edge });
+    }
+  }
+
+  function advance() {
+    historyWrite(false);
+    const shot = camera?.next();
+    if (shot) locate(shot);
+    else advanceArticle();
+    update();
+    historyWrite(true);
+    // Keep focus on Next for repeated keyboard activation until the last stop.
+    if (nextButton.hidden) focus(byId(place.id));
+    else if (place.name) status(place.name + '. ' + byId(place.id).querySelector('.caption').innerText);
+    else status(edition.acts[place.act - 1] + (place.line ? ', stanza ' + step(place.line) : ''));
   }
   function applySize(p) {
     const before = p || place || knownPlace();
@@ -514,6 +556,7 @@
       }
     }
     status(lens.exploring ? byId('summary').textContent : 'Plain English');
+    requestUpdate();
     historyWrite(false);
   }
 
@@ -914,6 +957,8 @@
     } else if ('close' in d) {
       menu.close();
       fromMenu?.focus({ preventScroll: true });
+    } else if (el === nextButton) {
+      advance();
     } else if (el.id === 'skip-camera') {
       byId('linear').checked = true;
       configure('linear', true);
@@ -988,6 +1033,9 @@
     root.classList.add('js');
     settings();
     history.scrollRestoration = 'manual';
+    // ScrollTrigger otherwise restores its initial 'auto' mode on refresh,
+    // letting the browser override the passage restored by popstate.
+    window.ScrollTrigger?.clearScrollMemory('manual');
     document.addEventListener('click', click);
     document.addEventListener('change', change);
     document.addEventListener('keydown', (e) => {

@@ -23,7 +23,8 @@
     <a class="brand" href="#opening">Yesenin<span> in English</span></a>
     <a href="#contents" id="act"><span id="step-label">1 of 7</span><span id="step-name">First reading</span></a>
     <nav aria-label="Reading"><a href="#original" data-short>Original</a><a href="#english" data-short>English</a>
-      <a href="#contents" class="index" aria-label="Open contents">Contents <i aria-hidden="true"></i></a>
+      <button class="enhanced" id="next-view" aria-label="Next reading position" hidden>Next <span aria-hidden="true">↓</span></button>
+      <a href="#contents" class="index" aria-label="Open contents"><span>Contents</span> <i aria-hidden="true"></i></a>
     </nav>
     <div id="progress" aria-hidden="true"></div>
   </div>
@@ -44,16 +45,11 @@
     </div>
     <div id="v01-2">
       <nav aria-label="Start reading" id="start">
-        <a href="#original">Read the original ↓</a><a href="#english" data-short>Read in English ↗</a>
+        <a href="#original">Original with literal English ↓</a><a href="#english" data-short>English poem ↗</a>
       </nav>
     </div>
   </section>
   <section id="original" class="reading" aria-label="Russian with literal English" tabindex="-1">
-    <div id="v01-3" class="preface" aria-label="Reading key">
-      <span><b lang="ru">дается</b> Russian</span>
-      <span><b class="sample">is-given</b> Literal English</span>
-      <span>One Russian word per hyphenated group</span>
-    </div>
     <div class="continuous">$original</div>
     <div class="year">$dated</div>
   </section>
