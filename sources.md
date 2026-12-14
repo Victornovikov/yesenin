@@ -8,6 +8,15 @@ The first stanza of Sergei Yesenin’s «Грубым дается радост�
 
 **Anton Yakovlev’s translation** was our first point of comparison. His repetition of “I pity” carries the speaker’s reversal across the stanza break. Reading his version beside the Russian helped us hear a second connection we wanted to keep. Yesenin rhymes *печаль* (sorrow) with *жаль* (pity). Our attempt to hold on to both the reversal and the rhyme led to “sorrow” and “sorry.” [*The rude are destined for joy…*, translated by Anton Yakovlev, RuVerses](https://ruverses.com/sergey-esenin/rude-men-are-good-in-laughing/5342/)
 
+## The other Russian texts
+
+The cycle index follows the order in Krug’s *Стихи (1920–24)*, documented in the [bibliography, volume VII, book 3, p. 378](https://biblio.imli.ru/images/abook/russliteratura/Esenin_PSS_7_t7-3_2001.pdf#page=379). The four additional texts follow the Russian Virtual Library’s edition of *Полное собрание сочинений в семи томах*, volume I (Moscow, 1995).
+
+- [«Я обманывать себя не стану…», pp. 165–166](https://rvb.ru/20vek/esenin/pss7/vol1/poems/097.html)
+- [«Да! Теперь решено. Без возврата…», pp. 167–168](https://rvb.ru/20vek/esenin/pss7/vol1/poems/098.html)
+- [«Снова пьют здесь, дерутся и плачут…», pp. 169–170](https://rvb.ru/20vek/esenin/pss7/vol1/poems/099.html). We include the sixth stanza, lines 21–24, omitted in the 1924 Krug printing. See the [editors’ commentary](https://rvb.ru/20vek/esenin/pss7/vol1/notes/099.html).
+- [«Эта улица мне знакома…», pp. 175–176](https://rvb.ru/20vek/esenin/pss7/vol1/poems/102.html)
+
 ## The Russian poem
 
 The references below give printed page numbers in Sergei Yesenin’s *Полное собрание сочинений в семи томах* (*Complete Works in Seven Volumes*). The editorial notes and correspondence helped us check the poem’s history after the translation was complete.

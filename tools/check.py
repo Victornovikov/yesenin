@@ -10,6 +10,7 @@ try:
 except ImportError:
     sys.exit("PyYAML is required to check a poem.")
 
+import collection
 import edition
 import verse
 
@@ -123,6 +124,16 @@ def check_record(stanza, features, errors):
 
 
 def check(folder):
+    folder = Path(folder)
+    if folder.is_file():
+        _, poems = collection.read_collection(folder)
+        return [problem for p in poems
+                for problem in check(folder.parent / "poems" / p["slug"])]
+    meta = edition.read_yaml(folder / "poem.yaml")
+    if meta["status"] == "wip":
+        stanzas = collection.original(folder, meta)
+        print(f'{folder.name}: WIP, {len(stanzas)} stanzas, {sum(map(len, stanzas))} lines')
+        return []
     return validate(edition.load(folder))
 
 
@@ -181,7 +192,7 @@ def validate(source):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("usage: python3 tools/check.py poems/<slug>")
+        sys.exit("usage: python3 tools/check.py collection.yaml | poems/<slug>")
     try:
         problems = check(Path(sys.argv[1]))
     except (OSError, yaml.YAMLError, ValueError, KeyError, TypeError) as error:

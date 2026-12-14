@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile a poem folder into a static reading edition and its data.
 
+    python3 tools/build.py collection.yaml
     python3 tools/build.py poems/yesenin-grubym-daetsya-radost
 
 Compile stanza sources and the poem-wide texts to HTML, JS and the public
@@ -21,6 +22,7 @@ import sys
 import yaml
 
 import check
+import collection
 from edition import export_ledger, load
 from verse import explicit_anchors, find, fragments, parse_marked
 
@@ -50,8 +52,7 @@ def to_runs(chars, anchors):
     return runs
 
 
-def build(folder, refresh_excerpts=False):
-    folder = Path(folder)
+def complete_outputs(folder, refresh_excerpts, neighbors):
     source = load(folder, refresh_excerpts=refresh_excerpts)
     errors = check.validate(source)
     if errors:
@@ -107,7 +108,7 @@ def build(folder, refresh_excerpts=False):
     from render import render
     home = meta.get("homepage", False)
     directory = Path("docs") if home else Path("docs") / meta["slug"]
-    html = render(data, source, base="" if home else "../")
+    html = render(data, source, base="" if home else "../", neighbors=neighbors)
     script = "window.POEM = " + json.dumps(data, ensure_ascii=False, default=str) + ";\n"
     # Keep the GitHub URL in the colophon useful. This export is never a build input.
     outputs = {
@@ -116,12 +117,39 @@ def build(folder, refresh_excerpts=False):
         Path("poems") / meta["slug"] / "path.yaml": export_ledger(path),
         **source.updates,
     }
+    if unanchored:
+        print("features with no place in the text:", ", ".join(unanchored))
+    return outputs
+
+
+def build(folder, refresh_excerpts=False):
+    folder = Path(folder).resolve()
+    entire = folder.is_file()
+    manifest = folder if entire else folder.parent.parent / "collection.yaml"
+    outputs = {}
+    if manifest.exists():
+        cycle, poems = collection.read_collection(manifest)
+        if entire:
+            outputs[Path("docs/poems/index.html")] = collection.contents(cycle, poems)
+            indices = range(len(poems))
+        else:
+            indices = [cycle["poems"].index(folder.name)]
+        for i in indices:
+            meta = poems[i]
+            source = manifest.parent / "poems" / meta["slug"]
+            if meta["status"] == "wip":
+                path = Path("docs") / meta["slug"] / "index.html"
+                outputs[path] = collection.russian_page(source, poems, i)
+            else:
+                outputs.update(complete_outputs(source, refresh_excerpts, collection.neighbors(poems, i)))
+    else:
+        outputs = complete_outputs(folder, refresh_excerpts, "")
+
+    # Validate all editions before overwriting any of the published files.
     for out, content in outputs.items():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(content, encoding="utf-8")
         print(f"wrote {out} ({out.stat().st_size // 1024} KB)")
-    if unanchored:
-        print("features with no place in the text:", ", ".join(unanchored))
 
 
 if __name__ == "__main__":

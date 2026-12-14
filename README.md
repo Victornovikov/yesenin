@@ -2,9 +2,13 @@
 
 Russian poems, starting with Yesenin, their English translations, and the path from one to the other.
 
-The reader opens on all seven Russian stanzas with a literal English gloss. A vertical close reading follows the speaker, reveals the English verse line by line and ends with the uninterrupted translation. The reader can then explore rhythm, sound and meaning or follow the drafts in the appendix.
+The [Poems index](docs/poems/index.html) lists all five poems in the «Москва кабацкая» section of *Стихи (1920–24)*. Four have their complete Russian text, with WIP marking the translation and commentary. [The publishing plan](plans/COLLECTION-AND-PROGRESSIVE-PUBLISHING.md) describes the stages leading to a full reading of each poem.
+
+The homepage opens on all seven stanzas of «Грубым дается радость…» with a literal English gloss. A vertical close reading follows the speaker, reveals the English verse line by line and ends with the uninterrupted translation. The reader can then explore rhythm, sound and meaning or follow the drafts in the appendix.
 
 ## Layout
+
+The order in [collection.yaml](collection.yaml) determines the index and the links between poems. A Russian-only edition needs just `poem.yaml` with `status: wip`, source and rights, and `original.ru.txt`. It builds to `docs/<slug>/index.html`. The following layout applies to a full edition with `status: complete`.
 
 ```
 poems/
@@ -83,8 +87,8 @@ Use Contents to change text size, paper, pronunciation and motion or to copy a l
 ## Building the site
 
 ```
-python3 tools/check.py poems/yesenin-grubym-daetsya-radost
-python3 tools/build.py poems/yesenin-grubym-daetsya-radost
+python3 tools/check.py collection.yaml
+python3 tools/build.py collection.yaml
 python3 -m unittest discover -s tools
 node --test tools/camera.test.cjs
 python3 -m http.server --directory docs 8000
@@ -92,7 +96,7 @@ python3 -m http.server --directory docs 8000
 
 When the verse, beat marks or gloss change, run `python3 tools/build.py poems/yesenin-grubym-daetsya-radost --refresh-excerpts` before the checks above. This refreshes the Markdown tables and runs a full build.
 
-`tools/edition.py` assembles the Markdown blocks and structured records. `check.py` checks the texts, editorial references, decisions and annotations. `build.py` validates the sources and writes the static HTML, `docs/data/<slug>.js` and the public `poems/<slug>/path.yaml` export linked from the colophon. Keep all three generated files under version control. The build reads none of them. Both scripts require Python 3.10+ and PyYAML. Rebuild after changing reader scripts or styles so the HTML references the new asset versions.
+`tools/collection.py` builds the cycle index and Russian-only pages. `tools/edition.py` assembles the Markdown blocks and structured records for full readings. `check.py` checks the texts, editorial references, decisions and annotations. `build.py` validates the sources and writes the static HTML. For a full reading it also generates `docs/data/<slug>.js` and the public `poems/<slug>/path.yaml` export linked from the colophon. Keep the generated files under version control. Both scripts require Python 3.10+ and PyYAML. Pass a poem folder to check or build only that poem. Rebuild the entire collection after changing metadata, order or shared assets.
 
 Open [the local site](http://localhost:8000/) with and without JavaScript. With Playwright and Chromium available, run `node tools/reader.browser.cjs` from another terminal. It checks forward and reverse scrolling, mobile glosses, lenses, appendix links, history and fallback layouts. It accepts an optional site URL.
 
@@ -114,4 +118,8 @@ Project code and translations use the MIT license in `LICENSE`. Font licenses ar
 
 | Poem | Author | Status |
 |---|---|---|
+| [Я обманывать себя не стану…](poems/yesenin-ya-obmanyvat-sebya-ne-stanu/) | Sergei Yesenin, 1922 | WIP · Russian only |
+| [Да! Теперь решено. Без возврата…](poems/yesenin-da-teper-resheno/) | Sergei Yesenin, 1922 | WIP · Russian only |
+| [Снова пьют здесь, дерутся и плачут…](poems/yesenin-snova-pyut-zdes/) | Sergei Yesenin, ⟨1922⟩ | WIP · Russian only |
 | [Грубым дается радость…](poems/yesenin-grubym-daetsya-radost/) | Sergei Yesenin, 1923 | complete |
+| [Эта улица мне знакома…](poems/yesenin-eta-ulitsa-mne-znakoma/) | Sergei Yesenin, 1923 | WIP · Russian only |

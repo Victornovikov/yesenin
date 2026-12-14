@@ -1,4 +1,5 @@
 slug: yesenin-grubym-daetsya-radost
+status: complete
 homepage: true
 title_ru: Грубым дается радость…
 title_en: Joy is given to the rough
@@ -28,7 +29,7 @@ form:
     odd lines are free except in stanza 5.
 
 to_verify:
-  - First publication details and the poem's place in the cycle.
+  - First publication details.
   - Whether "эфтот" was also general uneducated speech beyond Ryazan and Tambov, as recalled from 19th-century fiction.
 
 files:

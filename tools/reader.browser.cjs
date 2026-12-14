@@ -344,9 +344,44 @@ async function walkthrough(page) {
   console.log('Passed walkthrough at', width);
 }
 
+async function cycle(browser, width) {
+  const page = await open(browser, width, 900, { javaScriptEnabled: false });
+  await page.locator('#mast a[href="poems/"]').click();
+  const entries = page.locator('.cycle-list a');
+  assert.equal(await entries.count(), 5);
+  assert.equal(await entries.locator('.wip').count(), 4);
+  const urls = await entries.evaluateAll((links) => links.map((link) => link.href));
+  assert.equal(urls[3], new URL(base).href);
+  await entries.first().click();
+  for (const [i, count] of [7, 7, 8, 7, 9].entries()) {
+    assert.equal(page.url(), urls[i]);
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.equal(await page.locator('[id^="original-s"]').count(), count);
+    assert.equal(await page.locator('.work-note .wip').count(), i === 3 ? 0 : 1);
+    if (i !== 3) {
+      const stacked = await page.locator('.russian-text span').evaluateAll((lines) => {
+        const boxes = lines.map((line) => line.getBoundingClientRect());
+        return boxes.length > 0 && boxes.every((box, n) =>
+          box.left === boxes[0].left && (!n || box.top >= boxes[n - 1].bottom - 1));
+      });
+      assert.ok(stacked, 'Each Russian line should start on its own row in poem ' + (i + 1));
+    }
+    if (i > 0) {
+      assert.equal(await page.locator('.neighbors [rel="prev"]').evaluate((link) => link.href), urls[i - 1]);
+    }
+    if (i + 1 < urls.length) await page.locator('.neighbors [rel="next"]').click();
+  }
+  await page.locator('#mast nav a').click();
+  assert.equal(page.url(), new URL('poems/', base).href);
+  await page.close();
+  console.log('Passed cycle navigation without JavaScript at', width);
+}
+
 (async () => {
   const browser = await chromium.launch();
   try {
+    for (const width of [320, 390, 1042]) await cycle(browser, width);
     for (const [w, h] of [
       [1440, 900],
       [1280, 720],

@@ -15,6 +15,8 @@ The rules for this translation came from drafts that failed. Leave the source of
 
 ## Record the translation
 
+Use `collection.yaml` for cycle order. For a Russian-only release, record the source, date, rights and `status: wip` in `poem.yaml` and put the entire original in `original.ru.txt`. Keep its URL and stanza anchors as the edition grows. The current WIP renderer publishes the original only. Add translation records as the work proceeds. See the [progressive publishing plan](plans/COLLECTION-AND-PROGRESSIVE-PUBLISHING.md) for future stages.
+
 Use Option B for every stanza under `poems/<slug>/stanzas/NN/`. Victor can edit Markdown directly. The agent maintains the structured records as the work proceeds. When asked to record a discussion, update the relevant files together. Preserve what was said, who proposed a line, the reasons for rejecting it and any uncertainty. Never infer a verdict, attribution, cause or approval from a later draft.
 
 - **`stanza.md`** holds the close reading, translation rationale, sound and meaning notes, feature assessments, draft and choice commentary, and local references. Start with the generated table of the original, literal English and English verse. Add working observations, interpretations and open questions under separate unkeyed headings. The table is a preview. Change the complete texts to correct the verse.
@@ -39,8 +41,8 @@ GitHub Pages serves `docs/` from main. `tools/edition.py` assembles the sources.
 Run from the repository root with Python 3.10+, PyYAML and Node. After changing the poem, gloss or beat marks, run the build once with `--refresh-excerpts` to update only the generated tables inside the Markdown files, then run the checks below.
 
 ```sh
-python3 tools/check.py poems/yesenin-grubym-daetsya-radost
-python3 tools/build.py poems/yesenin-grubym-daetsya-radost
+python3 tools/check.py collection.yaml
+python3 tools/build.py collection.yaml
 python3 -m unittest discover -s tools
 node --test tools/camera.test.cjs
 git diff --check

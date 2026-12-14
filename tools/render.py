@@ -124,7 +124,7 @@ def reader_data(data, essay, notes, counts):
     return json.dumps(data, ensure_ascii=False, default=str).replace("<", "\\u003c")
 
 
-def render(data, source, base=""):
+def render(data, source, base="", neighbors=""):
     essay, notes, book = source.essay, source.notes, source.book
     stanzas, meta = data["stanzas"], data["meta"]
     features = [f for s in stanzas for f in s["features"]]
@@ -147,7 +147,7 @@ def render(data, source, base=""):
     payload.update(acts=book["acts"], pairs=book["pairs"], words=notes["sound"],
                    observations=essay["threads"], example=book["appendix"][3]["blocks"][2])
     return Template((TOOLS / "page.html").read_text(encoding="utf-8")).substitute(
-        base=base, version=version,
+        base=base, version=version, neighbors=neighbors,
         edition_data=json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         author=escape(meta["author"]), dated=meta["dated"], translator=escape(meta["translation"]["translator"]),
         artwork=escape(essay["artwork"]), title_ru=escape(meta["title_ru"]), title_en=escape(title),

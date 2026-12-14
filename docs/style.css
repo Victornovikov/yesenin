@@ -551,7 +551,7 @@ small,
   margin: auto;
   padding-inline: var(--gutter);
 }
-#original {
+#original.reading {
   border-top: 1px solid var(--edge);
   padding-top: 1.65rem;
   padding-bottom: 3rem;
@@ -571,12 +571,12 @@ small,
   white-space: nowrap;
 }
 @media (min-width: 760px) {
-  #original-s1 {
+  .reading #original-s1 {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     column-gap: 2rem;
   }
-  #original-s1 .pair {
+  .reading #original-s1 .pair {
     grid-column: 1;
   }
   .gloss-note {
@@ -1923,5 +1923,133 @@ ins {
   }
   .appendix-page {
     break-before: page;
+  }
+}
+
+/* The cycle index and original texts share the reader's type and margins. */
+.cycle {
+  width: min(calc(100% - 2 * var(--gutter)), 740px);
+  margin: clamp(2rem, 6vw, 4rem) auto 4rem;
+}
+.cycle-ru {
+  color: var(--aside);
+  font: italic 1.4rem var(--serif);
+  margin-top: 0.35em;
+}
+.cycle-list {
+  margin-block: 2rem;
+  padding-left: 1.7rem;
+  list-style-type: decimal-leading-zero;
+}
+.cycle-list li::marker {
+  font: 500 0.8rem var(--sans);
+  color: var(--aside);
+}
+.cycle-list a {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 1rem 0 1rem 0.7rem;
+  border-top: 1px solid var(--edge);
+}
+.cycle-list li:last-child {
+  border-bottom: 1px solid var(--edge);
+}
+.incipit {
+  font-size: clamp(1.08rem, 3vw, 1.45rem);
+  line-height: 1.35;
+}
+.cycle-list a:hover .incipit {
+  color: var(--red);
+  text-decoration: underline;
+}
+.incipit span + span {
+  display: block;
+  font-size: 0.85em;
+  font-style: italic;
+  color: var(--aside);
+}
+.availability {
+  font: 500 0.8rem var(--sans);
+  color: var(--blue);
+  white-space: nowrap;
+}
+.wip {
+  font: 500 0.78rem var(--sans);
+  color: var(--red);
+  letter-spacing: 0.06em;
+}
+.russian-poem {
+  margin-inline: auto;
+  max-width: 30rem;
+}
+.cycle-kicker,
+.work-note,
+.source-note {
+  font: 400 0.875rem/1.55 var(--sans);
+  color: var(--aside);
+}
+.byline {
+  font: 400 clamp(1.7rem, 4.5vw, 2.2rem)/1.2 var(--display);
+  margin-block: 0.4em 0.15em;
+}
+.work-note strong,
+.source-note strong {
+  margin-right: 0.4em;
+}
+.russian-text {
+  font: 400 clamp(1.1rem, 2.5vw, 1.35rem)/1.45 var(--serif);
+  margin-block: 1.6em;
+  border-top: 1px solid var(--edge);
+  padding-top: 1.2em;
+}
+.russian-text p + p {
+  margin-top: 1.15em;
+}
+.russian-text span {
+  display: block;
+  padding-left: 1em;
+  text-indent: -1em;
+  text-wrap: wrap;
+}
+.cycle [id],
+.cycle {
+  scroll-margin-top: calc(var(--mast) + 1rem);
+}
+.neighbors {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--edge);
+  padding-top: 1rem;
+  margin-top: 2rem;
+}
+.neighbors a {
+  display: block;
+  font: 500 0.84rem/1.5 var(--sans);
+  padding-block: 0.6rem;
+}
+.neighbors span {
+  display: block;
+  font: 400 1rem/1.45 var(--serif);
+  color: var(--ink);
+  margin-top: 0.25rem;
+}
+.neighbors [rel='next'] {
+  margin-left: auto;
+  text-align: right;
+}
+@media (max-width: 385px) {
+  #mast #act {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .cycle-list a {
+    display: grid;
+    gap: 0.3rem;
   }
 }
