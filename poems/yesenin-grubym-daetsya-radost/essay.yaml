@@ -450,18 +450,32 @@ passages:
     cue: Rat’ (a multitude) and zatykát’ (to plug) end on the same sound. The grand word for the bottles meets
       the small, practical verb.
 threads:
-  pity: [Sorrow is the tender person’s lot. Listen for its echo at the end of the stanza., He denies feeling
-      pity for anyone., The denial has barely left his lips when he admits a little pity for himself., 'Now
-      the dogs. Even the word for pity softens, from zhal’ to zhálko.']
-  joy: [The opening rule promises joy to the rough., The only person we see happy is a child. The two Russian
-      words are linked by sense alone.]
-  high: [A straight road sounds like a moral example. See where it takes him., 'He claims his place as a son
-      of the country. Two lines later, country rhymes with pants.', A grand word for a multitude describes
-      the empty bottles.]
-  low: [The straight road ends at the tavern., All it took was a small glass., The men have pawned their pants
-      for it., The speaker surveys the bottles as if reviewing a parade., He has a use for the corks.]
-  heat: [The heat begins inside his chest., The street is soaked in sunlight., The air is fried dry. Look
-      at the boy’s running nose.]
-  soul: [The boy has a runny nose. This is our first glimpse of him., Watch his finger., Picking becomes an
-      invitation. The speaker says it twice., He urges the boy to put his whole finger in., The gesture stays
-      the same. Now it could hurt., The soul has become an opening the man can plug.]
+  pity:
+  - Sorrow is assigned to the tender. Its rhyme returns in the denial of pity.
+  - The denial ends on the word that begins the next stanza.
+  - The negation disappears. The same word now expresses pity for himself.
+  - A related form of the word for pity introduces the dogs. He leaves out “a little” this time.
+  joy:
+  - The opening makes joy depend on temperament.
+  - The child is the only person described as happy. Russian uses a different word from the opening.
+  high:
+  - The straight road leads him to a tavern. The road is the grammatical subject.
+  - He claims a place among his countrymen through their shared experience of pawning their clothes.
+  - An elevated, archaic word describes a multitude of bottles.
+  low:
+  - The Russian word for the tavern rhymes with the word for dogs two lines earlier.
+  - A single small glass is the price received for the clothes.
+  - The ordinary Russian word for pants rhymes exactly with “country.”
+  - The speaker calls the bottles a “host.” The English describes their arrangement.
+  - He collects the corks to stop up his own soul.
+  heat:
+  - He first locates the heat inside his heart.
+  - A verb for getting thoroughly wet describes the street’s exposure to sunlight.
+  - The speaker calls the air dry after describing a sun-soaked street and a running nose.
+  soul:
+  - A runny nose suggests the boy’s youth. The Russian adjective can also imply inexperience.
+  - The boy is doing something an adult might ordinarily discourage.
+  - The speaker repeats the boy’s action twice as encouragement.
+  - The whole finger goes in. The force of the gesture becomes the subject of the warning.
+  - An expression for prying into another person’s feelings is applied to the boy’s own soul.
+  - The speaker treats his soul as an opening he can close with a cork.

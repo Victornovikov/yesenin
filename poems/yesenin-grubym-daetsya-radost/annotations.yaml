@@ -62,15 +62,21 @@ gloss:
 
 # Where the sound and meaning do something together. Readings for the combined view.
 joint:
-  - The last beat of line four denies pity. The very next beat takes it back. In English the echo of “sorrow” has moved inside the line.
-  - The dogs rhyme with the tavern. English gives the dogs a missing home and the drinker a hole. Listen for that vowel again in “whole”.
-  - A son of his country rhymes with a pair of pants. The English “not / shot” keeps the snap of the answer. The clothes have moved.
-  - “Heat” meets “street” in English. The Russian pairs the heat with “me”, just as the street rolls into view.
-  - Snotty and happy sound almost inseparable. “Drippy / happy” is a looser bond. “Dry / nose” loses even the shared vowel of the other pair.
-  - “Whole” measures how far the finger goes. By the end of the stanza the same sound is inside “soul”.
-  - A grand multitude of bottles rhymes with the act of plugging. English keeps a rhyme in “line / mine” at the expense of that grandeur.
+- The stressed word *жаль* ends the denial and begins the next line. English repeats “sorry for” across
+  the same break. The echo of “sorrow” falls inside the last line.
+- The Russian rhymes the dogs with the tavern. In English “home” and “hole” share a vowel. We removed a
+  second “straight” that exaggerated the irony.
+- Yesenin changed “Or I” to “Each of us” in a draft. The men share the humiliation of pawning their trousers.
+  English substitutes a shirt and rhymes “not” with “shot.”
+- The street is the subject of “rolls.” Russian delays it until the following line. English places it last,
+  where it rhymes with “heat.”
+- Here the closest Russian rhyme falls on the first and third lines. “Drippy” and “happy” give a weaker
+  echo. “Sunny” would have associated the boy’s happiness with the previous stanza’s sunlight.
+- The six syllables of “Shove in your finger whole” reproduce the Russian stresses. “Your own” turns a
+  familiar expression for prying into someone else’s feelings inward.
+- The Russian word for a host of bottles rhymes with the act of plugging. English sacrifices that grandeur
+  for “line” and “mine.” The speaker’s “my soul” answers his warning about “your own.”
 
-# Pairs outside the consecutive stanza-two draft sequence.
 comparisons:
   5:
     5: [[runny, sunny], [drippy, happy]]

@@ -16,8 +16,8 @@
   const keys = {
     pity: 'Pity',
     joy: 'Joy',
-    high: 'High word',
-    low: 'Low landing',
+    high: 'Elevated diction',
+    low: 'Everyday language',
     heat: 'Heat',
     soul: 'Body and soul',
   };
@@ -134,7 +134,7 @@
         !appendix &&
           mobile.matches &&
           (act === 4 ||
-            act === 5 ||
+            (act === 5 && id !== 'v22-1') ||
             ((act === 1 || act === 2 || act === 3) && root.dataset.language !== 'auto')),
       );
       const mode = root.dataset.language;
@@ -326,8 +326,8 @@
         const text =
           n === 12 && !lens.russian
             ? i
-              ? 'The shirt is what he parts with.'
-              : 'The shot is what he gets.'
+              ? 'The shirt off his back is an English idiom for giving up almost everything. In Russian he pawns his pants.'
+              : 'A single shot is the price he receives. “Shirt” and “shot” begin with the same sound.'
             : edition.observations[key][index];
         return {
           key,
@@ -369,7 +369,16 @@
       hit.n;
     info.innerHTML = '<small></small><p></p><a></a>';
     info.firstChild.textContent = label;
-    info.querySelector('p').textContent = hit.text;
+    const comment = info.querySelector('p');
+    for (const part of hit.text.split(/([А-Яа-яЁё]+(?: [А-Яа-яЁё]+)*)/)) {
+      if (!/[А-Яа-яЁё]/.test(part)) comment.append(part);
+      else {
+        const ru = document.createElement('span');
+        ru.lang = 'ru';
+        ru.textContent = part;
+        comment.append(ru);
+      }
+    }
     const a = info.querySelector('a');
     a.href = '#features-' + step(hit.n);
     a.textContent = 'See the evidence';
@@ -759,7 +768,7 @@
   function route(raw, saved, evidence, giveFocus = true) {
     busy = true;
     const { params, id: requested } = parseAddress(raw);
-    let id = saved?.p.id || requested;
+    let id = aliases[saved?.p.id] || saved?.p.id || requested;
     if (id === 'contents') {
       busy = false;
       openIndex();

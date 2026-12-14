@@ -35,3 +35,9 @@ test('scroll position alone selects a shot, in either direction and after a skip
     assert.deepEqual(frameAt(frames, y), { frame: frames[i], progress, continuation });
   }
 });
+
+test('the denial and reversal fit within a short scroll at the reported laptop size', () => {
+  const { distance, arrival } = measureTravel('P', 786, 0, true);
+  assert.ok(arrival < 210);
+  assert.ok(distance < 410);
+});

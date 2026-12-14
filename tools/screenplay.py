@@ -5,7 +5,7 @@ import re
 
 from render import alias, link, line_numbers, marked, prose, ref, stanza_of
 
-THREADS = dict(pity="Pity", joy="Joy", high="High word", low="Low landing",
+THREADS = dict(pity="Pity", joy="Joy", high="Elevated diction", low="Everyday language",
                heat="Heat", soul="Body and soul")
 LEGACY = {
     "title": "opening", "sections": "contents", "1": "original", "2": "original",
@@ -79,7 +79,7 @@ def tags(keys):
 
 def gap(a, b):
     label = f'Line {a}' if a == b else f'Lines {a}–{b}'
-    return f'<div class="gap">{label}<span class="sr"> omitted</span></div>'
+    return f'<div class="gap">{label} omitted</div>'
 
 
 class Edition:
@@ -89,7 +89,9 @@ class Edition:
         self.notes, self.book, self.names = notes, book, names
         self.counts = payload["counts"]
         self.names["s1-love-overtone"] = "A possible shade of love"
-        self.aliases = LEGACY.copy()
+        redirects = book["redirects"]
+        self.aliases = {key: redirects.get(dest, dest) for key, dest in LEGACY.items()}
+        self.aliases.update(redirects)
         self.reverse = defaultdict(list)
         self.frontier = 0
         if set(names) != set(book["evidence"]):
@@ -119,23 +121,24 @@ class Edition:
                           focus=cues)
         return marked(s[side][i], self.notes["sound"][side].get(n), focus=cues)
 
-    def map(self, shot, selected):
-        """A full-sheet locator. Retain an actual reading-sized passage beside it."""
-        cols = ['ru', 'en'] if shot.get("through") else ['ru']
+    def comparison(self, shot):
+        """Earlier lines come from the same witnesses as the full draft history."""
         items = []
-        for n, row in self.rows.items():
-            marks = []
-            for side in cols:
-                words = row[side]
-                width = min(100, len(re.sub('<[^>]+>', '', words)) * 2.45)
-                threads = thread_list(shot.get("threads", ""), n)
-                ink = next((key for key in re.findall('data-thread="(.*?)"', words) if key in threads), "")
-                kind = ' echo' if '<em>' in words and shot.get("sound") else ''
-                kind += ' accent' if shot.get('beats') else ''
-                marks.append(f'<i class="stroke{kind}" data-tone="{ink}" style="width:{width:.1f}%"></i>')
-            focus = ' here' if n in selected else ''
-            items.append(f'<div class="bar{focus}">{"".join(marks)}</div>')
-        return f'<div class="map" aria-hidden="true">{"".join(items)}</div>'
+        for earlier in shot.get('earlier', []):
+            stanza, revision, lines = earlier.split('.')
+            draft = self.stanzas[int(stanza)-1]['attempts'][int(revision)-1]
+            verse = draft['text'].splitlines()
+            excerpt = '<br>'.join(prose(verse[i-1]) for i in numbers(lines))
+            items.append(f'<div class="earlier-verse"><small>Draft {revision}</small>{excerpt}</div>')
+        if 'variant' in shot:
+            v = shot['variant']
+            items.append(f'<div class="earlier-verse"><small>Yesenin’s draft · line {v["line"]}</small>'
+                         f'{prose(v["before"])}<span class="literal">{prose(v["gloss"])}</span></div>')
+        if 'options' in shot:
+            options = ''.join(f'<dt>{prose(term)}</dt><dd>{prose(reason)}</dd>'
+                              for term, reason in shot['options'])
+            items.append(f'<dl class="alternatives">{options}</dl>')
+        return ''.join(items)
 
     def frame(self, shot, scene):
         key = shot['id']
@@ -144,7 +147,7 @@ class Edition:
         phone = shot.get('phone', laptop)
         views = [spec.split() for spec in [desk, laptop, phone]]
         presets = ' '.join(f'{size}-{spec[0]}' for size, spec in zip('dlm', views))
-        windows = [numbers(shot.get('detail', spec[1])) for spec in views]
+        windows = [numbers(spec[1]) for spec in views]
         lines = sorted(set().union(*windows))
         through = shot.get('through', 0)
         if not self.frontier <= through <= len(self.rows):
@@ -153,24 +156,18 @@ class Edition:
             raise ValueError(f"New English lines missing at {key}")
         added = range(self.frontier+1, through+1)
         self.frontier = through
-        # This frame starts from the previous map, with cues removed by CSS
-        # in stages. The default (static) presentation is already clear.
-        if key == 'v24-1':
-            shot = dict(shot, threads='all', beats='1-28', sound='all')
         sound = shot.get('sound', '')
         pairs = [k for k in self.book['pairs'] if sound == 'all' or k in sound.split()]
-        flags = ' parallel' if 'through' in shot else ''
+        flags = ' solo' if shot.get('english_only') else ' parallel' if 'through' in shot else ''
         attrs = f'data-move="{shot["move"]}" data-built="{through}" data-act="{scene["act"]}"'
         body = []
-        if shot.get("detail"):
-            body.append(self.map(shot, lines))
         if key == 'v07-2':
             body.append('<div class="study"><span lang="ru">тоска</span> <small>aching</small></div>')
         if key == 'v15-1':
             body.append('<div class="languages"><small>Russian &amp; literal English</small><small>Poetic English</small></div>')
         previous = None
         for n in lines:
-            if previous and n > previous + 1:
+            if previous and n > previous + 1 and not shot.get('english_only'):
                 body.append(gap(previous + 1, n - 1))
             classes = ['verse-row']
             if previous and n == previous + 1 and (n-1) % 4 == 0:
@@ -191,7 +188,7 @@ class Edition:
             ru, gl, en = (self.language(n, side, shot) for side in ('ru', 'gl', 'en'))
             if key == 'v12-3' and n in (9, 11):
                 ru = re.sub(r'(<strong>[^<]+</strong>)(?!.*<strong>)', r'<span class="last-beat">\1</span>', ru)
-            hint = '<small class="lightbeat">Light beat</small>' if n == 20 and 'beats' in classes else ''
+            hint = '<small class="lightbeat">Light beat</small>' if n == 20 and key == 'v12-4' else ''
             body.append(f'''<div class="{' '.join(classes)}" data-line="{n}">
                 <div class="ru" lang="ru">{ru}</div><div class="gl">{gl}</div>
                 <div class="pron" lang="ru-Latn">{self.rows[n]["pron"]}</div>
@@ -200,29 +197,25 @@ class Edition:
         copy = shot.get('copy', [])
         quote = ''.join(f'<div class="call">{prose(item)}</div>' for item in copy[:-1])
         note = rich(copy[-1]) if copy else ''
-        if key == 'v04-2':
-            names = []
-        if key == 'v12-2':
-            quote = '<div class="call">Beats</div>'
-        if key == 'v13-1':
-            quote = '<div class="call">Rhyme · Echo</div>'
-        if key == 'v14-1':
-            quote = '<div class="call">Road · tavern<br>Country · pants<br>Host · corks</div>'
-        if key in ('v23-4', 'v24-1'):
-            names = []
+        if key == 'v03-5':
+            quote = ('<div class="word-change" lang="ru">'
+                     '<span>ни<b>че</b>го</span><span>ни<b>ко</b>го</span></div>')
         if key == 'v23-4':
-            note = '<p class="map-key"><b>Beat</b><i>Rhyme or echo</i><span>Meaning</span></p>'
-        locator = ''
-        if key in ('v03-1', 'v12-1', 'v23-1'):
-            locator = '<div class="return-map" aria-hidden="true">' + self.map(shot, lines) + '</div>'
-        if copy and key in ('v15-2', 'v15-3', 'v19-1', 'v19-2', 'v19-3', 'v20-1', 'v20-2', 'v21-2', 'v22-1'):
-            verse = '<br>'.join(self.rows[n]["en"] for n in ([28] if key == 'v22-1' else added))
+            note = ('<p class="reading-key"><b>Bold · beats</b><i>Italics · rhyme and echo</i>'
+                    '<span>Color · recurring meanings</span></p>'
+                    '<p class="arc-key">Solid arcs join rhymes. Dotted arcs join echoes.</p>'
+                    '<a class="enhanced" href="#compare-1">All seven stanzas with lenses ↗</a>')
+        if copy and 'through' in shot and not shot.get('english_only'):
+            verse = '<br>'.join(self.rows[n]["en"] for n in (added or lines))
             quote = f'<div class="translation-quote"><small>In the translation</small>{verse}</div>' + quote
-        caption = f'<div class="caption">{quote}{note}<div class="tags">{tags(names)}</div></div>'
+        if shot.get('aside'):
+            note += f'<aside class="context">{rich(shot["aside"])}</aside>'
+        labels = f'<div class="tags">{tags(names)}</div>' if names else ''
+        caption = f'<div class="caption">{quote}{self.comparison(shot)}{note}{labels}</div>'
         return f'''<section class="take {presets}{flags}" id="{key}" {attrs}
            data-name="{escape(scene["title"])}" data-pairs="{' '.join(pairs)}">
-          <h3 class="shot-heading">{key[1:].replace("-", ".")} · {escape(scene["title"])}</h3>
-          {locator}<div class="composition">
+          <h3 class="shot-heading">{escape(scene["title"])}</h3>
+          <div class="composition">
             <div class="passage">{"".join(body)}</div>
             <div class="margin">{caption}</div>
           </div>
@@ -447,8 +440,8 @@ class Edition:
         rules = ''.join('<li>'+rich(t)+'</li>' for t in parts[7]['rules'])
         contents.append(f'''<article id="ax08-1">{rich(copy(8))}{self.excerpt('2,4-5')}</article>
           <article id="ax08-2"><h3>Rules the drafts taught us</h3><ol>{rules}</ol></article>
-          <article id="ax08-3"><h3>Try it in English</h3>{rich(copy(8,1))}</article>''')
-        context = ["Why 1923?", "The tavern poems", "One local word", "Listen in Russian", "Still listening"]
+          <article id="ax08-3"><h3>The rhythm in English</h3>{rich(copy(8,1))}</article>''')
+        context = ["Why 1923?", "The tavern poems", "One local word", "Listen in Russian", "Limits of this reading", "Words and idioms"]
         contents.append(''.join(f'<article id="ax09-{i}"><h3>{label}</h3>{rich(copy(9,i-1))}'
                                 + ({1:self.excerpt("9-12","source"),3:self.excerpt("23")}.get(i,""))
                                 + '</article>' for i,label in enumerate(context,1)))
@@ -481,7 +474,6 @@ class Edition:
         aliases = ''.join(alias(old, dest) for old, dest in self.aliases.items())
         return dict(guided='\n'.join(scenes), original=original, english=english, appendix=appendix,
                     chapters=chapters, scenes=''.join(links), aliases=aliases,
-                    overview=self.map({}, range(1,5)),
                     stanza_links=''.join(f'<div>{ref(name)}<nav class="links">'
                                          + ''.join(link(f'{key}-s{j}',str(j)) for j in range(1,8))+'</nav></div>'
                                          for key, name in [('original','Original with literal English'),('english','English translation')]),

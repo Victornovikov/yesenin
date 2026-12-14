@@ -35,21 +35,24 @@
 <main id="book">
   <section class="frame cover" id="opening" tabindex="-1">
     <div class="plate">
-      <div class="author">$author &nbsp; · &nbsp; $dated</div>
+      <div class="titles">
+        <h1>$title_en</h1>
+        <div class="rtitle" lang="ru">$title_ru</div>
+      </div>
+      <div class="author">$author <span>$dated</span></div>
       <img src="$base$artwork" fetchpriority="high" alt="" width="1376" height="768">
-      <div class="rtitle" lang="ru">$title_ru</div>
-      <h1>$display_title</h1>
     </div>
-    <div class="intro" id="v01-2">
-      <p>$intro</p>
+    <div id="v01-2">
       <nav aria-label="Start reading" id="start">
-        <a href="#original">Read the poem ↓</a><a href="#english" data-short>Read in English ↗</a>
+        <a href="#original">Read the original ↓</a><a href="#english" data-short>Read in English ↗</a>
       </nav>
     </div>
   </section>
-  <section id="original" class="reading" tabindex="-1">
-    <div id="v01-3" class="preface">$overview
-      <div><h2>Russian with literal English</h2><p>$legend</p></div>
+  <section id="original" class="reading" aria-label="Russian with literal English" tabindex="-1">
+    <div id="v01-3" class="preface" aria-label="Reading key">
+      <span><b lang="ru">дается</b> Russian</span>
+      <span><b class="sample">is-given</b> Literal English</span>
+      <span>One Russian word per hyphenated group</span>
     </div>
     <div class="continuous">$original</div>
     <div class="year">$dated</div>
@@ -72,8 +75,8 @@
       </div>
       <div class="continuous" id="translation">$english</div>
       <section id="v26-1" tabindex="-1">
-        <h2>Read it another way</h2>
-        <p class="enhanced">Add a beat, a rhyme or a thread of meaning. Try them together.</p>
+        <h2>Explore the poem</h2>
+        <p class="enhanced"><a href="#english-s1?layers=beat.sound.meaning">All lenses in English</a> · <a href="#compare-1">Both languages</a></p>
         <div id="lens-home" class="enhanced">
           <div id="lenses">
             <div class="links">
@@ -85,7 +88,7 @@
               <div data-help="beat" hidden>Bold syllables carry our reading of the rhythm.
                 <button data-action="syllables">Show beats for this line</button><output id="syllables"></output>
               </div>
-              <div data-help="sound" hidden><p>Follow the italic words. Solid arcs join rhymes. Dotted arcs join echoes.</p>
+              <div data-help="sound" hidden><p>Italic words are linked by solid arcs for rhymes and dotted arcs for echoes.</p>
                 <button data-action="arcs">Show arcs</button><button data-action="pairs">Sound pairs</button></div>
               <div data-help="meaning" hidden>
                 <div class="links"><button data-thread-key="all">All threads</button>$thread_buttons</div>
@@ -100,7 +103,7 @@
         <p class="fallback">Open any stanza’s notes for its sound pairs and evidence.</p>
       </section>
     </div>
-    <footer id="v26-2"><p>How did we get here?</p>
+    <footer id="v26-2"><p>Drafts, decisions and sources</p>
       <nav class="links"><a href="#ax01">Appendix</a><a href="#opening">Back to the opening ↑</a></nav>
     </footer>
   </section>

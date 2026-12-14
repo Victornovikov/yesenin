@@ -27,6 +27,49 @@ async function visit(page, id) {
   );
 }
 
+async function checkRevisions(page) {
+  const header = await page.locator('.plate').evaluate((plate) => {
+    const rect = (selector) => plate.querySelector(selector).getBoundingClientRect();
+    return rect('h1').bottom <= rect('.rtitle').top &&
+      rect('.rtitle').bottom <= rect('img').top && rect('.author').bottom <= rect('img').top &&
+      rect('.author').left > rect('h1').right;
+  });
+  assert.ok(header, 'The title, subtitle and byline should clear the art');
+  for (const [id, pair, lines] of [
+    ['v04-1', '1', [2, 4]], ['v05-3', '2', [6, 8]], ['v06-3', '3', [10, 12]],
+    ['v13-2', '4a', [13, 15]], ['v13-3', '5a', [17, 19]], ['v13-3', '5b', [18, 20]],
+  ]) {
+    await visit(page, id);
+    const positions = await page.evaluate(([pair, lines]) => {
+      const section = document.querySelector('.live');
+      const dots = section.querySelectorAll('.arcs [data-side="ru"][data-pair="' + pair + '"] circle');
+      return lines.map((n, i) => {
+        const el = section.querySelector('[data-line="' + n + '"] .ru');
+        const glyph = [...el.querySelectorAll('em')].at(-1).getBoundingClientRect();
+        const dot = dots[i].getBoundingClientRect();
+        const x = dot.left + dot.width / 2;
+        const y = dot.top + dot.height / 2;
+        return x - glyph.right >= 5 && x - glyph.right < 20 &&
+          y > glyph.top && y < glyph.bottom && x < innerWidth;
+      });
+    }, [pair, lines]);
+    assert.deepEqual(positions, [true, true], id);
+  }
+  await visit(page, 'v04-4');
+  assert.equal(await page.locator('.live').getAttribute('id'), 'v04-3');
+  assert.match(await page.innerText('.live .caption'), /exceptions/);
+  await visit(page, 'v06-5');
+  assert.match(await page.innerText('.live .earlier-verse'), /Иль я за рюмку водки/);
+  await visit(page, 'v19-2');
+  assert.match(await page.innerText('.live .earlier-verse'), /nose runny/);
+  await visit(page, 'v22-1');
+  assert.equal(await page.locator('.live .en:visible').count(), 5);
+  assert.equal(await page.locator('.live .ru:visible').count(), 0);
+  await visit(page, 'v23-4');
+  await page.click('.live .caption a[href="#compare-1"]');
+  assert.equal(await page.locator('#translation.show-sound.show-beat.show-meaning .trip').count(), 28);
+}
+
 async function walkthrough(page) {
   const summary = await page.evaluate(() => {
     const trigger = ScrollTrigger.getAll().find((t) => t.trigger.id === 'guided');
@@ -49,23 +92,24 @@ async function walkthrough(page) {
       if (rect.left < -1 || rect.right > innerWidth + 1 || body.scrollWidth > body.clientWidth + 2)
         errors.add(shot.id);
     }
-    for (let y = trigger.end; y >= trigger.start; y -= 235) {
+    for (let y = trigger.end; y >= trigger.start; y -= 140) {
       scrollTo(0, y);
       ScrollTrigger.update();
       reverse.add(stage.dataset.frame);
     }
     return [stops.size, reverse.size, ...errors];
   });
-  assert.deepEqual(summary, [74, 74]);
+  assert.deepEqual(summary, [63, 63]);
   assert.equal(await page.locator('#original .pair').count(), 28);
   assert.equal(await page.locator('#translation .trip').count(), 28);
+  await checkRevisions(page);
   await visit(page, 'v16-1');
   const { width } = page.viewportSize();
   if (width < 760) {
     for (const [mode, expected] of [
       ['literal', 'ggg'],
       ['poetic', 'eee'],
-      ['auto', 'eeg'],
+      ['auto', 'eee'],
     ]) {
       await page.click('#mast [data-lang=' + mode + ']');
       const actual = await page.locator('.live .verse-row:visible').evaluateAll((rows) =>
@@ -131,6 +175,7 @@ async function walkthrough(page) {
     for (const [w, h] of [
       [1440, 900],
       [1280, 720],
+      [1042, 955],
       [390, 844],
       [320, 568],
     ]) {
@@ -143,7 +188,7 @@ async function walkthrough(page) {
       [844, 390, {}],
     ]) {
       const page = await open(browser, w, h, options);
-      assert.equal(await page.locator('.take:visible').count(), 74);
+      assert.equal(await page.locator('.take:visible').count(), 63);
       assert.equal(await page.locator('.pair .gl:visible').count(), 28);
       assert.equal(await page.locator('.trip .en:visible').count(), 28);
       if (options.javaScriptEnabled === false)

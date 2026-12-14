@@ -163,10 +163,7 @@ def render(data, folder, page, base="", annotations=None):
     edition = Edition(data, payload, book, notes, names)
     paths = ["app.js", "camera.js", "style.css", "fonts/fonts.css"]
     version = sha256(b"".join((TOOLS.parent / "docs" / path).read_bytes() for path in paths)).hexdigest()[:12]
-    title, ending = meta["title_en"], essay["title_break"]
-    if not title.endswith(ending):
-        raise ValueError("Invalid title break")
-    display = f'{escape(title.removesuffix(ending).strip())}<br><span>{escape(ending)}</span>'
+    title = meta["title_en"]
     payload.update(acts=book["acts"], pairs=book["pairs"], words=notes["sound"],
                    observations=essay["threads"], example=book["appendix"][3]["blocks"][2])
     return Template((TOOLS / "page.html").read_text(encoding="utf-8")).substitute(
@@ -174,5 +171,5 @@ def render(data, folder, page, base="", annotations=None):
         edition_data=json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         author=escape(meta["author"]), dated=meta["dated"], translator=escape(meta["translation"]["translator"]),
         artwork=escape(essay["artwork"]), title_ru=escape(meta["title_ru"]), title_en=escape(title),
-        display_title=display, intro=prose(book["intro"]), performance=escape(essay["performance"]),
-        reader=escape(essay["reader"]), legend=prose(book["legend"]), **edition.sections())
+        performance=escape(essay["performance"]),
+        reader=escape(essay["reader"]), **edition.sections())

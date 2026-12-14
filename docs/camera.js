@@ -3,20 +3,20 @@
   'use strict';
   const motion = {
     // travel as a fraction of the available height, travel start/end, cues end
-    P: [0.38, 0.15, 0.6, 0.8],
-    I: [0.34, 0.2, 0.6, 0.8],
-    Z: [0.45, 0.2, 0.75, 0.75],
-    H: [0.24, 0.2, 0.2, 0.6],
-    C: [0.4, 0.25, 0.55, 0.75],
-    B: [0.48, 0.2, 0.55, 0.75],
+    P: [0.25, 0.12, 0.52, 0.67],
+    I: [0.23, 0.15, 0.5, 0.68],
+    Z: [0.28, 0.15, 0.55, 0.68],
+    H: [0.16, 0.16, 0.16, 0.48],
+    C: [0.27, 0.18, 0.48, 0.65],
+    B: [0.30, 0.18, 0.5, 0.68],
   };
   const clamp = (x) => Math.max(0, Math.min(1, x));
   const all = (el, selector) => Array.from(el.querySelectorAll(selector));
 
   function measureTravel(move, height, overflow, hasNote) {
-    const arrival = Math.max(height * motion[move][0], move === 'H' ? 280 : 200);
+    const arrival = Math.max(height * motion[move][0], move === 'H' ? 98 : 140);
     // Reserve room to stop on an idea. A long passage has its own native travel.
-    const rest = hasNote ? Math.max(190, height * 0.34) : Math.max(90, height * 0.13);
+    const rest = hasNote ? Math.max(155, height * 0.24) : Math.max(65, height * 0.1);
     return { arrival, distance: arrival + overflow + rest };
   }
 
@@ -50,62 +50,74 @@
   const available = Boolean(window.gsap && window.ScrollTrigger);
   if (available) gsap.registerPlugin(ScrollTrigger);
 
-  // Each local SVG is anchored to the two actual word baselines. No line is
-  // drawn from a Russian rhyme to a translated word in the adjoining column.
+  // An italic word can be split across several spans at beat/meaning boundaries.
+  // Measure the ink, including any wrapped lines between the two words, so the
+  // connecting curve stays outside the verse and the dots belong to the words.
   function drawArcs(container, pairs, selected) {
     container.querySelector('.arcs')?.remove();
     if (!selected.length || !container.clientWidth) return;
     const base = container.getBoundingClientRect();
     const paths = [];
-    const inset = compact.matches ? 7 : 12;
+    const range = document.createRange();
+    const ink = all(container, '.ru,.en,.gl,.pron,.lightbeat').flatMap((el) => {
+      range.selectNodeContents(el);
+      return Array.from(range.getClientRects()).filter((r) => r.width > 0);
+    });
     for (const key of selected) {
       const pair = pairs[key];
       for (const side of ['ru', 'en']) {
         if (!pair[side]) continue;
-        const endpoints = pair.lines.map((i) => {
+        // The two English words in pair 1 are inside the lines. Run their
+        // leader through the gap above the text, entering from the left.
+        const inside = key === '1' && side === 'en';
+        const ends = pair.lines.map((i) => {
           const line = container.querySelector('[data-line="' + i + '"] .' + side);
-          if (!line?.getClientRects().length) return;
-          const rects = all(line, 'em').flatMap((w) => Array.from(w.getClientRects()));
-          if (!rects.length) return;
-          const lineBox = line.getBoundingClientRect();
-          const right = compact.matches ? side === 'en' : key.endsWith('b');
-          const p = right ? rects.at(-1) : rects[0];
-          const x = (right ? lineBox.right + 5 : lineBox.left - 5) - base.left;
-          return { x, y: p.top - base.top + p.height * 0.56, dir: right ? 1 : -1 };
+          if (!line) return;
+          const parts = all(line, 'em').flatMap((w) => Array.from(w.getClientRects()));
+          const word = parts.at(-1);
+          if (!word) return;
+          if (inside) {
+            const first = parts[0];
+            return { x: (first.left + word.right) / 2, y: first.top - 2 };
+          }
+          // Leave the punctuation at the end of the word unobstructed.
+          range.selectNodeContents(line);
+          const trailing = Array.from(range.getClientRects()).filter((r) =>
+            r.top < word.top + word.height / 2 && r.bottom > word.top + word.height / 2);
+          const end = Math.max(word.right + 2, ...trailing.map((r) => r.right));
+          return { x: end + 5, y: word.top + word.height * 0.53 };
         });
-        if (endpoints.some((p) => !p)) continue;
-        const [a, b] = endpoints;
-        const depth = (inset + (key.endsWith('b') && compact.matches ? 5 : 0)) * a.dir;
-        const bend = a.x + depth * 1.4;
-        paths.push(
-          '<path class="' +
-            pair[side] +
-            '" d="M' +
-            a.x +
-            ' ' +
-            a.y +
-            ' C' +
-            bend +
-            ' ' +
-            a.y +
-            ' ' +
-            bend +
-            ' ' +
-            b.y +
-            ' ' +
-            b.x +
-            ' ' +
-            b.y +
-            '"/>',
-        );
-        for (const p of endpoints) paths.push('<circle cx="' + p.x + '" cy="' + p.y + '" r="1.7"/>');
+        if (ends.some((p) => !p)) continue;
+        const [a, b] = ends;
+        // In parallel columns the other language must not push a curve
+        // through the middle of its own text.
+        const column = container.querySelector('[data-line="' + pair.lines[0] + '"] .' + side)
+          .getBoundingClientRect();
+        const between = ink.filter((r) => r.top < b.y && r.bottom > a.y &&
+          r.left < column.right - 1 && r.right > column.left + 1);
+        const extra = (key.endsWith('b') ? 8 : 0) + (compact.matches && side === 'en' ? 7 : 0);
+        const lane = inside
+          ? Math.min(a.x, b.x, column.left) - 10
+          : Math.max(a.x, b.x, ...between.map((r) => r.right + 3)) + 9 + extra;
+        const x = (pos) => (pos - base.left).toFixed(2);
+        const y = (pos) => (pos - base.top).toFixed(2);
+        const bend = Math.min(14, (b.y - a.y) / 4, Math.abs(lane - a.x), Math.abs(lane - b.x));
+        const elbow = lane + (inside ? bend : -bend);
+        const curve = [
+          'M', x(a.x), y(a.y), 'H', x(elbow),
+          'Q', x(lane), y(a.y), x(lane), y(a.y + bend),
+          'V', y(b.y - bend),
+          'Q', x(lane), y(b.y), x(elbow), y(b.y),
+          'H', x(b.x),
+        ].join(' ');
+        const dots = ends.map((p) => '<circle cx="' + x(p.x) + '" cy="' + y(p.y) + '" r="1.7"/>');
+        paths.push('<g data-pair="' + key + '" data-side="' + side + '"><path class="' +
+          pair[side] + '" d="' + curve + '"/>' + dots.join('') + '</g>');
       }
     }
     if (paths.length) {
-      container.insertAdjacentHTML(
-        'beforeend',
-        '<svg class="arcs" width="100%" height="100%" aria-hidden="true">' + paths.join('') + '</svg>',
-      );
+      container.insertAdjacentHTML('beforeend',
+        '<svg class="arcs" width="100%" height="100%" aria-hidden="true">' + paths.join('') + '</svg>');
     }
   }
 
@@ -130,8 +142,7 @@
       if (!active) return;
       timeline?.revert();
       timeline = null;
-      active.node.classList.remove('live', 'pending', 'with-color', 'with-sound', 'with-beats');
-      for (const el of all(active.node, '.waiting')) el.classList.remove('waiting');
+      active.node.classList.remove('live', 'pending');
       const prior = frames[active.i - 1];
       if (prior) {
         prior.node.classList.remove('departing');
@@ -159,14 +170,22 @@
       const passage = body.querySelector('.passage');
       const caption = body.querySelector('.caption');
       const move = node.dataset.move;
+      // On phones the language switch occupies a row only during translation
+      // or when a reader has explicitly chosen one of the English texts.
+      if (compact.matches && !node.classList.contains('solo') &&
+          (node.classList.contains('parallel') || root.dataset.language !== 'auto'))
+        top += 45;
       const space = height - top - 24;
       const overflow = Math.max(0, body.offsetHeight - space);
-      const offset = top + Math.max(0, (space - body.offsetHeight) * (compact.matches ? 0.22 : 0.45));
-      const { arrival, distance } = measureTravel(move, space, overflow, !!caption.querySelector('p'));
+      const offset = top + Math.min(44, Math.max(0, (space - body.offsetHeight) * 0.12));
+      const travelForShot = measureTravel(move, space, overflow, !!caption.querySelector('p'));
+      const arrival = i ? travelForShot.arrival : 1;
+      const distance = travelForShot.distance - travelForShot.arrival + arrival;
       const start = travel;
       travel += distance;
       const metrics = lines.map((line) => {
-        const r = line.querySelector('.ru').getBoundingClientRect();
+        const source = node.classList.contains('solo') ? '.en' : '.ru';
+        const r = line.querySelector(source).getBoundingClientRect();
         return {
           n: +line.dataset.line,
           left: r.left,
@@ -194,25 +213,6 @@
       };
     }
 
-    function clearMarks(frame, p) {
-      if (frame.id === 'v24-1') {
-        frame.node.classList.toggle('with-color', p < 0.35);
-        frame.node.classList.toggle('with-sound', p < 0.5);
-        frame.node.classList.toggle('with-beats', p < 0.6);
-      }
-      if (frame.node.classList.contains('parallel'))
-        frame.node.classList.toggle('pending', p < frame.reveal);
-      if (frame.id !== 'v04-3') return;
-      for (const [n, threshold] of [
-        [5, 0.25],
-        [6, 0.55],
-      ]) {
-        for (const span of all(frame.body, '[data-line="' + n + '"] [data-thread]')) {
-          span.classList.toggle('waiting', p < threshold);
-        }
-      }
-    }
-
     // Build a reversible timeline only for the visible arrival. Its origins
     // come from the score, even after a deep link or a skipped scene.
     function transition(f) {
@@ -220,13 +220,6 @@
       const [, from, to, cueEnd] = motion[f.move];
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'none', immediateRender: true } });
       tl.to({ clock: 0 }, { clock: 1, duration: 1 }, 0);
-      const locator = f.node.querySelector('.return-map');
-      if (locator) {
-        tl.fromTo(locator, { opacity: 0 }, { opacity: 1, duration: 0.12 }, from);
-        tl.to(locator, { opacity: 0, duration: 0.12 }, to - 0.12);
-        const focus = locator.querySelectorAll('.here');
-        tl.fromTo(focus, { x: 0 }, { x: 6, duration: to - from }, from);
-      }
       if (prev) {
         prev.node.classList.add('departing');
         prev.node.setAttribute('aria-hidden', 'true');
@@ -246,7 +239,7 @@
       const scale = old ? Math.max(0.7, Math.min(1.4, old.size / common.size)) : 1;
       const distance = Math.min(165, innerHeight * 0.21);
       const direction = prev && f.first < prev.first ? -1 : 1;
-      const pan = old ? delta : direction * distance;
+      const pan = old ? Math.max(-distance, Math.min(distance, delta)) : direction * distance;
       if (f.move !== 'H') {
         const zoom =
           compact.matches && old
@@ -304,8 +297,9 @@
         timeline = transition(f);
         onChange(f);
       }
-      timeline.progress(p);
-      clearMarks(f, p);
+      timeline.progress(f.i === 0 ? 1 : p);
+      if (f.node.classList.contains('parallel'))
+        f.node.classList.toggle('pending', p < f.reveal);
       f.body.style.transform = continuation ? 'translateY(-' + continuation + 'px)' : '';
       stage.dataset.frame = f.id;
     }
@@ -323,8 +317,9 @@
         return;
       }
       root.classList.add('camera');
+      for (const svg of all(stage, '.arcs')) svg.remove();
       const header = element('mast').querySelector('.top').offsetHeight + 1;
-      const top = compact.matches ? 111 : 82;
+      const top = compact.matches ? 76 : 88;
       const height = Math.max(180, innerHeight - header);
       guide.style.setProperty('--top', header + 'px');
       guide.style.setProperty('--height', height + 'px');
@@ -360,7 +355,7 @@
         scrollTrigger: { trigger: solo, start: 'top bottom', end: 'top 48%', scrub: true },
       });
       const tail = frames.at(-1).body;
-      finish.to(all(tail, '.ru,.gl,.pron,.map'), { opacity: 0, duration: 0.48 }, 0.12);
+      finish.to(all(tail, '.ru,.gl,.pron,.arcs,.caption'), { opacity: 0, duration: 0.48 }, 0.12);
       finish.to(all(tail, '.en'), { opacity: 0, duration: 0.34 }, 0.43);
       finish.fromTo(
         solo.querySelector('.english-title'),
