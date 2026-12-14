@@ -1,6 +1,6 @@
-"""Static reading edition. Only the editorial HTML in essay.yaml is trusted."""
+"""Render the guided reading and its complete, linkable reference material."""
 from collections import Counter, defaultdict
-from difflib import SequenceMatcher
+from hashlib import sha256
 from html import escape
 from itertools import groupby
 from pathlib import Path
@@ -10,263 +10,454 @@ from string import Template
 import yaml
 
 
-def prose(text):
-    """Mark changes of language inside the bilingual notebook."""
-    return re.sub(r"[А-Яа-яЁё]+(?: [А-Яа-яЁё]+)*", r'<span lang="ru">\g<0></span>', escape(text))
+TOOLS = Path(__file__).resolve().parent
+PEOPLE = {"both": "Victor and Claude", "victor": "Victor Novikov", "claude": "Claude"}
 
 
-def lines_of(stanza, side):
-    return ["".join(run["t"] for run in line) for line in stanza[side]]
+def prose(value):
+    return re.sub(r"[А-Яа-яЁё]+(?: [А-Яа-яЁё]+)*", r'<span lang="ru">\g<0></span>',
+                  escape(str(value).strip(), quote=False))
 
 
-def verse(lines):
-    return "".join(f'<div class="line">{escape(line)}</div>' for line in lines)
+def link(key, label, attrs=""):
+    return f'<a href="#{escape(key)}"{attrs}>{escape(str(label))}</a>'
 
 
-def pair(ru_html, gloss):
-    return (f'<div class="pair"><div lang="ru">{ru_html}</div>'
-            f'<div class="literal">{escape(gloss)}</div></div>')
+def alias(old, key):
+    return f'<span id="{old}" data-alias="{key}"></span>'
 
 
-def marker(section, n):
-    return f'<a class="number" href="#{section}-s{n}" aria-label="Stanza {n}">{n}</a>'
+def ref(label):
+    return f'<div class="ref">{escape(label)}</div>'
 
 
-def original(stanza):
-    n = stanza["n"]
-    pairs = "".join(pair(escape(line), gloss) for line, gloss in
-                    zip(lines_of(stanza, "ru"), stanza["gloss"], strict=True))
-    return f'<div class="stanza" id="original-s{n}">{marker("original", n)}{pairs}</div>'
+def mark(text, phrases):
+    if not phrases:
+        return escape(text, quote=False)
+    pattern = "|".join(map(re.escape, sorted(phrases, key=len, reverse=True)))
+    return "".join(f"<mark>{escape(part, quote=False)}</mark>" if i % 2
+                   else escape(part, quote=False)
+                   for i, part in enumerate(re.split(f"({pattern})", text)))
 
 
-def translation(stanza):
-    n = stanza["n"]
-    return f"""<div class="stanza translated" id="english-s{n}">
-      {marker("english", n)}
-      <div class="final">{verse(lines_of(stanza, "en"))}</div>
-      <details class="facing" open>
-        <summary>Russian original</summary>
-        <div lang="ru">{verse(lines_of(stanza, "ru"))}</div>
-      </details>
-    </div>"""
+def stanza_of(number):
+    return (number - 1) // 4 + 1
 
 
-def passages(stanzas, essay):
-    # A marked thread may straddle beat boundaries. Give each continuous
-    # occurrence a single address even when the excerpt repeats it.
+def line_numbers(n):
+    return range(n * 4 - 3, n * 4 + 1)
+
+
+def quad(attempt, phrases=(), numbers=None):
+    lines = attempt["text"].rstrip().splitlines()
+    if numbers:
+        lines = [lines[i - 1] for i in numbers]
+    body = "".join(f"<span>{mark(line, phrases)}</span>" for line in lines)
+    return f'<div class="quad" data-draft="{attempt["n"]}">{body}</div>'
+
+
+def verse(lines, stanza, essay, side, scene):
+    kind = "meaning" if scene.get("meaning") else ""
+    phrases = scene.get("mark", [])
+    rows = []
+    for number in lines:
+        s = stanza[stanza_of(number) - 1]
+        index = (number - 1) % 4
+        runs = s[side][index]
+        if scene.get("beats"):
+            words = "".join(f'<strong>{escape(r["t"])}</strong>' if r.get("b")
+                            else escape(r["t"]) for r in runs)
+        else:
+            words = mark("".join(r["t"] for r in runs), phrases)
+        row = f'<span class="ln" aria-hidden="true">{number:02}</span>'
+        if side == "en":
+            row += f'<div class="en">{words}</div>'
+            style = "entry"
+        else:
+            row += f'<div class="ru" lang="ru">{words}</div>'
+            if scene.get("pronounce"):
+                guide = mark(essay["pronunciation"][number - 1], phrases)
+                row += f'<div class="pron" lang="ru-Latn">{guide}</div>'
+            row += f'<div class="gl">{mark(s["gloss"][index], phrases)}</div>'
+            style = "pair"
+        rows.append(f'<div class="{style}" data-line="{number}">{row}</div>')
+    return f'<div class="verse {kind}">{"".join(rows)}</div>'
+
+
+def excerpts(scene, stanzas, essay):
+    def lines(numbers, side="ru"):
+        return verse(numbers, stanzas, essay, side, scene)
+
+    if "html" in scene:
+        return scene["html"]
+    if "echo" in scene:
+        excerpts = []
+        for line, word in zip(scene["echo"], scene["mark"], strict=True):
+            n = stanza_of(line)
+            runs = stanzas[n - 1]["en"][(line - 1) % 4]
+            phrase = mark("".join(r["t"] for r in runs), [word])
+            context = verse(line_numbers(n), stanzas, essay, "en", {"mark": [word]})
+            excerpts.append(f'<details class="context"><summary><span class="ref">Stanza {n}</span>'
+                            f'<span class="en">{phrase}</span></summary>{context}</details>')
+        return f'<div class="chain">{"".join(excerpts)}</div>'
+    if "attempts" in scene:
+        n = scene["stanza"]
+        selection = scene["lines"]
+        label = {1: "Last line", 4: "Full draft"}.get(len(selection), "Excerpt")
+        blocks = []
+        for number in scene["attempts"]:
+            attempt = stanzas[n - 1]["attempts"][number - 1]
+            sample = quad(attempt, scene["mark"], selection)
+            title = ref(f"Stanza {n} · Draft {number} · {label}")
+            blocks.append(f'<div class="extract">{title}{sample}</div>')
+        return "".join(blocks) if len(selection) == 1 else f'<div class="two">{"".join(blocks)}</div>'
+
+    result = []
+    if scene.get("separate"):
+        result.append('<div class="gather meaning">')
+        for n, group in groupby(scene["lines"], stanza_of):
+            result.append(f'<div class="extract">{ref(f"Stanza {n}")}{lines(group)}</div>')
+        result.append("</div>")
+    elif "lines" in scene:
+        result.append(lines(scene["lines"]))
+
+    labels = scene.get("english_labels", {})
+    group = []
+    for number in scene.get("english", []):
+        if str(number) in labels:
+            if group:
+                result.append(lines(group, "en"))
+                group = []
+            result.append(ref(labels[str(number)]))
+        group.append(number)
+    if group:
+        result.append(lines(group, "en"))
+    return "".join(result)
+
+
+def unit(key, scene, stanzas, essay):
+    n = scene["stanza"]
+    heading = f'<h3 tabindex="-1">{escape(scene["title"])}</h3>' if "title" in scene else ""
+    note = f'<p>{scene["note"]}</p>{scene.get("more", "")}'
+    if "attempt" in scene:
+        drafts = stanzas[n - 1]["attempts"]
+        i = scene["attempt"]
+        attempt = drafts[i - 1]
+        caption = f"Stanza {n} · Draft {i} of {len(drafts)}"
+        sample = quad(attempt, scene.get("mark"))
+        compare = (link(f"compare{i}", f"Compare with draft {i - 1}") if i > 1
+                   else link(f"plain-{n}", "Check the Russian"))
+        note += (f'<div class="verdict">{attempt["verdict"]}</div>'
+                 f'<div class="links">{compare}{link("six", "All six drafts")}</div>')
+    else:
+        caption = scene["caption"]
+        sample = excerpts(scene, stanzas, essay)
+    ids = " ".join(scene["features"])
+    return f"""<section id="{key}" class="unit" data-stanza="{n}" data-feature="{ids}">
+      <div class="left">{heading}{ref(caption)}{sample}</div>
+      <aside>{note}</aside>
+    </section>"""
+
+
+def comparisons(stanzas, essay):
+    drafts = stanzas[1]["attempts"]
+
+    def panel(key, title, attempts, marks, note=""):
+        blocks = []
+        for attempt, words in zip(attempts, marks, strict=True):
+            label = f'Draft {attempt["n"]} of {len(drafts)}'
+            blocks.append(f'<div class="draftblock"><p class="label">{label}</p>'
+                          f'{quad(attempt, words)}<p class="verdict">{attempt["verdict"]}</p></div>')
+        return (f'<section class="panel drawer" id="{key}" data-title="{title}">'
+                f'<h2 class="fallback">{title}</h2><div class="two">{"".join(blocks)}</div>'
+                f'<p class="copy">{note}</p></section>')
+
+    panels = [panel("six", "All six drafts", drafts, [()] * len(drafts))]
+    for i in range(2, len(drafts) + 1):
+        scene = essay["scenes"][f"draft-{i}"]
+        panels.append(panel(f"compare{i}", f"Drafts {i - 1} and {i}", drafts[i - 2:i],
+                            scene.get("compare", [(), ()]), scene["note"]))
+    return "\n".join(panels)
+
+
+def poem(stanzas, essay, side, guided=False):
+    sections = []
+    for s in stanzas:
+        n = s["n"]
+        text = verse(line_numbers(n), stanzas, essay, side, {})
+        if guided:
+            jump = link(f"plain-{n}", f"Russian · {n:02}", f' aria-label="Russian and gloss for stanza {n}"')
+            text += f'<div class="pairtools">{jump}</div>'
+            key = f"english-s{n}"
+        elif side == "ru":
+            key = f"rus-{n}"
+            text = alias(f"original-s{n}", key) + text
+        else:
+            key = f"read-{n}"
+        sections.append(f'<section class="estanza" id="{key}" data-stanza="{n}">{text}</section>')
+    return "\n".join(sections)
+
+
+def chapters(data, essay, counts):
+    stanzas, meta = data["stanzas"], data["meta"]
+    contents, chapters = [], []
+    for number, chapter in enumerate(essay["chapters"], 1):
+        key, title = chapter["id"], escape(chapter["title"])
+        contents.append(f'<a href="#{key}"><span>{number:02}</span>{title}</a>')
+        chapters.append(f'<section class="chapter" id="{key}" data-chapter="{number}">'
+                        f'<div class="cap"><span>{number:02}</span><h2 tabindex="-1">{title}</h2></div>')
+        if key == "original":
+            chapters.append(alias("1", key) + alias("2", "rus-1") + alias("gloss", "rus-1"))
+        if key == "difficulty":
+            chapters.append(alias("how", key))
+        if key == "assessment":
+            chapters.append(alias("7", key) + f'<p class="standfirst">{escape(essay["assessment"])}</p>')
+        for draft, keys in groupby(chapter["scenes"], lambda k: "attempt" in essay["scenes"][k]):
+            if draft:
+                chapters.append('<div class="draftseq">')
+            for name in keys:
+                chapters.append(unit(name, essay["scenes"][name], stanzas, essay))
+            if draft:
+                chapters.append("</div>")
+        if key == "assessment":
+            chapters.append(finish(data, essay, counts))
+        chapters.append("</section>")
+        if key == "making":
+            contents.append('<a href="#constraints" class="extra">All six drafts of stanza 2</a>'
+                            '<a href="#english" class="extra">Read the finished English</a>')
+            chapters.append(f"""<section class="reading" data-chapter="{number}" data-stanza="1" id="english">
+              {alias("6", "english")}<div class="poempage">{ref("The English translation")}
+              <h2 tabindex="-1">{escape(meta["title_en"])}</h2>
+              <div class="by">{escape(meta["author"])} · {meta["dated"]}</div>
+              {poem(stanzas, essay, "en", guided=True)}
+              <p class="by">Translated by {escape(meta["translation"]["translator"])}</p>
+              </div></section>""")
+    return "\n".join(chapters), "\n".join(contents)
+
+
+def finish(data, essay, counts):
+    total = sum(counts.values()) - counts["added"]
+    filters = "".join(f'<a href="#record-{key}"><b>{count}</b> {key}</a>' for key, count in counts.items())
+    drafts = sum(len(s["attempts"]) for s in data["stanzas"])
+    choices = sum(len(s["choices"]) for s in data["stanzas"])
+    principles = "".join(f'<p>{prose(p["rule"])} <em>{prose(p["learned_from"])}</em></p>'
+                         for p in data["principles"])
+    return f"""<section class="finish" id="assessment-record">
+      {ref("The translation record")}<h3 tabindex="-1">Do you agree?</h3>
+      <p>Our reading names {total} features in the Russian. The {counts["added"]} additions
+      belong to the English and are counted separately.</p>
+      <nav class="counts" aria-label="Translation outcomes">{filters}</nav>
+      <div class="links">{link("record", f"All {total} features ↗")}{link("attempts", f"All {drafts} drafts ↗")}
+      {link("wordbook", f"All {choices} choices ↗")}{link("sound-1", "Explore the poem ↗")}</div>
+    </section>
+    <section class="colophon" id="credits">{alias("method", "credits")}<h3>How we made this</h3>
+      {essay["method"].replace("$principles", principles)}
+    </section>"""
+
+
+def annotated(runs):
+    parts = []
+    for run in runs:
+        classes = ["beat"] if run.get("b") else []
+        if run.get("th"):
+            classes.append("th-" + run["th"])
+        attrs = f' class="{" ".join(classes)}"' if classes else ""
+        if run.get("f"):
+            attrs += f' data-f="{" ".join(run["f"])}"'
+        value = escape(run["t"], quote=False)
+        parts.append(f"<span{attrs}>{value}</span>" if attrs else value)
+    return "".join(parts)
+
+
+def gloss_runs(line, anchors, features):
+    """Fail on missing, overlapping or stale references instead of linking the wrong word."""
+    for word, ids in anchors.items():
+        if word not in line or not set(ids) <= features:
+            raise ValueError(f"Invalid gloss link {word!r} in {line!r}")
+    pattern = "|".join(map(re.escape, sorted(anchors, key=len, reverse=True)))
+    found = set()
+    for part in re.split(f"({pattern})", line):
+        if part in anchors:
+            found.add(part)
+            yield {"t": part, "f": anchors[part]}
+        else:
+            yield {"t": part}
+    if found != anchors.keys():
+        raise ValueError(f"Overlapping gloss link in {line!r}")
+
+
+def thread_notes(stanzas, essay, aliases):
+    """One editorial observation per contiguous marked phrase, across beat boundaries."""
     counts = Counter()
-    excerpts = []
-    for s, p in zip(stanzas, essay["passages"], strict=True):
-        rows = []
-        for line, gloss in zip(s["ru"], s["gloss"], strict=True):
-            parts = []
-            for thread, group in groupby(line, key=lambda run: run.get("th")):
-                pieces = []
-                for run in group:
-                    text = escape(run["t"])
-                    if run.get("b"):
-                        text = f'<span class="beat">{text}</span>'
-                    if p["rhyme"] in run.get("f", []):
-                        text = f'<span class="rhyme">{text}</span>'
-                    pieces.append(text)
-                phrase = "".join(pieces)
-                if thread:
-                    index = counts[thread]
-                    phrase = f'<span data-thread="{thread}" data-occ="{index}">{phrase}</span>'
-                    counts[thread] += 1
-                parts.append(phrase)
-            rows.append(pair("".join(parts), gloss))
-        if not any('class="rhyme"' in row for row in rows):
-            raise ValueError(f"missing rhyme in passage {s['n']}")
-        excerpts.append(rows)
-    if counts != {k: len(v) for k, v in essay["threads"].items()}:
-        raise ValueError("thread commentary and marked occurrences differ")
-    for i, (rows, p) in enumerate(zip(excerpts, essay["passages"])):
-        following = p.get("following", 0)
-        extra = ""
-        if following:
-            continuation = "".join(excerpts[i + 1][:following])
-            extra = f'<div class="continuation">{continuation}</div>'
-        yield (f'<div class="excerpt" data-stanza="{i+1}" data-cue="{escape(p["cue"])}">'
-               f'{"".join(rows)}{extra}</div>')
+    notes = defaultdict(list)
+    for s in stanzas:
+        for line in s["ru"]:
+            for key, group in groupby(line, key=lambda part: part.get("th")):
+                if not key:
+                    continue
+                aliases.setdefault(f"thread-{key}", f'meaning-{key}-{s["n"]}')
+                phrase = escape("".join(part["t"] for part in group))
+                note = essay["threads"][key][counts[key]]
+                notes[s["n"]].append(f'<p data-thread="{key}"><b lang="ru">{phrase}</b> · {prose(note)}</p>')
+                counts[key] += 1
+    if counts != {key: len(items) for key, items in essay["threads"].items()}:
+        raise ValueError("Thread commentary and marked occurrences differ")
+    return notes
 
 
-def thread_guide(threads, essay):
-    """Readable notes double as the source for the interactive passage."""
-    for thread in threads:
-        key = thread["id"]
-        entries = "".join(f"<li>{escape(line)}</li>" for line in essay["threads"][key])
-        yield (f'<details class="note"><summary>{escape(thread["name"])}</summary>'
-               f'<ol id="thread-{key}">{entries}</ol></details>')
-
-
-def comparison(stanzas, config):
-    n, first, last = config
-    records = stanzas[n - 1]["attempts"]
-    a, b = (next(d for d in records if d["n"] == index) for index in (first, last))
-    # Compare words, preserving the exact whitespace and punctuation in each draft.
-    tokens = [re.findall(r"\s+|[^\s]+", d["text"].strip()) for d in (a, b)]
-    words = [[w for w in line if not w.isspace()] for line in tokens]
-    matcher = SequenceMatcher(None, *words, autojunk=False)
-    unchanged = [set(), set()]
-    for i, j, length in matcher.get_matching_blocks():
-        unchanged[0].update(range(i, i + length))
-        unchanged[1].update(range(j, j + length))
-    blocks = []
-    for side, draft in enumerate((a, b)):
-        pieces = []
-        word = 0
-        for token in tokens[side]:
-            text = escape(token)
-            if not token.isspace():
-                if matcher.ratio() >= 0.5 and word not in unchanged[side]:
-                    text = f"<mark>{text}</mark>"
-                word += 1
-            pieces.append(text)
-        blocks.append(f"""<div><div class="label">Attempt {draft["n"]} · {escape(draft["verdict"])}</div>
-          <div class="draft-text">{"".join(pieces)}</div></div>""")
-    return (f'<div id="comparison" class="wide"><div class="comparison">{"".join(blocks)}</div>'
-            f'<a href="#drafts-s{n}">See all {len(records)} attempts at stanza {n} →</a></div>')
-
-
-def annotated(stanza, side):
-    lines = []
-    for line in stanza[side]:
-        parts = []
-        for ids, runs in groupby(line, key=lambda r: r.get("f")):
-            phrase = escape("".join(r["t"] for r in runs))
-            if ids:
-                phrase = f'<span data-ids="{escape(" ".join(ids))}">{phrase}</span>'
-            parts.append(phrase)
-        lines.append(f'<div class="line">{"".join(parts)}</div>')
-    return f'<div lang="{side}" class="evidence">{"".join(lines)}</div>'
-
-
-def link(target, label):
-    return f'<a href="#{escape(target)}">{escape(label)}</a>'
-
-
-def references(record, names):
-    refs = []
-    for key, title in (("serves", "Serves"), ("breaks", "Breaks")):
-        if record.get(key):
-            links = " · ".join(link(fid, names[fid]) for fid in record[key])
-            refs.append(f'<p class="refs"><b>{title}</b> {links}</p>')
-    return "".join(refs)
-
-
-def history(s, names, reverse, example):
+def passage(s, essay, threads, notes):
     n = s["n"]
-    blocks = []
-    for kind, records in (("draft", s["attempts"]), ("choice", s["choices"])):
-        for index, record in enumerate(records, 1):
-            number = record.get("n", index)
-            key = f"{kind}-s{n}-{number}"
-            if kind == "draft":
-                title = f'Attempt {number} · {record["verdict"]}'
-                body = f'<div class="draft-text">{escape(record["text"].strip())}</div>'
-                label = f"{n}.{number} {record['verdict']}"
-            else:
-                title = f'{record["for"]} → {record["picked"]}'
-                options = " · ".join(escape(option) for option in record["options"])
-                body = f'<div class="options">{options}</div>'
-                label = record["picked"]
-            for field in ("serves", "breaks"):
-                for fid in record.get(field, []):
-                    reverse[fid].append(link(key, label))
-            blocks.append(f"""<article id="{key}" class="{kind}" tabindex="-1">
-                <h5><a href="#{key}">{prose(title)}</a></h5>{body}
-                <p>{prose(record["why"])}</p>{references(record, names)}
-              </article>""")
-    split = len(s["attempts"])
-    back = link("comparison", "Return to the comparison ↑") if n == example else ""
-    return f"""<details id="drafts-s{n}" class="history">
-      <summary>Stanza {n} <span>{split} attempts · {len(s["choices"])} choices</span></summary>
-      <div class="inside">{back}
-        <h4>{escape(s["role"])}</h4>{"".join(blocks[:split])}
-        <h4>Word choices</h4>{"".join(blocks[split:])}
-        {back or link(f"english-s{n}", "Return to the translation ↑")}
-      </div></details>"""
+    cue = essay["passages"][n - 1]
+    ids = {f["id"] for f in s["features"]}
+    if cue["rhyme"] not in ids:
+        raise ValueError(f"Missing sound feature in stanza {n}")
+    options = "".join(f'<option value="{f["id"]}">{escape(f["name"])}</option>' for f in s["features"])
+    jumps = "".join(f'<span id="meaning-{t["id"]}-{n}"></span>' for t in threads)
+    aligned = []
+    for i, number in enumerate(line_numbers(n)):
+        gloss = gloss_runs(s["gloss"][i], essay["gloss_links"][n - 1][i], ids)
+        aligned.append(f"""<div class="trip" data-line="{number}"><div class="origline">
+          <div class="ru" lang="ru">{annotated(s["ru"][i])}</div>
+          <div class="pron" lang="ru-Latn">{escape(essay["pronunciation"][number - 1])}</div>
+          <div class="gl">{annotated(gloss)}</div></div>
+          <div class="en">{annotated(s["en"][i])}</div></div>""")
+    return f"""<section class="inspect" id="plain-{n}" data-n="{n}" data-default="{cue["rhyme"]}">
+      <span id="sound-{n}"></span><span id="compare-{n}"></span>{jumps}
+      <div class="fallback">{ref(f"Stanza {n}")}</div>
+      <p class="soundcopy">{escape(cue["cue"])} Bold type marks the beats. Underlines pair the sounds.</p>
+      <div class="controls"><label>Look at <select aria-label="Feature to compare">{options}</select></label></div>
+      <div class="align">{"".join(aligned)}</div><div class="focusnote"></div>
+      <div class="thread-notes">{"".join(notes)}</div>
+      <div class="links">{link(f"wordbook-{n}", "Words")}{link(f"attempts-{n}", "Drafts")}
+      {link(f"features-{n}", "Features")}</div></section>"""
 
 
-def feature(f, reverse, states):
-    fid = f["id"]
-    state = f["state"]
-    verdict = prose(f.get("note") or states[state].capitalize() + ".")
+def reasons(item, names, key, label, reverse):
+    parts = []
+    for kind, title in (("serves", "Protects"), ("breaks", "Costs")):
+        ids = item.get(kind, [])
+        if ids:
+            for fid in ids:
+                reverse[fid].append(link(key, label))
+            refs = " · ".join(link(fid, names[fid]) for fid in ids)
+            parts.append(f'<p class="why"><b>{title}</b> {refs}</p>')
+    return "".join(parts)
+
+
+def history(s, names, reverse):
+    n = s["n"]
+    choices = [f'<section class="recordgroup" id="wordbook-{n}">{ref(f"Stanza {n}")}']
+    attempts = s["attempts"]
+    drafts = [f'<section class="recordgroup" id="attempts-{n}">{alias(f"drafts-s{n}", f"attempts-{n}")}'
+              f'{ref(f"Stanza {n} · {len(attempts)} attempts")}']
+    for i, choice in enumerate(s["choices"], 1):
+        key = f"choice-{n}-{i}"
+        refs = reasons(choice, names, key, choice["picked"], reverse)
+        choices.append(f"""<details class="word choice" id="{key}">
+          <summary>{prose(choice["for"])} → {prose(choice["picked"])}</summary>
+          {alias(f"choice-s{n}-{i}", key)}
+          <p class="hint">Considered</p><p>{" · ".join(map(prose, choice["options"]))}</p>
+          <p>{prose(choice["why"])}</p>{refs}<p class="hint">Chosen by {PEOPLE[choice["by"]]}</p>
+        </details>""")
+    for attempt in attempts:
+        i = attempt["n"]
+        key = f"attempt-{n}-{i}"
+        refs = reasons(attempt, names, key, f"Draft {n}.{i}", reverse)
+        drafts.append(f"""<article class="witness draft" id="{key}">{alias(f"draft-s{n}-{i}", key)}
+          <div class="ref">Draft {i} · {PEOPLE[attempt["by"]]}</div>{quad(attempt)}
+          <div class="verdict">{attempt["verdict"]}</div><p>{prose(attempt["why"])}</p>{refs}
+        </article>""")
+    return "".join(choices) + "</section>", "".join(drafts) + "</section>"
+
+
+def feature(f, n, reverse):
+    key = f["id"]
+    notes = f'<p>{prose(f["note"])}</p>' if f.get("note") else ""
     if f.get("source"):
-        verdict += f' <a href="{escape(f["source"])}">Source ↗</a>'
-    refs = " · ".join(reverse[fid])
-    if refs:
-        refs = f'<p class="refs"><b>Drafts and choices</b> {refs}</p>'
-    return f"""<details class="feature" id="{fid}" data-verdict="{state}">
-      <summary>{escape(f["name"])} <span>{state.capitalize()}</span></summary>
-      <div class="explanation">
-        <p>{prose(f["ru"])} → {escape(f["en"])}</p>
-        <p>{prose(f["what"])} {verdict}</p>{refs}
-      </div>
-    </details>"""
+        notes += f'<a href="{escape(f["source"])}" target="_blank" rel="noopener">Source ↗</a>'
+    if reverse[key]:
+        notes += f'<div class="why"><b>Drafts and choices</b> {" · ".join(reverse[key])}</div>'
+    return f"""<details class="feature" id="{key}" data-state="{f["state"]}">
+      <summary><b>{escape(f["name"])}</b><small>{f["state"]}</small></summary>
+      <div class="sourcepair"><span>{prose(f["ru"])}</span><span>→</span><span>{prose(f["en"])}</span></div>
+      <p>{prose(f["what"])}</p>{notes}
+      <div class="links"><a href="#compare-{n}" data-focus="{key}">Show in verse</a>
+      {link(f"attempts-{n}", "See drafts")}</div></details>"""
 
 
-def ledger(s, reverse, states):
-    n = s["n"]
-    notes = "".join(feature(f, reverse, states) for f in s["features"])
-    return f"""<details class="ledger-stanza" id="ledger-s{n}">
-      <summary>Stanza {n} <span>{escape(lines_of(s, "en")[0])}</span></summary>
-      <div class="alignment">
-        <div class="witnesses">{annotated(s, "ru")}{annotated(s, "en")}</div>
-        <p class="prompt" hidden>Select an underlined phrase in either language to see how it fits the translation.</p>
-        <div class="annotation" hidden>
-          <button class="close" aria-label="Close word note">×</button>
-          <div class="note-body" aria-live="polite"></div>
-        </div>
-      </div>
-      <div class="feature-list">{notes}</div>
-      {link(f"drafts-s{n}", f'See all {len(s["attempts"])} attempts →')}
-    </details>"""
+def record(data, names, counts):
+    stanzas = data["stanzas"]
+    reverse = defaultdict(list)
+    choices, drafts = zip(*(history(s, names, reverse) for s in stanzas))
+    nav = (f'<nav class="shelfLinks" aria-label="Translation record">{link("record", "Features")}'
+           f'{link("wordbook", "Choices")}{link("attempts", "Drafts")}</nav>')
+    sections = ['<section class="drawer" id="record" data-title="Translation record">',
+                alias("ledger", "record"), '<h2 class="fallback">Translation record</h2>', nav,
+                '<nav id="filters" aria-label="Feature status">', link("record", f"All {len(names)}")]
+    sections.extend(link(f"record-{k}", f"{k.capitalize()} {count}") for k, count in counts.items())
+    sections.append('</nav><p class="hint" id="filter-note">A phrase can correspond to the Russian '
+                    'even when the effect is lost.</p>')
+    sections.extend(f'<span id="record-{k}"></span>' for k in data["states"])
+    for s in stanzas:
+        n = s["n"]
+        sections.append(f'<div class="recordgroup" id="features-{n}">{alias(f"ledger-s{n}", f"features-{n}")}'
+                        f'{ref(f"Stanza {n}")}')
+        sections.extend(feature(f, n, reverse) for f in s["features"])
+        sections.append("</div>")
+    sections.append(f'<section id="record-added">{alias("additions", "record-added")}'
+                    f'{ref("Added in English · Counted separately")}')
+    for item in data["additions"]:
+        links = "".join(link(f"plain-{n}", f"Stanza {n}") for n in item["where"])
+        note = f'<p class="hint">{prose(item["note"])}</p>' if item.get("note") else ""
+        sections.append(f'<div class="addition"><p>{prose(item["what"])}</p>{note}'
+                        f'<div class="links">{links}</div></div>')
+    sections.append("</section></section>")
+    for key, title, blocks in [("wordbook", "Word choices", choices), ("attempts", "Draft history", drafts)]:
+        sections.append(f'<section class="drawer" id="{key}" data-title="{title}">'
+                        f'<h2 class="fallback">{title}</h2>{nav}<nav class="pickrow" aria-label="{title} by stanza">')
+        for s in stanzas:
+            n = s["n"]
+            sections.append(link(f"{key}-{n}", n, f' aria-label="Stanza {n}"'))
+        sections.extend(["</nav>", *blocks, "</section>"])
+    return "\n".join(sections)
 
 
 def render(data, folder, page, base=""):
-    meta = data["meta"]
     essay = yaml.safe_load((folder / page).read_text(encoding="utf-8"))
-    stanzas = data["stanzas"]
-    names = {f["id"]: f["name"] for s in stanzas for f in s["features"]}
-    counts = Counter(f["state"] for s in stanzas for f in s["features"])
-    filters = "".join(f'<button data-filter="{k}">{k.capitalize()} {v}</button>'
-                      for k, v in [("all", len(names)), *((k, counts[k]) for k in data["states"])])
-    reverse = defaultdict(list)
-    histories = "".join(history(s, names, reverse, essay["compare"][0]) for s in stanzas)
-    ledger_html = "".join(ledger(s, reverse, data["states"]) for s in stanzas)
-    quotes = {}
-    for key, ranges in essay["quotes"].items():
-        blocks = []
-        for n, start, end in ranges:
-            lines = lines_of(stanzas[n - 1], "en")
-            if not 1 <= start <= end <= len(lines):
-                raise ValueError(f"quotation {key} has invalid lines")
-            blocks.append(f"<div>{verse(lines[start - 1:end])}</div>")
-        quotes[key] = f'<blockquote>{"".join(blocks)}</blockquote>'
-    result = Template(essay["assessment"]).substitute(
-        quotes, comparison=comparison(stanzas, essay["compare"]))
-    additions = "".join(
-        f'<p>{prose(a["what"])} {prose(a.get("note", ""))} ' +
-        " · ".join(link(f"english-s{n}", f"Stanza {n}") for n in a["where"]) + "</p>"
-        for a in data["additions"])
-    principles = "".join(f'<p><b>{prose(p["rule"])}</b> {prose(p["learned_from"])}</p>'
-                         for p in data["principles"])
-    template = Template(Path(__file__).with_name("page.html").read_text(encoding="utf-8"))
-    fields = {k: escape(str(meta[k])) for k in ("author", "dated", "title_ru", "title_en")}
-    fields.update({k: essay[k] for k in ("intro", "reading", "portrait", "portrait_source",
-                                          "portrait_credit", "performance", "reader",
-                                          "sound", "meaning", "parallels", "method", "alignment")})
-    return template.substitute(
-        fields, base=base, translator=escape(meta["translation"]["translator"]),
-        original="\n".join(map(original, stanzas)), translation="\n".join(map(translation, stanzas)),
-        passages="\n".join(passages(stanzas, essay)),
-        guide="\n".join(thread_guide(data["threads"], essay)),
-        stanza_options="".join(f'<option value="{s["n"]}">Stanza {s["n"]}</option>' for s in stanzas),
-        thread_options="".join(f'<option value="{t["id"]}">{escape(t["name"])}</option>'
-                               for t in data["threads"]),
-        assessment=result, principles=principles, additions=additions, features=ledger_html,
-        histories=histories, filters=filters, total=len(names), add_count=len(data["additions"]),
-        attempt_count=sum(len(s["attempts"]) for s in stanzas),
-        choice_count=sum(len(s["choices"]) for s in stanzas))
+    stanzas, meta = data["stanzas"], data["meta"]
+    features = [f for s in stanzas for f in s["features"]]
+    names = {f["id"]: f["name"] for f in features}
+    for key, scene in essay["scenes"].items():
+        if not set(scene["features"]) <= names.keys():
+            raise ValueError(f"Unknown feature in scene {key}")
+    if len(essay["pronunciation"]) != sum(len(s["ru"]) for s in stanzas):
+        raise ValueError("Supply one pronunciation per line")
+    totals = Counter(f["state"] for f in features)
+    counts = {k: totals[k] for k in data["states"]}
+    counts["added"] = len(data["additions"])
+    reading, contents = chapters(data, essay, counts)
+    title = meta["title_en"]
+    ending = essay["title_break"]
+    if not title.endswith(ending):
+        raise ValueError("Cover line break must use the end of the English title")
+    display = f'{escape(title.removesuffix(ending).strip())}<br><span>{escape(ending)}</span>'
+    aliases = {"3": "sound-1", "4": "meaning-pity-1", "5": "attempts", "sound": "sound-1",
+               "meaning": "meaning-pity-1", "drafts": "attempts", "comparison": "six",
+               "sections": "contents", "title": "opening", "features": "record", "passage": "plain-1",
+               "how-title": "difficulty", "english-title": "english", "assessment-title": "assessment"}
+    notes = thread_notes(stanzas, essay, aliases)
+    jumps = "".join(alias(old, target) for old, target in aliases.items())
+    paths = ["app.js", "style.css", "fonts/fonts.css"]
+    version = sha256(b"".join((TOOLS.parent / "docs" / path).read_bytes() for path in paths)).hexdigest()[:12]
+    return Template((TOOLS / "page.html").read_text(encoding="utf-8")).substitute(
+        base=base, version=version, chapter_count=len(essay["chapters"]), start=escape(essay["chapters"][0]["title"]),
+        author=escape(meta["author"]), dated=meta["dated"], translator=escape(meta["translation"]["translator"]),
+        artwork=escape(essay["artwork"]), title_ru=escape(meta["title_ru"]), title_en=escape(title),
+        display_title=display, intro=essay["intro"], performance=escape(essay["performance"]),
+        reader=escape(essay["reader"]), chapters=reading, contents=contents,
+        clean_english=poem(stanzas, essay, "en"), russian=poem(stanzas, essay, "ru"),
+        stanza_options="".join(f'<option>{s["n"]}</option>' for s in stanzas),
+        thread_options="".join(f'<option value="{t["id"]}" data-note="{escape(t["note"])}">'
+                               f'{escape(t["name"])}</option>' for t in data["threads"]),
+        passages="\n".join(passage(s, essay, data["threads"], notes[s["n"]]) for s in stanzas),
+        record=jumps + record(data, names, counts), comparisons=comparisons(stanzas, essay))

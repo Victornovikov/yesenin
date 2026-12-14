@@ -56,9 +56,11 @@ The file also keeps a list of `additions`: things the English does that the Russ
 
 ## Reading and editing
 
-The shared template is `tools/page.html`. Edit the introduction, commentary, thread observations and draft selection in the poem’s `essay.yaml`. Its HTML is trusted editorial copy. The builder takes quoted lines and drafts from the poem files. In the assessment, `$reversal` and `$closing` refer to lists of inclusive `[stanza, first line, last line]` ranges. `$comparison` uses the two attempt numbers in `compare`. Numbers start at one.
+The template is `tools/page.html`. The five chapters in `essay.yaml` order the scenes of the guided reading. Its HTML is trusted editorial copy. The builder takes quoted lines and drafts from the poem files. Scene fields `lines` and `english` count from one across the poem. In a comparison of `attempts`, `lines` counts within the draft. The six consecutive drafts in chapter four belong to stanza two of this poem. Another poem would need its own selection and reading sequence.
 
-The four destinations are `#original`, `#how`, `#english` and `#assessment`. The previous numeric links still reach the original, gloss, sound, meaning, drafts, translation and assessment, respectively. Link to a particular passage with `#original-s5`, `#english-s5`, `#draft-s5-4` or a feature ID such as `#s3-pants`.
+The site presents the Russian with a literal gloss, then follows the speaker and the translation choices through to the finished English and the assessment. Read poem opens a clean text. Explore switches between Plain, Sound, Meaning and Compare. The pronunciation guide is provisional. Each entry in `gloss_links` matches an exact phrase in the corresponding gloss line to one or more feature IDs from that stanza.
+
+Link to the first draft at `#draft-1`, all six at `#six`, the translation at `#english` or the assessment at `#assessment`. Examples of direct links include `#sound-2`, `#meaning-soul-6`, `#compare-6/s6-dialect` and `#record-lost`. The old numbered and stanza links still work.
 
 ## Building the site
 

@@ -6,143 +6,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$title_en · $author · Yesenin in English</title>
   <meta name="description" content="Read $author’s $title_en in Russian, literal English and a verse translation by $translator. Follow the sounds, drafts and choices behind the poem.">
-  <link rel="preload" href="${base}fonts/OldStandard-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${base}fonts/fonts.css">
-  <link rel="stylesheet" href="${base}style.css">
-  <script src="${base}app.js" defer></script>
+  <link rel="preload" href="${base}fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}fonts/oranienbaum-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${base}fonts/fonts.css?v=$version">
+  <link rel="stylesheet" href="${base}style.css?v=$version">
+  <script src="${base}app.js?v=$version" defer></script>
 </head>
 <body>
-  <a class="skip" href="#original-s1">Skip to the poem</a>
-  <header class="masthead">
-    <div class="bar">
-      <a class="brand" href="#original"><svg viewBox="0 0 32 40" width="27" height="34" aria-hidden="true">
-        <path fill="currentColor" d="M3 39C9 23 16 16 24 8 17 14 11 19 7 26 8 13 19 5 31 1c-1 7-3 12-6 16l-6 3 5-1c-5 7-10 9-16 11l-4 9z"/>
-      </svg>Yesenin <i>in English</i></a>
-      <nav aria-label="Essay sections">
-        <div class="mobile-controls" hidden>
-          <a aria-label="Previous section" class="prev">←</a>
-          <button class="jump" aria-controls="sections" aria-expanded="false">Original</button>
-          <a aria-label="Next section" class="next" href="#how">→</a>
-        </div>
-        <div id="sections">
-          <a href="#original">Original</a>
-          <a href="#how">How it works</a>
-          <a href="#english">Translation</a>
-          <a href="#assessment">Assessment</a>
-        </div>
-      </nav>
-      <div class="utilities">
-      <a href="$performance" target="_blank" rel="noopener" class="audio-link" aria-label="Listen in Russian, read by $reader (opens in a new tab)">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
-          <path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>
-        </svg>Listen</a>
-      <details class="settings" hidden>
-        <summary aria-label="Reading settings" title="Reading settings">Aa</summary>
-        <div>
-          <span class="label">Text size</span>
-          <div class="switch" role="group" aria-label="Text size">
-            <button data-size="small">Small</button><button data-size="regular">Regular</button><button data-size="large">Large</button>
-          </div>
-          <span class="label">Page</span>
-          <div class="switch" role="group" aria-label="Page color">
-            <button data-paper="paper">Paper</button><button data-paper="light">White</button><button data-paper="dark">Dark</button>
-          </div>
-        </div>
-      </details>
+  <a class="skip" href="#claim">Skip to the poem</a>
+  <div id="edition">
+    <header id="mast">
+      <div class="upper">
+        <a class="brand" href="#opening">Yesenin</a>
+        <nav aria-label="Reading tools">
+          <a href="#poem">Read poem</a>
+          <a id="openX" href="#plain-1">Explore ↗</a>
+        </nav>
       </div>
+      <div class="lower">
+        <a class="indexlink" href="#contents" aria-label="Contents and chapter navigation">
+          <span id="masterIndex">1 of $chapter_count</span>
+          <b id="where">$start</b><span aria-hidden="true">⌄</span>
+        </a>
+        <output id="overall" aria-live="off">0%</output>
+      </div>
+      <div id="meter"></div>
+    </header>
+    <div tabindex="0" id="stream" role="region" aria-label="Guided reading">
+      <main>
+        <div id="opening" class="cover" data-stanza="1">
+          <div class="artist">$author <i>·</i> $dated</div>
+          <div class="image">
+            <img src="$base$artwork" alt="" width="1376" height="768" fetchpriority="high">
+            <div class="cyr" lang="ru">$title_ru</div>
+            <h1>$display_title</h1>
+          </div>
+          <div class="under">
+            <p class="lead">$intro</p>
+            <div class="enter">
+              <a href="#original">Begin the reading ↓</a>
+              <a href="#english">Read the English ↗</a>
+            </div>
+          </div>
+        </div>
+        $chapters
+      </main>
     </div>
-  </header>
-  <main>
-    <section id="original" aria-labelledby="title" tabindex="-1">
-      <span id="1"></span>
-      <div class="hero">
-        <div class="byline label">$author <span>·</span> $dated</div>
-        <h1 id="title">$title_en</h1>
-        <div class="subtitle" lang="ru">$title_ru</div>
-        <p>$intro</p>
-        <img src="$base$portrait" alt="Illustrated portrait of $author" width="864" height="864" fetchpriority="high">
-      </div>
-      <div class="parallel" id="gloss">
-        <span id="2"></span>
-        <div class="pair headings">
-          <h2 class="label">Russian original</h2>
-          <div class="gloss-heading">
-            <h2 class="label">Literal English</h2>
-            <details class="help">
-              <summary aria-label="Why the hyphens?" title="Why the hyphens?">?</summary>
-              <p>The gloss follows Russian word order. Hyphens group the English words used for one Russian word. Read the <a href="#english">verse translation</a> further down.</p>
-            </details>
-          </div>
+    <button id="returnJump" hidden>Return</button>
+  </div>
+  <div id="library">
+    <section id="contents" data-title="Contents" class="drawer">
+      <h2 class="fallback">Contents</h2>
+      $contents
+      <a class="extra" href="#record">Translation record</a>
+      <a class="extra" href="#credits">Method and sources</a>
+      <a class="extra" href="$performance" target="_blank" rel="noopener">Listen in Russian · $reader ↗</a>
+      <div class="preferences" hidden>
+        <div class="tabbar" role="group" aria-label="Text size">
+          <button data-size="small">Small</button><button data-size="regular">Regular</button><button data-size="large">Large</button>
         </div>
-        $original
-      </div>
-      <div class="prose reading">$reading</div>
-    </section>
-    <section id="how" aria-labelledby="how-title" tabindex="-1">
-      <div class="prose">
-        <span id="3"></span><span id="sound"></span>
-        <h2 id="how-title">How the poem works</h2>
-        <a class="listen" href="$performance" target="_blank" rel="noopener">Listen in Russian <span>· $reader ↗</span></a>
-        $sound
-      </div>
-      <div class="study" id="passage">
-        <span id="4"></span><span id="meaning"></span>
-        <div class="toolbar" hidden>
-          <div class="switch" role="group" aria-label="Passage view">
-            <button data-mode="plain">Plain</button><button data-mode="sound">Sound</button><button data-mode="meaning">Meaning</button>
-          </div>
-          <select aria-label="Choose a stanza" class="stanza-select">$stanza_options</select>
-          <select aria-label="Choose a thread" class="thread-select" hidden>$thread_options</select>
-        </div>
-        $passages
-        <div class="observation" aria-live="polite">
-          <span class="cue"></span>
-          <button class="follow" hidden>Next occurrence →</button>
-        </div>
-      </div>
-      <div class="prose">
-        $parallels$meaning
-        <div class="guide"><h3>Threads to follow</h3>$guide</div>
-      </div>
-    </section>
-    <section id="english" aria-labelledby="english-title" tabindex="-1">
-      <span id="6"></span>
-      <div class="label">The English translation</div>
-      <h2 id="english-title">$title_en</h2>
-      <p class="credit">$author <span>Translated by $translator</span></p>
-      $translation
-    </section>
-    <section id="assessment" aria-labelledby="assessment-title" tabindex="-1">
-      <span id="7"></span>
-      <div class="prose">
-        <h2 id="assessment-title">What works and what doesn’t</h2>
-        $assessment
-        <details id="method" class="note">
-          <summary>How we translated it</summary>
-          $method
-          <h4>What the drafts taught us</h4>
-          $principles
-        </details>
-      </div>
-      <div class="record" id="ledger">
-        <h3>The translation record</h3>
-        <p>$alignment</p>
-        <p>$total features of the Russian · <a href="#additions">$add_count additions in English</a></p>
-        <div class="filters switch" role="group" aria-label="Filter by verdict" hidden>$filters</div>
-        <div id="features">$features</div>
-        <details id="additions" class="note"><summary>Added in English · $add_count</summary>$additions</details>
-        <div id="drafts">
-          <h3 id="5">Drafts and decisions</h3>
-          <p>$attempt_count attempts · $choice_count word choices</p>
-          $histories
+        <div class="tabbar" role="group" aria-label="Page color">
+          <button data-paper="paper">Paper</button><button data-paper="light">White</button><button data-paper="dark">Dark</button>
         </div>
       </div>
     </section>
-  </main>
-  <footer>
-    <a href="#original">Back to the poem ↑</a>
-    <a href="https://github.com/Victornovikov/yesenin/blob/main/sources.md">Sources and acknowledgments ↗</a>
-    <a href="$portrait_source">$portrait_credit ↗</a>
-  </footer>
+    <section class="drawer" id="poem" data-title="Read the poem">
+      <nav class="tabbar" aria-label="Poem language">
+        <button data-read="en" aria-pressed="true">English</button>
+        <button data-read="ru" aria-pressed="false">Russian</button>
+        <label><input type="checkbox" id="glossCheck" checked> Gloss</label>
+      </nav>
+      <div id="unmarked">
+        <h2>$title_en</h2><p class="by">$author · $dated</p>
+        $clean_english
+        <p class="by">Translated by $translator</p>
+      </div>
+      <div id="rus">
+        <h2 lang="ru">$title_ru</h2>
+        $russian
+      </div>
+    </section>
+    <section class="drawer" id="explore" data-title="Explore">
+      <h2 class="fallback">Explore</h2>
+      <div class="lensbar">
+        <div class="settings">
+          <label>Stanza <select id="stz">$stanza_options</select></label>
+          <a href="#record">Translation record ↗</a>
+        </div>
+        <nav class="tabbar" id="lenscontrols" aria-label="Reading lens">
+          <button data-lens="plain">Plain</button>
+          <button data-lens="sound">Sound</button>
+          <button data-lens="meaning">Meaning</button>
+          <button data-lens="compare">Compare</button>
+        </nav>
+        <div class="settings" id="meaning-tools">
+          <select aria-label="Meaning thread" id="thread">$thread_options</select>
+          <button id="prevhit" aria-label="Previous occurrence">←</button>
+          <button id="nexthit" aria-label="Next occurrence">→</button>
+        </div>
+      </div>
+      <div id="lensnote" class="hint" aria-live="polite"></div>
+      $passages
+      <a href="$performance" target="_blank" rel="noopener">Listen in Russian · $reader ↗</a>
+    </section>
+    $record
+    $comparisons
+  </div>
+  <dialog id="surface" aria-labelledby="paneTitle">
+    <div class="top">
+      <button id="navback" hidden>← Back</button>
+      <h2 id="paneTitle">Explore</h2>
+      <button id="closePane">Return ×</button>
+    </div>
+    <div id="reader"></div>
+  </dialog>
 </body>
 </html>

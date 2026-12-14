@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import build
+import render
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,14 +23,32 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.links = set()
         self.classes = Counter()
+        self.lines = {}
+        self.active = None
+        self.aliases = {}
+        self.anchors = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids[attrs["id"]] += 1
+        if "data-alias" in attrs:
+            self.aliases[attrs["id"]] = attrs["data-alias"]
+        self.anchors.update(attrs.get("data-f", "").split())
         if attrs.get("href", "").startswith("#"):
             self.links.add(attrs["href"][1:])
         self.classes.update(attrs.get("class", "").split())
+        if tag == "div" and attrs.get("class") in ("ru", "gl", "en"):
+            self.active = attrs["class"]
+            self.lines.setdefault(self.active, []).append("")
+
+    def handle_data(self, value):
+        if self.active:
+            self.lines[self.active][-1] += value
+
+    def handle_endtag(self, tag):
+        if tag == "div":
+            self.active = None
 
 
 class EditionTests(unittest.TestCase):
@@ -38,7 +57,9 @@ class EditionTests(unittest.TestCase):
         cls.page = Page()
         cls.page.feed((ROOT / "docs/index.html").read_text(encoding="utf-8"))
         js = (ROOT / f"docs/data/{SLUG}.js").read_text(encoding="utf-8")
-        cls.stanzas = json.loads(js.removeprefix("window.POEM = ").rstrip(";\n"))["stanzas"]
+        data = json.loads(js.removeprefix("window.POEM = ").rstrip(";\n"))
+        cls.stanzas = data["stanzas"]
+        cls.date = str(data["meta"]["dated"])
 
     def test_reproducible(self):
         with TemporaryDirectory() as directory:
@@ -49,6 +70,7 @@ class EditionTests(unittest.TestCase):
 
     def test_fragments(self):
         self.assertFalse(self.page.links - self.page.ids.keys())
+        self.assertFalse(set(self.page.aliases.values()) - self.page.ids.keys())
         self.assertFalse([key for key, count in self.page.ids.items() if count != 1])
         for key in ["1", "2", "3", "4", "5", "6", "7", "original", "how", "english", "assessment"]:
             self.assertIn(key, self.page.ids)
@@ -59,6 +81,31 @@ class EditionTests(unittest.TestCase):
                 self.assertIn(f"draft-s{s['n']}-{attempt['n']}", self.page.ids)
             for feature in s["features"]:
                 self.assertIn(feature["id"], self.page.ids)
+
+    def test_stitch_reading_and_lenses(self):
+        self.assertEqual(self.page.classes["chapter"], 5)
+        self.assertEqual(self.page.classes["unit"], 28)
+        self.assertEqual(self.page.classes["inspect"], len(self.stanzas))
+        self.assertEqual(self.page.classes["trip"], 28)
+        self.assertEqual(self.page.classes["draftblock"], 6 + 2 * 5)
+        self.assertTrue(self.page.anchors <= {f["id"] for s in self.stanzas for f in s["features"]})
+        for s in self.stanzas:
+            for lens in ["plain", "meaning-pity", "sound", "compare", "rus", "read"]:
+                self.assertIn(f'{lens}-{s["n"]}', self.page.ids)
+
+    def test_rendered_text(self):
+        # The last 28 lines in each language are the aligned, interactive edition.
+        for key, path in [("ru", "original.ru.txt"), ("gl", "gloss.en.txt"), ("en", "translation.en.txt")]:
+            blocks = build.stanzas_of(POEM / path)
+            if blocks[-1] == [self.date]:
+                blocks.pop()
+            original = [line for stanza in blocks for line in stanza]
+            self.assertEqual(self.page.lines[key][-len(original):], original)
+
+    def test_gloss_links(self):
+        for invalid in [{"missed": ["a"]}, {"dogs": ["missing"]}, {"dogs": ["a"], "dog": ["a"]}]:
+            with self.assertRaises(ValueError):
+                list(render.gloss_runs("dogs", invalid, {"a"}))
 
     def test_full_record(self):
         for name, key in (("draft", "attempts"), ("feature", "features"), ("choice", "choices")):
