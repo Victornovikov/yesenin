@@ -36,13 +36,24 @@
   <meta name="twitter:image" content="https://yesenin.victornovikov.com/images/theatrical-stage.jpg">
   <meta name="twitter:image:alt" content="A black stage frame, a red disc and a translucent blue plane on cream paper.">
   <script>
-    if (location.origin === 'https://yesenin.victornovikov.com' && !window.forwardingBookmark) {
+    if (location.origin === 'https://yesenin.victornovikov.com' && !window.forwardingBookmark &&
+        !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
       const measurementId = 'G-TJ7X9PPP76';
+      // Keep campaign attribution without sending passage state or arbitrary query data.
+      const page = new URL(location.pathname, location.origin);
+      const query = new URLSearchParams(location.search);
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id']) {
+        const value = query.get(key);
+        if (value && /^[\p{L}\p{N} ._-]{1,80}$/u.test(value)) page.searchParams.set(key, value);
+      }
+      const ref = document.referrer && new URL(document.referrer);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       gtag('js', new Date());
       gtag('config', measurementId, {
-        page_location: location.origin + location.pathname + location.search,
+        page_location: page.href,
+        page_referrer: ref ? ref.origin + (ref.origin === location.origin ? ref.pathname : '/') : '',
+        content_group: 'yesenin_cycle',
         allow_google_signals: false,
         allow_ad_personalization_signals: false
       });
@@ -54,7 +65,8 @@
   </script>
 
   <link rel="stylesheet" href="./fonts/fonts.css">
-  <link rel="stylesheet" href="./style.css?v=32bbfbeca606">
+  <link rel="stylesheet" href="./style.css?v=294bb90ba68c">
+  <script defer src="./analytics.js?v=294bb90ba68c"></script>
 </head>
 <body>
 <a class="skip" href="#cycle-poems">Skip to text</a>

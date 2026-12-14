@@ -4,6 +4,7 @@
   const byId = (id) => document.getElementById(id);
   const many = (sel, scope = document) => Array.from(scope.querySelectorAll(sel));
   const root = document.documentElement;
+  const analytics = window.readingAnalytics;
   const edition = JSON.parse(byId('edition-data').textContent);
   const aliases = Object.fromEntries(many('[data-alias]').map((a) => [a.id, a.dataset.alias]));
   const menu = byId('menu'),
@@ -110,6 +111,7 @@
     const { act, id } = place;
     if (lastID !== id) {
       lastID = id;
+      analytics?.position(id, act);
       byId('step-label').textContent = appendix ? 'Appendix' : act + ' of 7';
       byId('step-name').textContent = appendix
         ? byId(appendix).querySelector('h2').textContent
@@ -316,6 +318,7 @@
     const y = Math.min(root.scrollHeight - innerHeight, next.y);
     const distance = y - scrollY;
     if (distance <= 0) return;
+    analytics?.advance();
     historyWrite(false);
     function finish() {
       movement = null;
@@ -584,12 +587,15 @@
     function adjust(btn) {
       const { action, lens: key, threadKey } = btn.dataset;
       const p = anchorLine();
+      const report = (event, option, line = p.line) =>
+        analytics?.action(event, option, step(line), comparison ? 'comparison' : 'english');
       const gap = p.offset - inset();
       if (action === 'syllables') {
         const line = chosen?.n || p.line;
         const side = lens.russian && mobile.matches && lens.lower === 'literal' ? '.ru' : '.en';
         const beats = many(side + ' strong', row(line)).map((x) => x.textContent);
         bar.querySelector('output').textContent = 'Line ' + line + ' · ' + beats.join(' · ');
+        report('note_open', 'line_beats', line);
         return;
       }
       if (action === 'previous' || action === 'next') {
@@ -600,6 +606,7 @@
         const direction = action === 'previous' ? -1 : 1;
         if (index === -1) index = direction === 1 ? -1 : 0;
         selectOccurrence(occurrences[(index + direction + count) % count], true);
+        report('meaning_explore', chosen.key, chosen.n);
         historyWrite(true);
         return;
       }
@@ -611,6 +618,7 @@
         const pairs = note.querySelector('details');
         note.open = true;
         pairs.open = true;
+        report('note_open', 'sound_pairs');
         scrollTo(0, scrollY + top(note) - inset() - 14);
         focus(pairs.querySelector('summary'));
         historyWrite(false);
@@ -619,8 +627,10 @@
       if (btn === selector) {
         lens.russian = selector.value !== 'english';
         if (lens.russian) lens.lower = selector.value;
+        report('language_change', selector.value);
       } else if (action === 'clear') {
         Object.assign(lens, { beat: false, sound: false, meaning: false, thread: 'all', open: false });
+        report('annotation_change', 'clear');
       } else if (action === 'options') lens.open = !lens.open;
       else if (threadKey) lens.thread = threadKey;
       else if (key) lens[key] = !lens[key];
@@ -633,7 +643,13 @@
       if (threadKey && lens.meaning) {
         const hit = occurrences.find((x) => x.n >= p.line) || occurrences[0];
         selectOccurrence(hit, true);
+        if (hit) report('meaning_explore', threadKey, hit.n);
       } else {
+        if (key || ['russian', 'gloss', 'notes', 'arcs'].includes(action)) {
+          const option = key ? labels[key].toLowerCase() : action;
+          const event = ['russian', 'gloss'].includes(action) ? 'language_change' : 'annotation_change';
+          report(event, option + (lens[key || action] ? '_on' : '_off'));
+        }
         // Hold the same line under the toolbar, even when a language wraps.
         p.offset = Math.max(inset() + 4, Math.min(inset() + gap, bottom() - row(p.line).offsetHeight));
         locate(p);
@@ -648,6 +664,7 @@
       const hit = occurrences.find((x) => x.nodes.includes(part));
       if (hit) {
         selectOccurrence(hit, false);
+        analytics?.action('meaning_explore', hit.key, step(hit.n), comparison ? 'comparison' : 'english');
         historyWrite(false);
       }
     }
@@ -1012,6 +1029,7 @@
       e.preventDefault();
       if (el.hash === '#contents') {
         openIndex();
+        analytics?.action('contents_open');
         return;
       }
       const inMenu = menu.open;
@@ -1028,6 +1046,8 @@
         resume: 'resume' in d,
         evidence: d.evidence,
       });
+      const method = 'resume' in d ? 'resume' : inMenu ? 'contents' : 'short' in d ? 'shortcut' : 'link';
+      analytics?.jump(method, place.id, place.act);
     } else if ('close' in d) {
       menu.close();
       fromMenu?.focus({ preventScroll: true });
@@ -1045,10 +1065,12 @@
         ?.writeText(value)
         .then(() => {
           output.textContent = 'Link copied';
+          analytics?.copied();
         })
         .catch(() => {});
     } else if ('lang' in d || 'paper' in d || 'size' in d) {
       const key = 'lang' in d ? 'lang' : 'size' in d ? 'size' : 'paper';
+      if (key === 'lang' && d[key] !== root.dataset.language) analytics?.action('language_change', d[key]);
       configure(key, d[key]);
     } else if (el.id === 'reset') {
       for (const [kind, value] of Object.entries({ size: 'regular', paper: 'paper' })) {
@@ -1066,10 +1088,12 @@
       if ('clear' in d) archive.group = 'all';
       archive.filter = d.filter || 'all';
       filter();
+      analytics?.action('evidence_filter', archive.filter, archive.group);
       historyWrite(false, snapshot(), address({ id: 'ax06' }));
     } else if ('whole' in d) {
       archive.view = 0;
       showDrafts();
+      analytics?.action('draft_explore', 'whole', archive.stanza);
       focus(byId('draft-mode'));
     }
   }
@@ -1080,6 +1104,7 @@
     if (id === 'feature-stanza') {
       archive.group = value;
       filter();
+      analytics?.action('evidence_filter', archive.filter, archive.group);
       historyWrite(false, snapshot(), address({ id: 'ax06' }));
       return;
     }
@@ -1095,6 +1120,10 @@
     else if (id === 'line-number') archive.line = +value;
     else return;
     showDrafts();
+    const option = id === 'diff' ? (checked ? 'diff_on' : 'diff_off') :
+      ['whole', 'line', 'compare'][archive.view];
+    if (archive.view !== 2 || archive.earlier !== archive.later)
+      analytics?.action('draft_explore', option, archive.stanza);
     historyWrite(false, snapshot(), address({ id: 'ax04' }));
   }
   function start() {

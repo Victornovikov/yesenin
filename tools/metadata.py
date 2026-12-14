@@ -16,6 +16,7 @@ def metadata(title, description, *, slug="", author="Sergei Yesenin", russian=Fa
            if russian else "A black stage frame, a red disc and a translucent blue plane on cream paper.")
     return HEAD.substitute(
         origin=escape(ORIGIN), url=escape(url), title=escape(title),
+        group="yesenin_cycle" if not slug else "yesenin_russian" if russian else "yesenin_bilingual",
         description=escape(description), author=escape(author), alt=escape(alt),
         kind="article" if slug else "website", locale="ru_RU" if russian else "en_US")
 

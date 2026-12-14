@@ -25,13 +25,24 @@
   <meta name="twitter:image" content="https://yesenin.victornovikov.com/images/theatrical-stage.jpg">
   <meta name="twitter:image:alt" content="A black stage frame, a red disc and a translucent blue plane on cream paper.">
   <script>
-    if (location.origin === 'https://yesenin.victornovikov.com' && !window.forwardingBookmark) {
+    if (location.origin === 'https://yesenin.victornovikov.com' && !window.forwardingBookmark &&
+        !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
       const measurementId = 'G-TJ7X9PPP76';
+      // Keep campaign attribution without sending passage state or arbitrary query data.
+      const page = new URL(location.pathname, location.origin);
+      const query = new URLSearchParams(location.search);
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id']) {
+        const value = query.get(key);
+        if (value && /^[\p{L}\p{N} ._-]{1,80}$/u.test(value)) page.searchParams.set(key, value);
+      }
+      const ref = document.referrer && new URL(document.referrer);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
       gtag('js', new Date());
       gtag('config', measurementId, {
-        page_location: location.origin + location.pathname + location.search,
+        page_location: page.href,
+        page_referrer: ref ? ref.origin + (ref.origin === location.origin ? ref.pathname : '/') : '',
+        content_group: 'yesenin_bilingual',
         allow_google_signals: false,
         allow_ad_personalization_signals: false
       });
@@ -44,12 +55,13 @@
 
   <link rel="preload" href="../fonts/spectral-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/oranienbaum-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../fonts/fonts.css?v=528bf5ed57ef">
-  <link rel="stylesheet" href="../style.css?v=528bf5ed57ef">
+  <link rel="stylesheet" href="../fonts/fonts.css?v=0325a4aa08e9">
+  <link rel="stylesheet" href="../style.css?v=0325a4aa08e9">
   <script defer src="../vendor/gsap/gsap.min.js?v=3.15.1"></script>
   <script defer src="../vendor/gsap/ScrollTrigger.min.js?v=3.15.1"></script>
-  <script defer src="../camera.js?v=528bf5ed57ef"></script>
-  <script defer src="../app.js?v=528bf5ed57ef"></script>
+  <script defer src="../camera.js?v=0325a4aa08e9"></script>
+  <script defer src="../analytics.js?v=0325a4aa08e9"></script>
+  <script defer src="../app.js?v=0325a4aa08e9"></script>
 </head>
 <body>
 <a class="skip" href="#original">Skip to the poem</a>

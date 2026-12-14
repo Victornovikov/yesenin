@@ -142,7 +142,7 @@ def render(data, source, base="", neighbors=""):
     from screenplay import Edition
     payload = json.loads(reader_data(data, essay, notes, counts))
     edition = Edition(data, payload, book, notes, names)
-    paths = ["app.js", "camera.js", "style.css", "fonts/fonts.css"]
+    paths = ["app.js", "camera.js", "analytics.js", "style.css", "fonts/fonts.css"]
     version = sha256(b"".join((TOOLS.parent / "docs" / path).read_bytes() for path in paths)).hexdigest()[:12]
     title = meta["title_en"]
     payload.update(acts=book["acts"], pairs=book["pairs"], words=notes["sound"],

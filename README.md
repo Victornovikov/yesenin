@@ -112,7 +112,29 @@ anchors:
 
 The build renders [shared metadata](tools/metadata.html) into the HTML of every page. [The metadata helper](tools/metadata.py) reads the public domain from `docs/CNAME`. The cycle and `/poems/` share one canonical address. Each poem has its own address, title and description. The link preview uses the existing stage illustration. If the image changes, update its dimensions and alt text with it.
 
-Google Analytics runs only on the production origin. The site shares the **My Blog** web stream with victornovikov.com. Filter by hostname `yesenin.victornovikov.com` to see this site separately. The tag omits passage fragments and skips the page that forwards an old bookmark. Google signals and ad personalization are disabled in the site tag. Local previews and the reader work without contacting Google.
+Google Analytics runs on the production origin in the **My Blog** web stream shared with victornovikov.com. Filter by **Host name** equal to `yesenin.victornovikov.com`. **Content group** separates the cycle, Russian-only poems and bilingual edition. Use **Page path** for individual poems.
+
+### Reading reports
+
+In GA4 Explore, use an open funnel of **users** reaching `original_view` → `close_reading_view` → `form_view` → `translation_process_view` → `comparison_view` → `english_view`. Allow intervening events. Compare with users going directly to English via `reading_jump`. Readers can start anywhere. For mobile usability, break down by device category and compare use of Next, the contents and language controls.
+
+| Event | What it measures |
+| --- | --- |
+| `select_content` | A poem loaded from the cycle or a neighboring poem. The destination takes its ID from the canonical URL and infers the route from a same-site referrer. Direct visits, missing referrers, bookmarks, reloads and history traversal are excluded. |
+| The six section views above | First qualifying verse line or guided note in each section. Russian-only editions also send `original_view`. |
+| `reading_progress` | 25%, 50%, 75% and 100% of distinct lines or guided notes exposed within each section, in any order. |
+| `original_end`, `comparison_end`, `english_end` | Last line exposed. A direct jump to the end can trigger this without 100% coverage. |
+| `next_used`, `contents_open`, `reading_jump` | First use of Next per section, opening the contents, and intentional jumps by shortcut, contents, link or resume. For jumps, the section is the destination. |
+| `annotation_change`, `language_change`, `meaning_explore` | Rhythm, rhyme, meaning, arcs and notes controls, language choices, and visits to a recurring meaning. |
+| `note_open`, `appendix_view` | Explicitly opened notes, evidence or word choices, and first sustained visit to each appendix page. |
+| `draft_explore`, `evidence_filter` | Changing the draft view, stanza, line, comparison or difference display, and filtering the feature record. |
+| `share` | Copying a passage link succeeded. This cannot tell us whether someone sent it. |
+
+Exposure requires 1.5 continuous seconds in a visible tab with the contents closed. At least half a verse row must be visible, or the guided note must be active. Counts reset on a new document load. These measures describe what was on screen. They cannot establish whether someone read or understood a passage. Use **Total users** for reach and **Event count** for repeated interactions.
+
+For event-level breakdowns, the four parameters are `reading_section` (e.g. `comparison`), `reader_option` (e.g. `rhyme_on`), `poem_stanza` (e.g. `s2`) and `reading_milestone` (e.g. `75_percent`). Use [event-scoped custom dimensions](https://support.google.com/analytics/answer/14239696?hl=en) in GA4 for those fields. Only applicable fields are sent. The [event code](docs/analytics.js) uses Google's [recommended events](https://developers.google.com/analytics/devguides/collection/ga4/reference/events) for poem selections and sharing.
+
+The site skips measurement on local previews, legacy bookmark forwarding pages and browsers signaling Global Privacy Control or Do Not Track. The tag disables Google signals and ad personalization. Page location omits fragments and retains only short campaign tags. Keep personal information out of campaign names. The reader sends no copied URLs, selected words or poem text as custom event data and stores no analytics progress across visits. With the local site running, `node tools/analytics.browser.cjs http://127.0.0.1:8000/` tests the event queue without sending hits to Google.
 
 ## Rights
 

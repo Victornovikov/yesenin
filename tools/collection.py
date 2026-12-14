@@ -58,7 +58,8 @@ def neighbors(poems, index):
 
 def page(tags, body, *, base="../", head="", index=False):
     template = (TOOLS / "collection.html").read_text(encoding="utf-8")
-    version = sha256((TOOLS.parent / "docs/style.css").read_bytes()).hexdigest()[:12]
+    docs = TOOLS.parent / "docs"
+    version = sha256((docs / "style.css").read_bytes() + (docs / "analytics.js").read_bytes()).hexdigest()[:12]
     home = base == "./"
     return Template(template).substitute(
         metadata=tags, body=body, base=base, head=head, version=version,
