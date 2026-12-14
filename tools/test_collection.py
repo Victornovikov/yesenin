@@ -22,25 +22,42 @@ class CollectionTests(unittest.TestCase):
         cls.cycle, cls.poems = collection.read_collection(MANIFEST)
 
     def test_cycle_order_and_status(self):
-        index = (ROOT / "docs/poems/index.html").read_text(encoding="utf-8")
         self.assertEqual([p["title_ru"] for p in self.poems], [
             "Я обманывать себя не стану…", "Да! Теперь решено. Без возврата…",
             "Снова пьют здесь, дерутся и плачут…", "Грубым дается радость…", "Эта улица мне знакома…",
         ])
-        self.assertTrue(self.poems[3]["homepage"])
-        links = re.findall(r'<li><a href="([^"]+)">(.*?)</a></li>', index)
-        for meta, (href, text) in zip(self.poems, links, strict=True):
-            self.assertEqual(href, "../" if meta.get("homepage") else f'../{meta["slug"]}/')
-            self.assertIn(meta["title_ru"], text)
-            self.assertEqual("WIP" in text, meta["status"] == "wip")
+        self.assertEqual(self.poems[3]["slug"], self.cycle["legacy_reader"])
+        for path, base in [("docs/index.html", "./"), ("docs/poems/index.html", "../")]:
+            index = (ROOT / path).read_text(encoding="utf-8")
+            self.assertNotIn("WIP", index)
+            self.assertIn(f'<h1>{self.cycle["title_en"]}</h1>', index)
+            links = re.findall(r'<li><a href="([^"]+)">(.*?)</a></li>', index)
+            for meta, (href, text) in zip(self.poems, links, strict=True):
+                self.assertEqual(href, f'{base}{meta["slug"]}/')
+                self.assertIn(meta["title_ru"], text)
+                self.assertIn("Russian only" if meta["status"] == "wip" else "Translation &amp; analysis", text)
+
+    def test_old_bookmarks_without_scripts(self):
+        slug = self.cycle["legacy_reader"]
+        home = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        reader = (ROOT / "docs" / slug / "index.html").read_text(encoding="utf-8")
+        old = set(re.findall(r' id="([^"]+)"', reader))
+        links = dict(re.findall(r'<a hidden id="([^"]+)" href="([^"]+)"', home))
+        self.assertEqual(set(links), old)
+        self.assertEqual(links["reading"], slug + "/#original")
+        for href in links.values():
+            path, key = href.split("#")
+            self.assertEqual(path, slug + "/")
+            self.assertIn(key, old)
+        self.assertEqual(len(re.findall(r' id="([^"]+)"', home)), len(set(re.findall(r' id="([^"]+)"', home))))
 
     def test_static_publication(self):
         with TemporaryDirectory() as directory:
             subprocess.run([sys.executable, ROOT / "tools/build.py", MANIFEST],
                            cwd=directory, check=True, capture_output=True)
             docs = Path(directory) / "docs"
-            self.assertEqual((docs / "poems/index.html").read_bytes(),
-                             (ROOT / "docs/poems/index.html").read_bytes())
+            for page in ("index.html", "poems/index.html"):
+                self.assertEqual((docs / page).read_bytes(), (ROOT / "docs" / page).read_bytes())
             for meta, count in zip(self.poems, (7, 7, 8, 7, 9), strict=True):
                 if meta["status"] != "wip":
                     continue
@@ -50,7 +67,8 @@ class CollectionTests(unittest.TestCase):
                 page = (docs / path).read_text(encoding="utf-8")
                 self.assertNotIn("<script", page)
                 self.assertNotIn('href="#english"', page)
-                self.assertIn("WIP", page)
+                self.assertNotIn("WIP", page)
+                self.assertIn("Russian only", page)
                 self.assertIn(meta["source"]["url"], page)
                 self.assertFalse((docs / "data" / f"{slug}.js").exists())
                 self.assertFalse((Path(directory) / "poems" / slug / "path.yaml").exists())

@@ -106,9 +106,8 @@ def complete_outputs(folder, refresh_excerpts, neighbors):
         "stanzas": stanzas,
     }
     from render import render
-    home = meta.get("homepage", False)
-    directory = Path("docs") if home else Path("docs") / meta["slug"]
-    html = render(data, source, base="" if home else "../", neighbors=neighbors)
+    directory = Path("docs") / meta["slug"]
+    html = render(data, source, base="../", neighbors=neighbors)
     script = "window.POEM = " + json.dumps(data, ensure_ascii=False, default=str) + ";\n"
     # Keep the GitHub URL in the colophon useful. This export is never a build input.
     outputs = {
@@ -130,7 +129,6 @@ def build(folder, refresh_excerpts=False):
     if manifest.exists():
         cycle, poems = collection.read_collection(manifest)
         if entire:
-            outputs[Path("docs/poems/index.html")] = collection.contents(cycle, poems)
             indices = range(len(poems))
         else:
             indices = [cycle["poems"].index(folder.name)]
@@ -142,6 +140,10 @@ def build(folder, refresh_excerpts=False):
                 outputs[path] = collection.russian_page(source, poems, i)
             else:
                 outputs.update(complete_outputs(source, refresh_excerpts, collection.neighbors(poems, i)))
+        if entire:
+            reader = outputs[Path("docs") / cycle["legacy_reader"] / "index.html"]
+            outputs[Path("docs/index.html")] = collection.contents(cycle, poems, reader)
+            outputs[Path("docs/poems/index.html")] = collection.contents(cycle, poems)
     else:
         outputs = complete_outputs(folder, refresh_excerpts, "")
 

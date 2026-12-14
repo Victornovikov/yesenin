@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://localhost:8000/';
+const edition = new URL('yesenin-grubym-daetsya-radost/', base).href;
 const errors = [];
 
 async function open(browser, width, height, options = {}) {
@@ -11,7 +12,7 @@ async function open(browser, width, height, options = {}) {
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text());
   });
-  const response = await page.goto(base);
+  const response = await page.goto(edition);
   assert.equal(response.status(), 200);
   await page.evaluate(() => document.fonts.ready);
   const openingFits = await page.evaluate(() => {
@@ -346,19 +347,22 @@ async function walkthrough(page) {
 
 async function cycle(browser, width) {
   const page = await open(browser, width, 900, { javaScriptEnabled: false });
-  await page.locator('#mast a[href="poems/"]').click();
+  await page.locator('#mast a[href="../#cycle-poems"]').click();
+  assert.equal(page.url(), base + '#cycle-poems');
+  assert.equal(await page.locator('h1').innerText(), 'Moscow of the Taverns');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const entries = page.locator('.cycle-list a');
   assert.equal(await entries.count(), 5);
-  assert.equal(await entries.locator('.wip').count(), 4);
+  assert.equal(await entries.getByText('Russian only').count(), 4);
   const urls = await entries.evaluateAll((links) => links.map((link) => link.href));
-  assert.equal(urls[3], new URL(base).href);
+  assert.equal(urls[3], edition);
   await entries.first().click();
   for (const [i, count] of [7, 7, 8, 7, 9].entries()) {
     assert.equal(page.url(), urls[i]);
     await page.evaluate(() => document.fonts.ready);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.equal(await page.locator('[id^="original-s"]').count(), count);
-    assert.equal(await page.locator('.work-note .wip').count(), i === 3 ? 0 : 1);
+    assert.equal(await page.getByText('Russian only', { exact: true }).count(), i === 3 ? 0 : 1);
     if (i !== 3) {
       const stacked = await page.locator('.russian-text span').evaluateAll((lines) => {
         const boxes = lines.map((line) => line.getBoundingClientRect());
@@ -373,14 +377,56 @@ async function cycle(browser, width) {
     if (i + 1 < urls.length) await page.locator('.neighbors [rel="next"]').click();
   }
   await page.locator('#mast nav a').click();
-  assert.equal(page.url(), new URL('poems/', base).href);
+  assert.equal(page.url(), base + '#cycle-poems');
+  await page.goto(base + 'poems/#reading');
+  assert.deepEqual(await entries.evaluateAll((links) => links.map((link) => link.href)), urls);
+  await page.goto(base + '#english-s5');
+  await page.locator('.old-passage a:visible').click();
+  assert.equal(page.url(), edition + '#english-s5');
+  assert.equal(await page.locator('#english-s5').isVisible(), true);
   await page.close();
   console.log('Passed cycle navigation without JavaScript at', width);
+}
+
+async function bookmarks(browser) {
+  const page = await browser.newPage({ viewport: { width: 1042, height: 955 } });
+  page.setDefaultTimeout(8000);
+  page.on('pageerror', (err) => errors.push(err.message));
+  await page.goto(base);
+  assert.equal(await page.locator('img').count(), 0);
+  await page.locator('.cycle-list a').nth(3).click();
+  assert.equal(page.url(), edition);
+  await page.locator('.brand').click();
+  assert.equal(page.url(), base);
+  for (const [fragment, selector] of [
+    ['#opening', '#opening'],
+    ['#reading', '#original-s1'],
+    ['#english-s5', '#english-s5'],
+    ['#guide/reversal', '#v04-3.live'],
+    ['#method', '#ax08'],
+    ['#drafts/5?draft=6&show=compare', '#attempts-2 .compare-lines'],
+    ['#s6-dialect', '#s6-dialect'],
+    ['#contents', '#menu[open]'],
+  ]) {
+    const suffix = '?source=bookmark' + fragment;
+    await page.goto(base + suffix, { waitUntil: 'commit' });
+    await page.waitForURL(edition + suffix);
+    await page.locator(selector).first().waitFor({ state: 'visible' });
+    assert.equal(page.url(), edition + suffix);
+  }
+  await page.goto(base);
+  await page.evaluate(() => { location.hash = 'original-s3'; });
+  await page.waitForURL(edition + '#original-s3');
+  await page.goBack();
+  assert.equal(page.url(), base);
+  await page.close();
+  console.log('Passed legacy bookmarks and return to the cycle.');
 }
 
 (async () => {
   const browser = await chromium.launch();
   try {
+    await bookmarks(browser);
     for (const width of [320, 390, 1042]) await cycle(browser, width);
     for (const [w, h] of [
       [1440, 900],

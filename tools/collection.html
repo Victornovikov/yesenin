@@ -5,18 +5,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>$title · Yesenin in English</title>
-  <link rel="stylesheet" href="../fonts/fonts.css">
-  <link rel="stylesheet" href="../style.css">
+$head
+  <link rel="stylesheet" href="${base}fonts/fonts.css">
+  <link rel="stylesheet" href="${base}style.css?v=$version">
 </head>
 <body>
-<a class="skip" href="#reading">Skip to text</a>
-<header id="mast">
+<a class="skip" href="#$skip">Skip to text</a>
+<header id="$mast">
   <div class="frame top">
-    <a class="brand" href="../">Yesenin<span> in English</span></a>
-    <nav aria-label="Collection"><a href="../poems/">Poems</a></nav>
+    <a class="brand" href="$base">Yesenin<span> in English</span></a>
+$navigation
   </div>
 </header>
-<main class="cycle" id="reading" tabindex="-1">$body
+<main class="cycle" id="$main" tabindex="-1">$body
 </main>
 </body>
 </html>

@@ -60,7 +60,7 @@ class EditionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.page = Page()
-        html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        html = (ROOT / "docs" / SLUG / "index.html").read_text(encoding="utf-8")
         cls.page.feed(html)
         cls.edition = json.loads(re.search(r'id="edition-data">(.*?)</script>', html, re.S)[1])
         js = (ROOT / f"docs/data/{SLUG}.js").read_text(encoding="utf-8")
@@ -72,7 +72,7 @@ class EditionTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             subprocess.run([sys.executable, ROOT / "tools/build.py", POEM],
                            cwd=directory, check=True)
-            for path in ["docs/index.html", f"docs/data/{SLUG}.js", f"poems/{SLUG}/path.yaml"]:
+            for path in [f"docs/{SLUG}/index.html", f"docs/data/{SLUG}.js", f"poems/{SLUG}/path.yaml"]:
                 self.assertEqual((Path(directory) / path).read_bytes(), (ROOT / path).read_bytes(), path)
 
     def test_fragments(self):

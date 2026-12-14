@@ -2,9 +2,9 @@
 
 Russian poems, starting with Yesenin, their English translations, and the path from one to the other.
 
-The [Poems index](docs/poems/index.html) lists all five poems in the «Москва кабацкая» section of *Стихи (1920–24)*. Four have their complete Russian text, with WIP marking the translation and commentary. [The publishing plan](plans/COLLECTION-AND-PROGRESSIVE-PUBLISHING.md) describes the stages leading to a full reading of each poem.
+The [homepage](docs/index.html) lists the five poems in the «Москва кабацкая» section of *Стихи (1920–24)*. Four are available in Russian only. [The publishing plan](plans/COLLECTION-AND-PROGRESSIVE-PUBLISHING.md) describes the stages leading to a full reading of each poem.
 
-The homepage opens on all seven stanzas of «Грубым дается радость…» with a literal English gloss. A vertical close reading follows the speaker, reveals the English verse line by line and ends with the uninterrupted translation. The reader can then explore rhythm, sound and meaning or follow the drafts in the appendix.
+The [full reading of «Грубым дается радость…»](docs/yesenin-grubym-daetsya-radost/index.html) opens on all seven stanzas with a literal English gloss. A vertical close reading follows the speaker, reveals the English verse line by line and ends with the uninterrupted translation. The reader can then explore rhythm, sound and meaning or follow the drafts in the appendix.
 
 ## Layout
 
@@ -32,7 +32,7 @@ poems/
     path.yaml                   generated export of drafts and decisions
 ```
 
-GitHub Pages serves HTML, CSS, JavaScript and local fonts from `docs/` on main. The poem with `homepage: true` builds to `docs/index.html`. The seven-stanza screenplay and appendix are specific to this poem.
+GitHub Pages serves HTML, CSS, JavaScript and local fonts from `docs/` on main. The cycle builds to `docs/index.html` and remains available at `/poems/`. Each poem lives at `/<slug>/`. The `legacy_reader` field in `collection.yaml` identifies the poem that previously occupied the homepage. Old bookmarks such as `/#english-s5` open that poem at the same passage. With JavaScript disabled, a bookmark targeting an HTML section offers a direct link to it. The seven-stanza screenplay and appendix belong to that reading.
 
 ## Markup
 
@@ -118,8 +118,8 @@ Project code and translations use the MIT license in `LICENSE`. Font licenses ar
 
 | Poem | Author | Status |
 |---|---|---|
-| [Я обманывать себя не стану…](poems/yesenin-ya-obmanyvat-sebya-ne-stanu/) | Sergei Yesenin, 1922 | WIP · Russian only |
-| [Да! Теперь решено. Без возврата…](poems/yesenin-da-teper-resheno/) | Sergei Yesenin, 1922 | WIP · Russian only |
-| [Снова пьют здесь, дерутся и плачут…](poems/yesenin-snova-pyut-zdes/) | Sergei Yesenin, ⟨1922⟩ | WIP · Russian only |
+| [Я обманывать себя не стану…](poems/yesenin-ya-obmanyvat-sebya-ne-stanu/) | Sergei Yesenin, 1922 | Russian only |
+| [Да! Теперь решено. Без возврата…](poems/yesenin-da-teper-resheno/) | Sergei Yesenin, 1922 | Russian only |
+| [Снова пьют здесь, дерутся и плачут…](poems/yesenin-snova-pyut-zdes/) | Sergei Yesenin, ⟨1922⟩ | Russian only |
 | [Грубым дается радость…](poems/yesenin-grubym-daetsya-radost/) | Sergei Yesenin, 1923 | complete |
-| [Эта улица мне знакома…](poems/yesenin-eta-ulitsa-mne-znakoma/) | Sergei Yesenin, 1923 | WIP · Russian only |
+| [Эта улица мне знакома…](poems/yesenin-eta-ulitsa-mne-znakoma/) | Sergei Yesenin, 1923 | Russian only |

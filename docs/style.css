@@ -152,7 +152,8 @@ small,
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-#mast {
+#mast,
+#cycle-mast {
   position: sticky;
   background: var(--paper);
   z-index: 5;
@@ -1882,6 +1883,7 @@ ins {
     color: black;
   }
   #mast,
+  #cycle-mast,
   #turn,
   #menu,
   .enhanced,
@@ -1928,8 +1930,20 @@ ins {
 
 /* The cycle index and original texts share the reader's type and margins. */
 .cycle {
-  width: min(calc(100% - 2 * var(--gutter)), 740px);
-  margin: clamp(2rem, 6vw, 4rem) auto 4rem;
+  width: min(calc(100% - 2 * var(--gutter)), 780px);
+  margin: clamp(1.6rem, 4vw, 3.5rem) auto 4rem;
+}
+#cycle-mast .brand span {
+  display: inline;
+}
+.old-passage a:target {
+  display: inline-block !important;
+  font: 500 1rem var(--sans);
+  padding-block: 0.8rem;
+  margin-bottom: 1rem;
+}
+.cycle > h1 {
+  font-size: clamp(2.2rem, 6vw, 4.25rem);
 }
 .cycle-ru {
   color: var(--aside);
@@ -1937,7 +1951,7 @@ ins {
   margin-top: 0.35em;
 }
 .cycle-list {
-  margin-block: 2rem;
+  margin-block: 2.1rem 1rem;
   padding-left: 1.7rem;
   list-style-type: decimal-leading-zero;
 }
@@ -1946,13 +1960,13 @@ ins {
   color: var(--aside);
 }
 .cycle-list a {
-  display: flex;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6rem;
   align-items: baseline;
-  justify-content: space-between;
   text-decoration: none;
   color: var(--ink);
-  padding: 1rem 0 1rem 0.7rem;
+  padding: 0.9rem 0 0.9rem 0.7rem;
   border-top: 1px solid var(--edge);
 }
 .cycle-list li:last-child {
@@ -1973,21 +1987,25 @@ ins {
   color: var(--aside);
 }
 .availability {
-  font: 500 0.8rem var(--sans);
-  color: var(--blue);
+  font: 400 0.85rem var(--sans);
+  color: var(--aside);
   white-space: nowrap;
 }
-.wip {
-  font: 500 0.78rem var(--sans);
+.cycle-list .availability {
+  text-align: right;
+}
+.availability strong {
+  font-weight: 500;
   color: var(--red);
-  letter-spacing: 0.06em;
+}
+.availability strong::after {
+  content: ' →';
 }
 .russian-poem {
   margin-inline: auto;
   max-width: 30rem;
 }
 .cycle-kicker,
-.work-note,
 .source-note {
   font: 400 0.875rem/1.55 var(--sans);
   color: var(--aside);
@@ -1995,10 +2013,6 @@ ins {
 .byline {
   font: 400 clamp(1.7rem, 4.5vw, 2.2rem)/1.2 var(--display);
   margin-block: 0.4em 0.15em;
-}
-.work-note strong,
-.source-note strong {
-  margin-right: 0.4em;
 }
 .russian-text {
   font: 400 clamp(1.1rem, 2.5vw, 1.35rem)/1.45 var(--serif);
@@ -2047,9 +2061,15 @@ ins {
     display: none;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 660px) {
+  .cycle-ru {
+    font-size: 1.15rem;
+  }
   .cycle-list a {
-    display: grid;
-    gap: 0.3rem;
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .cycle-list .availability {
+    text-align: left;
   }
 }

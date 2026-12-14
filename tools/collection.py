@@ -1,11 +1,14 @@
 """Build the cycle index, adjacent links and Russian-only editions."""
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 import re
 from string import Template
 
 from edition import read_yaml, stanzas_of
-from render import prose
+
+
+TOOLS = Path(__file__).resolve().parent
 
 
 def read_collection(path):
@@ -19,13 +22,11 @@ def read_collection(path):
             raise ValueError(f"{slug}: wrong slug or cycle in poem.yaml")
         if meta["status"] not in ("wip", "complete"):
             raise ValueError(f"{slug}: unknown publication status")
-        if meta.get("homepage") and meta["status"] != "complete":
-            raise ValueError(f"{slug}: the homepage must be a complete edition")
         poems.append(meta)
     if len(set(cycle["poems"])) != len(poems):
         raise ValueError("duplicate poem in collection")
-    if sum(bool(p.get("homepage")) for p in poems) != 1:
-        raise ValueError("expected one homepage in collection")
+    if not any(p["slug"] == cycle["legacy_reader"] and p["status"] == "complete" for p in poems):
+        raise ValueError("old homepage links must lead to a complete reading in this cycle")
     return cycle, poems
 
 
@@ -44,43 +45,65 @@ def original(folder, meta):
     return stanzas
 
 
-def href(meta, base="../"):
-    return base if meta.get("homepage") else f'{base}{meta["slug"]}/'
-
-
 def neighbors(poems, index):
-    base = "./" if poems[index].get("homepage") else "../"
     links = []
     for position, rel, label in ((index - 1, "prev", "← Previous poem"), (index + 1, "next", "Next poem →")):
         if 0 <= position < len(poems):
             p = poems[position]
-            links.append(f'<a rel="{rel}" href="{href(p, base)}">{label}'
+            links.append(f'<a rel="{rel}" href="../{p["slug"]}/">{label}'
                          f'<span lang="ru">{escape(p["title_ru"])}</span></a>')
     return '<nav class="neighbors" aria-label="In this cycle">' + "".join(links) + '</nav>'
 
 
-def page(title, body):
-    template = Path(__file__).with_name("collection.html").read_text(encoding="utf-8")
-    return Template(template).substitute(title=escape(title), body=body)
+def page(title, body, *, base="../", head="", index=False):
+    template = (TOOLS / "collection.html").read_text(encoding="utf-8")
+    version = sha256((TOOLS.parent / "docs/style.css").read_bytes()).hexdigest()[:12]
+    home = base == "./"
+    return Template(template).substitute(
+        title=escape(title), body=body, base=base, head=head, version=version,
+        mast="cycle-mast" if home else "mast", main="cycle-home" if home else "reading",
+        skip="cycle-poems" if index else "reading",
+        navigation='' if index else '    <nav aria-label="Collection"><a href="../#cycle-poems">Poems</a></nav>')
 
 
-def contents(cycle, poems):
+def old_links(slug, reader):
+    """Fragments never reach GitHub Pages. Forward them to the original reader intact."""
+    script = f"""  <script>
+    function followReadingLink() {{
+      const hash = location.hash;
+      if (hash && !['#cycle-home', '#cycle-poems', '#cycle-mast'].includes(hash)) {{
+        location.replace('./{slug}/' + location.search + hash);
+      }}
+    }}
+    addEventListener('hashchange', followReadingLink);
+    followReadingLink();
+  </script>"""
+    # Without JS, :target reveals just the link matching the old bookmark.
+    aliases = dict(re.findall(r'id="([^"]+)" data-alias="([^"]+)"', reader))
+    targets = re.findall(r' id="([a-zA-Z0-9_-]+)"', reader)
+    links = ''.join(f'<a hidden id="{key}" href="{slug}/#{aliases.get(key, key)}">Open this passage →</a>'
+                    for key in targets)
+    return script, f'<noscript class="old-passage">{links}</noscript>'
+
+
+def contents(cycle, poems, reader=None):
+    base = "./" if reader is not None else "../"
+    slug = cycle["legacy_reader"]
+    head, fallback = old_links(slug, reader) if reader is not None else ('  <link rel="canonical" href="../">', '')
     entries = []
     for p in poems:
-        work = p["status"] == "wip"
-        subtitle = "" if work else f'<span>{escape(p["title_en"])}</span>'
-        status = '<strong class="wip">WIP</strong>' if work else "Full reading"
-        entries.append(f'<li><a href="{href(p)}"><span class="incipit"><span lang="ru">'
+        translated = p["status"] == "complete"
+        subtitle = f'<span>{escape(p["title_en"])}</span>' if translated else ""
+        status = '<strong>Translation &amp; analysis</strong>' if translated else "Russian only"
+        entries.append(f'<li><a href="{base}{p["slug"]}/"><span class="incipit"><span lang="ru">'
                        f'{escape(p["title_ru"])}</span>{subtitle}</span>'
                        f'<span class="availability">{status}</span></a></li>')
     return page(cycle["title_en"], f"""
+{fallback}
     <h1>{escape(cycle["title_en"])}</h1>
     <p class="cycle-ru" lang="ru">{escape(cycle["title_ru"])}</p>
-    <ol class="cycle-list">{"".join(entries)}</ol>
-    <div class="source-note">
-      <p><strong class="wip">WIP</strong> The complete Russian poem is available. The English translation and close reading are in progress.</p>
-      <p>{prose(cycle["order_note"])} <a href="{escape(cycle["order_source"])}">Bibliography</a></p>
-    </div>""")
+    <ol class="cycle-list" id="cycle-poems" tabindex="-1" aria-label="Poems in the cycle">{"".join(entries)}</ol>""",
+                base=base, head=head, index=True)
 
 
 def russian_page(folder, poems, index):
@@ -97,9 +120,9 @@ def russian_page(folder, poems, index):
     return page(meta["title_ru"], f"""
     <article class="russian-poem" lang="ru">
       <h1 class="sr">{escape(meta["title_ru"])}</h1>
-      <div class="cycle-kicker"><a href="../poems/">{escape(meta["cycle"])}</a> · {index + 1} из {len(poems)}</div>
+      <div class="cycle-kicker"><a href="../#cycle-poems">{escape(meta["cycle"])}</a> · {index + 1} из {len(poems)}</div>
       <div class="byline">{escape(meta["author_ru"])} · {escape(str(meta["dated"]))}</div>
-      <p class="work-note"><strong class="wip" lang="en">WIP</strong> Перевод и разбор в работе</p>
+      <p class="availability" lang="en">Russian only</p>
       <div class="russian-text" id="original">{"".join(blocks)}</div>
       <div class="source-note"><p><a href="{escape(source["url"])}">Текст</a> · {escape(source["edition"])}</p>{note}</div>
     </article>

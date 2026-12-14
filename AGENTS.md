@@ -15,7 +15,7 @@ The rules for this translation came from drafts that failed. Leave the source of
 
 ## Record the translation
 
-Use `collection.yaml` for cycle order. For a Russian-only release, record the source, date, rights and `status: wip` in `poem.yaml` and put the entire original in `original.ru.txt`. Keep its URL and stanza anchors as the edition grows. The current WIP renderer publishes the original only. Add translation records as the work proceeds. See the [progressive publishing plan](plans/COLLECTION-AND-PROGRESSIVE-PUBLISHING.md) for future stages.
+Use `collection.yaml` for cycle order. For a Russian-only release, record the source, date, rights and `status: wip` in `poem.yaml` and put the entire original in `original.ru.txt`. Keep its URL and stanza anchors as the edition grows. Keep `wip` internal. The reader-facing label is “Russian only”. Add translation records as the work proceeds. See the [progressive publishing plan](plans/COLLECTION-AND-PROGRESSIVE-PUBLISHING.md) for future stages.
 
 Use Option B for every stanza under `poems/<slug>/stanzas/NN/`. Victor can edit Markdown directly. The agent maintains the structured records as the work proceeds. When asked to record a discussion, update the relevant files together. Preserve what was said, who proposed a line, the reasons for rejecting it and any uncertainty. Never infer a verdict, attribution, cause or approval from a later draft.
 
@@ -36,7 +36,7 @@ Use Option B for every stanza under `poems/<slug>/stanzas/NN/`. Victor can edit 
 
 ## Site and verification
 
-GitHub Pages serves `docs/` from main. `tools/edition.py` assembles the sources. `tools/build.py` generates the complete static `docs/index.html` with embedded reading data, the standalone `docs/data/<slug>.js` export and `poems/<slug>/path.yaml` for the public “Drafts and decisions” link. Never hand-edit these three outputs. The current edition has seven quatrains, 62 guided positions, the full comparison, the English poem and the appendix.
+GitHub Pages serves `docs/` from main. `tools/edition.py` assembles the sources. `tools/build.py` generates the cycle in `docs/index.html` and `docs/poems/index.html` and each poem at `docs/<slug>/index.html`. Keep the historical root bookmarks pointing at the poem named by `legacy_reader`. For a full reading the builder generates HTML with embedded reading data, the standalone `docs/data/<slug>.js` export and `poems/<slug>/path.yaml` for the public “Drafts and decisions” link. Never hand-edit generated outputs. The current edition has seven quatrains, 62 guided positions, the full comparison, the English poem and the appendix.
 
 Run from the repository root with Python 3.10+, PyYAML and Node. After changing the poem, gloss or beat marks, run the build once with `--refresh-excerpts` to update only the generated tables inside the Markdown files, then run the checks below.
 
