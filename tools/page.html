@@ -40,8 +40,16 @@
         <div class="rtitle" lang="ru">$title_ru</div>
       </div>
       <div class="author">$author <span>$dated</span></div>
+      <div class="project">$project</div>
       <img src="$base$artwork" fetchpriority="high" alt="" width="1376" height="768">
     </div>
+    <section id="introduction" aria-label="About the poem" tabindex="-1">
+      $introduction
+      <figure>
+        <blockquote cite="$quote_source">$quotation</blockquote>
+        <figcaption><a href="#ax09-2" title="Sources for the introduction">$critic <span>$publication</span></a></figcaption>
+      </figure>
+    </section>
   </section>
   <section id="original" class="reading" aria-label="Russian with literal English" tabindex="-1">
     <div class="continuous">$original</div>
@@ -75,7 +83,7 @@
   </footer>
   <div id="turn" class="enhanced">
     <span id="turn-context" aria-hidden="true"></span>
-    <button id="next-view" type="button"><span id="turn-label">Begin</span><span aria-hidden="true">↓</span></button>
+    <button id="next-view" type="button"><span id="turn-label">Introduction</span><span aria-hidden="true">↓</span></button>
   </div>
 </main>
 <aside id="contents" aria-label="Contents">

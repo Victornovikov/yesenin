@@ -61,6 +61,9 @@
   const takes = many('.take');
   const nextButton = byId('next-view');
   const endLinks = byId('v26-2').querySelector('nav');
+  const artwork = byId('opening').querySelector('img');
+  const introduction = byId('introduction');
+  const review = introduction.querySelector('p:last-of-type');
   const original = byId('original');
   const readRows = many('.pair', original);
   const combined = reader('combined', 5, 'compare-');
@@ -87,7 +90,10 @@
       const el = camera?.active ? takes.at(-1) : takes.findLast((el) => top(el) <= y + 65) || takes[0];
       return { id: el.id, name: el.dataset.name, act: +el.dataset.act, offset: top(el) };
     }
-    if (top(original) > y) return { id: 'opening', act: 1, offset: top(byId('opening')) };
+    if (top(original) > y) {
+      const el = top(introduction) <= y ? introduction : byId('opening');
+      return { id: el.id, act: 1, offset: top(el) };
+    }
     const el = readRows.findLast((el) => top(el) <= y + modes.offsetHeight);
     if (!el) return { id: 'original', act: 1, offset: top(original) };
     return {
@@ -112,15 +118,16 @@
         if (act === i + 1) el.setAttribute('aria-current', 'step');
         else el.removeAttribute('aria-current');
       });
+      const inOriginal = id.startsWith('original');
       many('[data-short]').forEach((a) =>
-        a.classList.toggle('active', a.hash === '#english' ? act === 6 : act === 1 && id !== 'opening'),
+        a.classList.toggle('active', a.hash === '#english' ? act === 6 : inOriginal),
       );
       show(
         mast.querySelector('.mobile-modes'),
         !appendix &&
           mobile.matches &&
           ((act === 4 && id !== 'v22-1') ||
-            ((act === 1 || act === 2 || act === 3) && root.dataset.language !== 'auto')),
+            ((inOriginal || act === 2 || act === 3) && root.dataset.language !== 'auto')),
       );
       const mode = root.dataset.language;
       const current = byId(id);
@@ -246,7 +253,21 @@
     const { act, id } = place;
     const edge = mast.offsetHeight + 14;
     const to = (el, label) => ({ y: scrollY + top(el) - edge, label });
-    if (id === 'opening') return to(readRows[0], 'Begin');
+    if (id === 'opening' || id === 'introduction') {
+      // Page through the cover and essay in normal flow. Leave two lines
+      // visible on short screens and stop at the start of the poem.
+      const height = bottom() - edge;
+      const remaining = introduction.getBoundingClientRect().bottom - bottom();
+      if (remaining <= 0) return to(readRows[0], 'Begin poem');
+      const start = top(introduction) - edge;
+      if (start > height / 2 && artwork.getBoundingClientRect().bottom <= bottom() + 4)
+        return to(introduction, 'Introduction');
+      // Keep Lezhnev's quotation with the paragraph that introduces it.
+      const reviewStart = top(review) - edge;
+      if (reviewStart > height / 3 && reviewStart <= height && remaining <= reviewStart)
+        return { ...to(review, 'Continue'), context: 'Introduction' };
+      return { y: scrollY + Math.max(1, height - 60), label: 'Continue', context: 'Introduction' };
+    }
     if (act === 1) {
       const first = camera?.position(takes[0].id);
       return nextPage(readRows, mast.offsetHeight + modes.offsetHeight, {
@@ -304,6 +325,7 @@
       update();
       historyWrite(true);
       if (dock.hasAttribute('data-end')) focus(byId('v26-2'));
+      else if (place.id === 'introduction') status('About the poem');
       else if (place.name) status(place.name + '. ' + byId(place.id).querySelector('.caption').innerText);
       else status(edition.acts[place.act - 1] + (place.line ? ', stanza ' + step(place.line) : ''));
     }

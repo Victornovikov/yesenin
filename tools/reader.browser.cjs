@@ -14,6 +14,19 @@ async function open(browser, width, height, options = {}) {
   const response = await page.goto(base);
   assert.equal(response.status(), 200);
   await page.evaluate(() => document.fonts.ready);
+  const openingFits = await page.evaluate(() => {
+    const box = (s) => document.querySelector(s).getBoundingClientRect();
+    const title = box('h1'), subtitle = box('.rtitle'), author = box('.author');
+    const project = box('.project'), illustration = box('.plate img');
+    const essay = box('#introduction'), quote = box('#introduction blockquote');
+    return box('#mast .index').right <= innerWidth + 1 && title.bottom <= subtitle.top &&
+      (innerWidth < 760 ? author.top >= subtitle.bottom : author.left >= title.right) &&
+      Math.max(subtitle.bottom, author.bottom) <= project.top && project.bottom <= illustration.top &&
+      illustration.bottom <= essay.top && quote.bottom <= box('figcaption').top &&
+      essay.bottom < box('#original').top && box('#opening').left >= 0 &&
+      document.querySelector('#opening').scrollWidth <= innerWidth + 1;
+  });
+  assert.ok(openingFits, 'The byline, project note, art and historical introduction should fit at ' + width);
   const noteFits = await page.locator('#original-s1').evaluate((stanza) => {
     const note = stanza.querySelector('.gloss-note');
     const box = note.getBoundingClientRect();
@@ -41,13 +54,15 @@ async function visit(page, id) {
 }
 
 async function checkRevisions(page) {
-  const header = await page.locator('.plate').evaluate((plate) => {
-    const rect = (selector) => plate.querySelector(selector).getBoundingClientRect();
-    return rect('h1').bottom <= rect('.rtitle').top &&
-      rect('.rtitle').bottom <= rect('img').top && rect('.author').bottom <= rect('img').top &&
-      rect('.author').left > rect('h1').right;
-  });
-  assert.ok(header, 'The title, subtitle and byline should clear the art');
+  await visit(page, 'introduction');
+  const citation = page.locator('#introduction figcaption a');
+  await citation.click();
+  await page.waitForURL(/#ax09-2$/);
+  assert.match(await page.innerText('#ax09-2'), /Есенин кается еще прежде/);
+  await page.click('#ax09 a[data-resume]');
+  assert.ok(await citation.isVisible());
+  await page.click('#mast a[href="#original"]');
+  assert.ok((await page.locator('#original .pair').first().boundingBox()).y < 120);
   for (const [id, pair, lines] of [
     ['v04-1', '1', [2, 4]], ['v05-3', '2', [6, 8]], ['v06-3', '3', [10, 12]],
     ['v13-2', '4a', [13, 15]], ['v13-3', '5a', [17, 19]], ['v13-3', '5b', [18, 20]],
@@ -91,7 +106,7 @@ async function checkNext(page) {
   const rect = await button.boundingBox();
   assert.ok(rect.width >= 44 && rect.height >= 44 && rect.x > width / 2);
   assert.ok(width < 1000 ? rect.y > height - 64 : Math.abs(rect.y + rect.height / 2 - height / 2) < 1);
-  assert.match(await button.innerText(), /Begin/);
+  assert.match(await button.innerText(), /Introduction|Continue/);
   // A trackpad or touch gesture must take over an unfinished turn.
   await button.click();
   await page.waitForFunction(() => scrollY > 5 && document.querySelector('#turn').hasAttribute('data-moving'));
@@ -101,6 +116,33 @@ async function checkNext(page) {
   assert.equal(await page.evaluate(() => scrollY), stopped);
   assert.equal(await page.locator('#turn').getAttribute('data-moving'), null);
   await visit(page, 'opening');
+  const opening = await page.evaluate(async () => {
+    const dock = document.querySelector('#turn');
+    const next = document.querySelector('#next-view');
+    const range = document.createRange();
+    const text = [...document.querySelectorAll('#opening p, #opening blockquote, #opening figcaption a')];
+    const lines = text.flatMap((el) => {
+      range.selectNodeContents(el);
+      return [...range.getClientRects()].map((rect) => [rect.top + scrollY, rect.bottom + scrollY]);
+    });
+    const seen = new Set();
+    let sawQuote = false;
+    for (let i = 0; i < 10; i++) {
+      const top = document.querySelector('#mast').offsetHeight;
+      const bottom = innerHeight - dock.offsetHeight;
+      lines.forEach(([a, b], j) => {
+        if (a >= scrollY + top - 1 && b <= scrollY + bottom + 1) seen.add(j);
+      });
+      const quote = document.querySelector('#introduction figure').getBoundingClientRect();
+      if (quote.top >= top && quote.bottom <= bottom + 1) sawQuote = true;
+      if (next.innerText.includes('Begin poem')) break;
+      next.click();
+      do { await new Promise(requestAnimationFrame); } while (dock.hasAttribute('data-moving'));
+    }
+    return { missing: lines.length - seen.size, sawQuote };
+  });
+  assert.deepEqual(opening, { missing: 0, sawQuote: true });
+  assert.match(await button.innerText(), /Begin poem/);
   await button.click();
   await page.waitForURL(/#original-s1/);
   await button.press('Enter');

@@ -2,6 +2,28 @@
 # View presets use inclusive line numbers. A comma folds the gap between extracts.
 # Each focus cue reads 'line:Russian|literal English|poetic English'.
 # Empty fields skip that language. Through is the last line built in English.
+opening:
+  project:
+  - An attempt to analyze and translate a single poem by Sergei Yesenin.
+  - We begin with the Russian original and a literal, line-by-line English translation. We then examine
+    how rhythm, rhyme, vocabulary and imagery contribute to the poem’s meaning and how these considerations
+    shaped our translation into English verse.
+  introduction:
+  - Sergei Yesenin (1895–1925) first came to prominence in 1915, when Alexander Blok introduced the
+    nineteen-year-old poet to the literary circles of Petrograd. His early reputation rested on his
+    lyrical evocations of rural Russia, its landscapes, religious traditions and everyday speech.
+  - Written in 1923, *Joy is given to the rough* belongs to *Moscow of the Taverns* (Москва кабацкая),
+    a cycle of poems about urban life, drinking, loneliness and estrangement in the years following
+    the Russian Revolution.
+  - The cycle was among the most controversial works of Yesenin’s career. Some contemporary critics
+    saw in it the decline of a village poet who had lost his bearings in the city. Others considered
+    it a significant development in his lyric poetry.
+  - In 1925, the critic A. Lezhnev drew attention to the unexpectedly gentle, melancholy poetry behind
+    the cycle’s disreputable title. He quoted the first eight lines of this poem.
+  quotation: “Yesenin repents before he has even sinned.”
+  critic: A. Lezhnev
+  publication: Press and Revolution · 1925
+  source: https://rvb.ru/20vek/esenin/pss7/vol4/notes/334.html
 gloss_note: The hyphen in *is-given* shows that both English words translate a single Russian word, *дается*.
 acts:
 - First reading
@@ -930,11 +952,23 @@ appendix:
     the collected edition in dating the poem to 1923. Volume IV prints the [poem on pages 186–187](https://predanie.ru/book/221931-tom-4-stihotvoreniya-ne-voshedshie-v-sobranie-sochineniy/full/#chapter-chapter_127),
     [the revision of line 11 on page 307](https://djvu.online/file/l3z86NhTucC0y) and [the editors’ notes
     on pages 413–414](https://predanie.ru/book/221931-tom-4-stihotvoreniya-ne-voshedshie-v-sobranie-sochineniy/full/#chapter-chapter_306).
-  - The separate 1924 book *Москва кабацкая* (*Moscow of the Taverns*) left this poem out. In *Стихи (1920–24)*,
+  - >-
+    The [Moscow Yesenin Museum](https://esenin-sergei.ru/portfolios/esenin) describes Yesenin’s arrival
+    in Petrograd in 1915. [Mikhail Murashev](https://esenin.ru/o-esenine/vospominaniia/murashev-m-p-sergei-esenin)
+    reproduces Blok’s note introducing the young poet.
+
+
+    The separate 1924 book *Москва кабацкая* (*Moscow of the Taverns*) left this poem out. In *Стихи (1920–24)*,
     published by Krug later that year, it appears on pages 39–40, fourth of the five poems in the section
     of that name. On 29 October 1924 Yesenin asked Galina Benislavskaya to include it in the cycle in a
     proposed collected edition. [Bibliography, volume VII, book 3, pages 377–379](https://biblio.imli.ru/images/abook/russliteratura/Esenin_PSS_7_t7-3_2001.pdf#page=378)
     · [Letter excerpt, page 98](https://biblio.imli.ru/images/abook/russliteratura/Esenin_PSS_7_t7-3_2001.pdf#page=99).
+
+
+    [Volume I, pages 592–598](https://feb-web.ru/feb/esenin/texts/es1/es1-385-.htm?cmd=p) surveys the
+    contemporary reviews. The quotation in the introduction translates A. Lezhnev’s “Есенин кается еще
+    прежде, чем согрешил” from *Печать и революция* (*Press and Revolution*), 1925, no. 1, as quoted in
+    [volume IV, pages 413–414](https://rvb.ru/20vek/esenin/pss7/vol4/notes/334.html).
   - 'Yesenin was born in [Konstantinovo in the Ryazan region](https://museum-esenin.ru/esenin/biografiya).
     Yuri Libedinsky recalled questioning *эфтой*. Yesenin asked how else he would say it. [The editors](https://predanie.ru/book/221931-tom-4-stihotvoreniya-ne-voshedshie-v-sobranie-sochineniy/full/#chapter-chapter_306)
     also quote A. Lezhnev’s 1925 review on the tenderness of the first eight lines.

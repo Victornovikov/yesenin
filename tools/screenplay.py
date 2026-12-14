@@ -471,7 +471,13 @@ class Edition:
             first = next(n for n, r in self.rows.items() if f'data-thread="{key}"' in r['ru'])
             self.aliases[f'thread-{key}'] = f'meaning-{key}-{stanza_of(first)}'
         aliases = ''.join(alias(old, dest) for old, dest in self.aliases.items())
+        opening = self.book["opening"]
         return dict(guided='\n'.join(scenes), original=original, comparison=comparison, english=english, appendix=appendix,
+                    project=''.join(rich(p) for p in opening["project"]),
+                    introduction=''.join(rich(p) for p in opening["introduction"]),
+                    quotation=prose(opening["quotation"]), critic=prose(opening["critic"]),
+                    publication=prose(opening["publication"]),
+                    quote_source=escape(opening["source"]),
                     comparison_controls=self.controls('comparison'), english_controls=self.controls('english'),
                     chapters=chapters, scenes=''.join(links), aliases=aliases,
                     stanza_links=''.join(f'<div>{ref(name)}<nav class="links">'
