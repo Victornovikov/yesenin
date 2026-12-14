@@ -6,6 +6,7 @@ import re
 from string import Template
 
 from edition import read_yaml, stanzas_of
+from metadata import metadata, poem_metadata
 
 
 TOOLS = Path(__file__).resolve().parent
@@ -55,12 +56,12 @@ def neighbors(poems, index):
     return '<nav class="neighbors" aria-label="In this cycle">' + "".join(links) + '</nav>'
 
 
-def page(title, body, *, base="../", head="", index=False):
+def page(tags, body, *, base="../", head="", index=False):
     template = (TOOLS / "collection.html").read_text(encoding="utf-8")
     version = sha256((TOOLS.parent / "docs/style.css").read_bytes()).hexdigest()[:12]
     home = base == "./"
     return Template(template).substitute(
-        title=escape(title), body=body, base=base, head=head, version=version,
+        metadata=tags, body=body, base=base, head=head, version=version,
         mast="cycle-mast" if home else "mast", main="cycle-home" if home else "reading",
         skip="cycle-poems" if index else "reading",
         navigation='' if index else '    <nav aria-label="Collection"><a href="../#cycle-poems">Poems</a></nav>')
@@ -72,6 +73,7 @@ def old_links(slug, reader):
     function followReadingLink() {{
       const hash = location.hash;
       if (hash && !['#cycle-home', '#cycle-poems', '#cycle-mast'].includes(hash)) {{
+        window.forwardingBookmark = true;
         location.replace('./{slug}/' + location.search + hash);
       }}
     }}
@@ -89,7 +91,7 @@ def old_links(slug, reader):
 def contents(cycle, poems, reader=None):
     base = "./" if reader is not None else "../"
     slug = cycle["legacy_reader"]
-    head, fallback = old_links(slug, reader) if reader is not None else ('  <link rel="canonical" href="../">', '')
+    head, fallback = old_links(slug, reader) if reader is not None else ('', '')
     entries = []
     for p in poems:
         translated = p["status"] == "complete"
@@ -98,7 +100,8 @@ def contents(cycle, poems, reader=None):
         entries.append(f'<li><a href="{base}{p["slug"]}/"><span class="incipit"><span lang="ru">'
                        f'{escape(p["title_ru"])}</span>{subtitle}</span>'
                        f'<span class="availability">{status}</span></a></li>')
-    return page(cycle["title_en"], f"""
+    tags = metadata(f'{cycle["title_en"]} · {cycle["title_ru"]}', cycle["description"])
+    return page(tags, f"""
 {fallback}
     <h1>{escape(cycle["title_en"])}</h1>
     <p class="cycle-ru" lang="ru">{escape(cycle["title_ru"])}</p>
@@ -117,7 +120,7 @@ def russian_page(folder, poems, index):
     if source.get("note"):
         note = (f'<p>{escape(source["note"])} '
                 f'<a href="{escape(source["notes_url"])}">Примечания</a></p>')
-    return page(meta["title_ru"], f"""
+    return page(poem_metadata(meta), f"""
     <article class="russian-poem" lang="ru">
       <h1 class="sr">{escape(meta["title_ru"])}</h1>
       <div class="cycle-kicker"><a href="../#cycle-poems">{escape(meta["cycle"])}</a> · {index + 1} из {len(poems)}</div>

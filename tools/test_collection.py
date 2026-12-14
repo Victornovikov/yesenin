@@ -65,7 +65,8 @@ class CollectionTests(unittest.TestCase):
                 path = Path(slug) / "index.html"
                 self.assertEqual((docs / path).read_bytes(), (ROOT / "docs" / path).read_bytes())
                 page = (docs / path).read_text(encoding="utf-8")
-                self.assertNotIn("<script", page)
+                self.assertNotIn("<script", page.split("</head>")[1])
+                self.assertNotIn("app.js", page)
                 self.assertNotIn('href="#english"', page)
                 self.assertNotIn("WIP", page)
                 self.assertIn("Russian only", page)

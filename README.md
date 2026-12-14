@@ -108,6 +108,12 @@ anchors:
   en: []
 ```
 
+## Sharing and analytics
+
+The build renders [shared metadata](tools/metadata.html) into the HTML of every page. [The metadata helper](tools/metadata.py) reads the public domain from `docs/CNAME`. The cycle and `/poems/` share one canonical address. Each poem has its own address, title and description. The link preview uses the existing stage illustration. If the image changes, update its dimensions and alt text with it.
+
+Google Analytics runs only on the production origin. The site shares the **My Blog** web stream with victornovikov.com. Filter by hostname `yesenin.victornovikov.com` to see this site separately. The tag omits passage fragments and skips the page that forwards an old bookmark. Google signals and ad personalization are disabled in the site tag. Local previews and the reader work without contacting Google.
+
 ## Rights
 
 Originals must be in the public domain. Translations by other people are not stored here; cite and link them instead.

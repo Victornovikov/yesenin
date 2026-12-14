@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 from string import Template
 
+from metadata import poem_metadata
 from verse import gloss_runs
 
 
@@ -147,7 +148,7 @@ def render(data, source, base="", neighbors=""):
     payload.update(acts=book["acts"], pairs=book["pairs"], words=notes["sound"],
                    observations=essay["threads"], example=book["appendix"][3]["blocks"][2])
     return Template((TOOLS / "page.html").read_text(encoding="utf-8")).substitute(
-        base=base, version=version, neighbors=neighbors,
+        base=base, version=version, neighbors=neighbors, metadata=poem_metadata(source.meta),
         edition_data=json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"),
         author=escape(meta["author"]), dated=meta["dated"], translator=escape(meta["translation"]["translator"]),
         artwork=escape(essay["artwork"]), title_ru=escape(meta["title_ru"]), title_en=escape(title),
