@@ -1,0 +1,275 @@
+# Local lines start at 1. Feature evidence (lines) counts from the start of the poem.
+# Alignments list Russian, literal English and (optionally) verse. Empty strings skip a language.
+stanza: 5
+
+role: '@s5-role'
+
+joint: '@s5-joint'
+
+passage:
+  rhyme: s5-loose-rhyme
+  cue: '@s5-cue'
+
+pairs:
+  5a:
+    lines: [1, 3]
+    ru:
+      style: solid
+      words: [сопливый, счастливый]
+    en:
+      style: dotted
+      words: [drippy, happy]
+    note: '@s5-pair-5a'
+  5b:
+    lines: [2, 4]
+    ru:
+      style: dotted
+      words: [сух, носу]
+    note: '@s5-pair-5b'
+
+lines:
+  - pronunciation: A na úlitse mál’chik soplívy.
+    gloss_links:
+      And: [s5-and, s5-run-in]
+      in: [s5-run-in]
+      boy: [s5-boy-twice, s5-adjective-after]
+      snotty: [s5-snotty, s5-twins, s5-adjective-after]
+    alignments:
+      street: [улице, street, street]
+      boy: [мальчик, boy, kid]
+      drippy: ['', snotty, nose drippy]
+      pickup: [А на, '', '']
+      the-street: [улице, the street, the street]
+      snotty: [сопливый, snotty, nose drippy]
+    threads:
+      - id: soul
+        gloss: snotty
+        note: '@s5-thread-1-1'
+  - pronunciation: Vózdukh podzháren i sukh.
+    gloss_links:
+      fried and: [s5-fried-dry]
+      dry: [s5-fried-dry, s5-loose-rhyme]
+    threads:
+      - id: heat
+        gloss: The air is fried and dry
+        note: '@s5-thread-2-1'
+  - pronunciation: Mál’chik takóy schastlívy
+    gloss_links:
+      boy: [s5-boy-twice]
+      happy: [s5-happy-not-joy, s5-twins, s5-lucky]
+    alignments:
+      boy: [Мальчик, boy, kid]
+      happy-en: ['', happy, happy]
+      happy: [счастливый, happy, happy]
+    threads:
+      - id: joy
+        gloss: happy
+        note: '@s5-thread-3-1'
+  - pronunciation: I kovyryáyet v nosú.
+    gloss_links:
+      And: [s5-weak-and]
+      nose: [s5-loose-rhyme]
+    alignments:
+      picking: [ковыряет, picks, picking]
+      nose: ['', '', nose]
+    threads:
+      - id: soul
+        gloss: picks in his nose
+        note: '@s5-thread-4-1'
+
+features:
+  - id: s5-twins
+    name: Twin adjectives
+    kind: sound
+    ru: сопливый / счастливый
+    what: |
+      @s5-twins-original
+    en: drippy / happy
+    state: changed
+    note: '@s5-twins-translation'
+    lines: 17,19
+  - id: s5-snotty
+    name: Snot-nosed
+    kind: word
+    thread: soul
+    ru: сопливый
+    what: '@s5-snotty-original'
+    en: nose drippy
+    state: changed
+    note: '@s5-snotty-translation'
+    lines: '17'
+  - id: s5-adjective-after
+    anchors:
+      en:
+        - [1, 'a kid, nose drippy', 1]
+    name: Adjective after the noun
+    kind: grammar
+    ru: мальчик сопливый
+    what: '@s5-adjective-after-original'
+    en: a kid, nose drippy
+    state: carried
+    lines: '17'
+  - id: s5-run-in
+    name: Two light syllables first
+    kind: sound
+    ru: А на
+    what: '@s5-run-in-original'
+    en: In the
+    state: carried
+    lines: '17'
+  - id: s5-and
+    anchors:
+      ru:
+        - [1, А, 1]
+      en: []
+    name: The turning "and"
+    kind: grammar
+    ru: А
+    what: '@s5-and-original'
+    en: (stanza break)
+    state: lost
+    lines: '17'
+  - id: s5-fried-dry
+    name: Fried and dry
+    kind: image
+    thread: heat
+    ru: поджарен и сух
+    what: '@s5-fried-dry-original'
+    en: fried dry
+    state: carried
+    lines: '18'
+  - id: s5-boy-twice
+    name: The boy, twice
+    kind: structure
+    ru: мальчик … Мальчик
+    what: '@s5-boy-twice-original'
+    en: kid … kid
+    state: carried
+    lines: 17,19
+  - id: s5-happy-not-joy
+    name: Happy, not joy
+    kind: word
+    thread: joy
+    ru: счастливый
+    what: '@s5-happy-not-joy-original'
+    en: happy
+    state: carried
+    lines: 01,19
+  - id: s5-lucky
+    name: Happy also means lucky
+    kind: word
+    ru: счастливый
+    what: '@s5-lucky-original'
+    en: happy
+    state: lost
+    lines: '19'
+  - id: s5-weak-and
+    name: A weak opening beat
+    kind: sound
+    ru: И
+    what: '@s5-weak-and-original'
+    en: And
+    state: carried
+    lines: '20'
+  - id: s5-loose-rhyme
+    anchors:
+      en:
+        - [2, dry, 1]
+        - [4, nose, 1]
+    name: The loosest rhyme
+    kind: sound
+    ru: сух / носу
+    what: '@s5-loose-rhyme-original'
+    en: dry / nose
+    state: lost
+    note: '@s5-loose-rhyme-translation'
+    lines: 18,20
+
+choices:
+  - id: s5-c1
+    for: мальчик
+    options: [kid, boy, brat, urchin]
+    picked: kid
+    by: claude
+    why: Smaller and more offhand than "boy". Closer to how he is being looked at.
+    serves: [s5-boy-twice]
+  - id: s5-c2
+    for: сопливый / счастливый
+    options: [drippy / happy, runny / sunny, snotty / sunny, sniffling / grinning, sniffly / smiley, mucky
+        / lucky, snot-nosed … full of joy, snot-nosed kid … happy kid]
+    picked: drippy / happy
+    by: both
+    why: |
+      The only pair that adds nothing. "Sunny" links the boy to the sun of stanza 4. "Grinning" and "smiley" invent a visible smile. "Mucky" loses the nose. "Joy" reuses the word from stanza 1. Repeating "kid" does not make the two adjectives sound alike.
+    serves: [s5-twins, s5-happy-not-joy]
+    breaks: [s5-snotty]
+  - id: s5-c3
+    for: opening "And"
+    options: [And there in the street, In the street]
+    picked: In the street
+    by: victor
+    why: The stanza break already makes the turn. "In the" supplies the two light syllables.
+    serves: [s5-run-in]
+    breaks: [s5-and]
+
+drafts:
+  - id: s5-d1
+    by: claude
+    text: |
+      In the street there's a snot-nosed kid.
+      The air is fried dry to the bone.
+      The kid is full of joy
+      And goes on picking his nose.
+    verdict: rejected
+    serves: [s5-run-in, s5-boy-twice]
+    breaks: [s5-twins, s5-happy-not-joy, s5-fried-dry]
+    why: |
+      "To the bone" and "goes on" are padding. "Joy" wires this stanza to stanza 1 more tightly than the original does.
+  - id: s5-d2
+    by: victor
+    text: |
+      In the street there's a snot-nosed kid.
+      The air is fried dry
+      The boy is счастливый
+      And picking his nose
+    verdict: superseded
+    serves: [s5-fried-dry, s5-weak-and, s5-run-in]
+    why: The cuts are right. The key word was left open on purpose.
+  - id: s5-d3
+    by: claude
+    text: |
+      In the street there's a snot-nosed kid.
+      The air is fried dry.
+      Such a happy kid,
+      And picking his nose.
+    verdict: rejected
+    serves: [s5-boy-twice, s5-happy-not-joy]
+    breaks: [s5-twins]
+    why: |
+      Claude had called the Russian rhyme cheap because both words share a suffix. Victor's correction: to the ear the two words are almost one. Repeating "kid" does not do that.
+  - id: s5-d4
+    by: claude
+    text: |
+      In the street there's a kid, nose runny.
+      The air is fried dry.
+      The kid is so sunny,
+      And picking his nose.
+    verdict: rejected
+    serves: [s5-twins]
+    breaks: [s5-snotty]
+    why: The closest sound match, but "sunny" makes the boy a creature of the heat. That link is not in
+      the original.
+  - id: s5-d5
+    by: both
+    text: |
+      In the street there's a kid, nose drippy.
+      The air is fried dry.
+      The kid is so happy,
+      And picking his nose.
+    verdict: kept
+    serves: [s5-twins, s5-adjective-after, s5-run-in, s5-fried-dry, s5-boy-twice, s5-happy-not-joy, s5-weak-and]
+    why: |
+      Nothing reaches outside the stanza. "A kid, nose drippy" is the grammatical form of Victor's "nose drippy kid" and keeps the adjective at the line end.
+    compare:
+      - [runny, sunny]
+      - [drippy, happy]

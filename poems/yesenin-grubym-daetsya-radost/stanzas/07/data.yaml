@@ -1,0 +1,246 @@
+# Local lines start at 1. Feature evidence (lines) counts from the start of the poem.
+# Alignments list Russian, literal English and (optionally) verse. Empty strings skip a language.
+stanza: 7
+
+role: '@s7-role'
+
+joint: '@s7-joint'
+
+passage:
+  rhyme: s7-rhyme-line-mine
+  cue: '@s7-cue'
+
+pairs:
+  '7':
+    lines: [2, 4]
+    ru:
+      style: solid
+      words: [рать, затыкать]
+    en:
+      style: solid
+      words: [line, mine]
+    note: '@s7-pair-7'
+
+lines:
+  - pronunciation: Ya uzh gotóv… Ya róbkiy…
+    gloss_links:
+      I: [s7-three-i]
+      already: [s7-already]
+      done-for: [s7-gone]
+      timid: [s7-timid]
+    alignments:
+      already-gone: [Я уж готов, I am already done-for, I am gone]
+      timid: [Я робкий, I am timid, I am timid]
+      already: [уж, already]
+      gone: [готов, done-for, gone]
+      already-gloss: [уж, already, '']
+  - pronunciation: Glyan’ na butýlok rat’!
+    gloss_links:
+      bottles: [s7-empties]
+      host: [s7-host, s7-rhyme-line-mine]
+    alignments:
+      host: [рать, host, in a line]
+    threads:
+      - id: low
+        gloss: bottles'
+        note: '@s7-thread-2-1'
+      - id: high
+        gloss: host
+        note: '@s7-thread-2-2'
+  - pronunciation: Ya sobiráyu próbki —
+    gloss_links:
+      I: [s7-three-i]
+    alignments:
+      corks: [пробки, corks, corks]
+    threads:
+      - id: low
+        gloss: corks
+        note: '@s7-thread-3-1'
+  - pronunciation: Dúshu moyú zatykát’.
+    gloss_links:
+      My: [s7-mine, s7-plug]
+      soul: [s7-plug]
+      plug: [s7-plug, s7-rhyme-line-mine]
+    alignments:
+      mine: [мою, My, mine]
+      plug: [затыкать, to plug, To plug]
+    threads:
+      - id: soul
+        gloss: My soul to plug
+        note: '@s7-thread-4-1'
+
+features:
+  - id: s7-gone
+    name: Drunk and finished
+    kind: word
+    ru: готов
+    what: '@s7-gone-original'
+    en: gone
+    state: carried
+    lines: '25'
+  - id: s7-already
+    anchors:
+      ru:
+        - [1, уж, 1]
+      en: []
+    name: Already
+    kind: word
+    ru: уж
+    what: '@s7-already-original'
+    en: (dropped)
+    state: lost
+    lines: '25'
+  - id: s7-timid
+    name: A flat confession
+    kind: word
+    ru: робкий
+    what: '@s7-timid-original'
+    en: timid
+    state: carried
+    lines: '25'
+  - id: s7-three-i
+    name: '"I" three times'
+    kind: structure
+    ru: Я … Я … Я
+    what: '@s7-three-i-original'
+    en: I am … I am … I am
+    state: carried
+    note: '@s7-three-i-translation'
+    lines: 25,27
+  - id: s7-host
+    name: A grand word for many
+    kind: register
+    thread: high
+    ru: рать
+    what: '@s7-host-original'
+    en: in a line
+    state: lost
+    note: '@s7-host-translation'
+    lines: '26'
+  - id: s7-empties
+    name: Empty, unsaid
+    kind: image
+    thread: low
+    ru: бутылок
+    what: '@s7-empties-original'
+    en: bottles
+    state: carried
+    lines: 26-27
+  - id: s7-plug
+    name: Plugging the soul itself
+    kind: image
+    thread: soul
+    ru: Душу мою затыкать
+    what: '@s7-plug-original'
+    en: To plug this soul of mine
+    state: carried
+    lines: 27-28
+  - id: s7-mine
+    name: Mine
+    kind: word
+    ru: мою
+    what: '@s7-mine-original'
+    en: of mine
+    state: carried
+    lines: 24,28
+  - id: s7-rhyme-line-mine
+    name: Exact closing rhyme
+    kind: sound
+    ru: рать / затыкать
+    what: '@s7-rhyme-line-mine-original'
+    en: line / mine
+    state: carried
+    lines: 26,28
+
+choices:
+  - id: s7-c1
+    for: готов
+    options: [gone, ready, toast, wasted, done]
+    picked: gone
+    by: both
+    why: '''Ready'' is the dictionary sense and only means prepared.'
+    serves: [s7-gone]
+  - id: s7-c2
+    for: робкий
+    options: [timid, shy]
+    picked: timid
+    by: both
+    why: Closer to fearful, and he says it facing a host of bottles.
+    serves: [s7-timid]
+  - id: s7-c3
+    for: рать
+    options: [in a line, in line, in rows, on patrol, a host, full row]
+    picked: in a line
+    by: victor
+    why: |
+      Victor's reading: it means many, in rows, not soldiers, so "patrol" is out. "Host" is the literal twin but will not rhyme. "In line" means queueing, so "in a line".
+    breaks: [s7-host]
+  - id: s7-c4
+    for: затыкать
+    options: [plug, patch]
+    picked: plug
+    by: claude
+    why: |
+      To stop up an opening. "Patch" is to mend a tear, a different verb in Russian, and you cannot patch anything with a cork.
+    serves: [s7-plug]
+  - id: s7-c5
+    for: бутылок
+    options: [bottles, empties]
+    picked: bottles
+    by: victor
+    why: If he is gone and timid, the bottles are empty. No need to say it.
+    serves: [s7-empties]
+
+drafts:
+  - id: s7-d1
+    by: victor
+    text: |
+      I'm ready... I'm shy...
+      Look bottles full row
+      I'm collecting the corks
+      Plugging the holes in my soul
+    verdict: superseded
+    breaks: [s7-gone, s7-plug]
+    why: Line 3 is right as written. "Ready" is the wrong sense, and "holes" makes it a leaky soul.
+  - id: s7-d2
+    by: claude
+    text: |
+      I'm already gone… I'm timid…
+      Look at the bottles on patrol!
+      I'm collecting the corks
+      To plug up my own soul.
+    verdict: rejected
+    serves: [s7-gone, s7-timid, s7-plug]
+    breaks: [s7-host]
+    why: Claude read рать as an army. Victor's correction is that here it means a great many.
+  - id: s7-d3
+    by: claude
+    text: |
+      I'm already gone… I'm timid…
+      Look at the bottles in rows!
+      I'm collecting the corks
+      To plug my own soul closed.
+    verdict: superseded
+    serves: [s7-gone, s7-timid, s7-plug]
+    why: A near rhyme only.
+  - id: s7-d4
+    by: victor
+    text: |
+      I am gone... I am timid...
+      Look at the bottles in line
+      I am collecting the corks
+      To patch this soul of mine
+    verdict: superseded
+    serves: [s7-three-i, s7-mine, s7-rhyme-line-mine]
+    breaks: [s7-plug]
+    why: Exact rhyme and "I am" three times. "Patch" is mending, and "in line" is a queue.
+  - id: s7-d5
+    by: both
+    text: |
+      I am gone… I am timid…
+      Look at the bottles in a line!
+      I am collecting the corks
+      To plug this soul of mine.
+    verdict: kept
+    serves: [s7-gone, s7-timid, s7-three-i, s7-empties, s7-plug, s7-mine, s7-rhyme-line-mine]
+    why: Victor's stanza with two words changed.

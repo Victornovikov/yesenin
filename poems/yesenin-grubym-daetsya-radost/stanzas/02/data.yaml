@@ -1,0 +1,240 @@
+# Local lines start at 1. Feature evidence (lines) counts from the start of the poem.
+# Alignments list Russian, literal English and (optionally) verse. Empty strings skip a language.
+stanza: 2
+
+role: '@s2-role'
+
+joint: '@s2-joint'
+
+passage:
+  rhyme: s2-rhyme-dogs-tavern
+  cue: '@s2-cue'
+
+pairs:
+  '2':
+    lines: [2, 4]
+    ru:
+      style: solid
+      words: [собак, кабак]
+    en:
+      style: dotted
+      words: [home, hole]
+    note: '@s2-pair-2'
+
+lines:
+  - pronunciation: Zhál’ mne sebyá nemnógo,
+    gloss_links:
+      A-pity: [s2-hinge]
+      a-little: [s2-a-little]
+    alignments:
+      little: [немного, a-little, a little]
+      self-pity: [Жаль, A-pity, Sorry for]
+    threads:
+      - id: pity
+        gloss: A-pity
+        note: '@s2-thread-1-1'
+  - pronunciation: Zhálko bezdómnykh sobák.
+    gloss_links:
+      A-pity: [s2-hinge]
+      homeless: [s2-homeless]
+      dogs: [s2-rhyme-dogs-tavern]
+    alignments:
+      homeless: [бездомных, homeless, with no home]
+      dogs-pity: [Жалко, A-pity, Sorry for]
+      home: ['', '', home]
+    threads:
+      - id: pity
+        gloss: A-pity
+        note: '@s2-thread-2-1'
+  - pronunciation: Éta pryamáya doróga
+    gloss_links:
+      straight road: [s2-straight-road]
+    alignments:
+      road: [дорога, road, road]
+      has-led-me: ['', '', has led me]
+      straight: [прямая, straight, straight]
+    threads:
+      - id: high
+        gloss: This straight road
+        note: '@s2-thread-3-1'
+  - pronunciation: Menyá privelá v kabák.
+    gloss_links:
+      has-led: [s2-led]
+      into: [s2-into]
+      tavern: [s2-tavern, s2-rhyme-dogs-tavern, s2-into]
+    alignments:
+      me: [Меня, Me, '']
+      led: [привела, has-led, '']
+      into: [в, into, Into]
+      hole: ['', '', hole]
+    threads:
+      - id: low
+        gloss: into the tavern
+        note: '@s2-thread-4-1'
+
+features:
+  - id: s2-hinge
+    name: Opens on the denied word
+    kind: structure
+    thread: pity
+    ru: не жаль → Жаль, Жалко
+    what: '@s2-hinge-original'
+    en: sorry for → Sorry for, Sorry for
+    state: carried
+    lines: 04-06
+  - id: s2-a-little
+    name: Understatement
+    kind: word
+    ru: немного
+    what: '@s2-a-little-original'
+    en: a little
+    state: carried
+    lines: '05'
+  - id: s2-homeless
+    name: Homeless, literally
+    kind: word
+    ru: бездомных
+    what: '@s2-homeless-original'
+    en: with no home
+    state: carried
+    lines: '06'
+  - id: s2-rhyme-dogs-tavern
+    name: Dogs rhyme with tavern
+    kind: sound
+    ru: собак / кабак
+    what: '@s2-rhyme-dogs-tavern-original'
+    en: home / hole
+    state: changed
+    note: '@s2-rhyme-dogs-tavern-translation'
+    lines: 06,08
+  - id: s2-straight-road
+    name: The straight road
+    kind: idiom
+    thread: high
+    ru: прямая дорога
+    what: '@s2-straight-road-original'
+    en: This straight road
+    state: carried
+    lines: '07'
+  - id: s2-led
+    name: The road does the leading
+    kind: grammar
+    ru: привела
+    what: '@s2-led-original'
+    en: has led me
+    state: carried
+    lines: 07-08
+  - id: s2-tavern
+    name: A low word for the bar
+    kind: register
+    thread: low
+    ru: кабак
+    what: '@s2-tavern-original'
+    en: drinking hole
+    state: changed
+    note: '@s2-tavern-translation'
+    lines: '08'
+  - id: s2-into
+    name: Led into
+    kind: grammar
+    ru: в кабак
+    what: '@s2-into-original'
+    en: Into
+    state: carried
+    lines: '08'
+
+choices:
+  - id: s2-c1
+    for: кабак
+    options: [drinking hole, barroom, bar door, dive, tavern, saloon]
+    picked: drinking hole
+    by: victor
+    why: |
+      Ends on a stressed monosyllable and meets "home". "Dive" is the best single word but rhymes with nothing here. "Tavern" ends unstressed. "Saloon" brings cowboys.
+    serves: [s2-rhyme-dogs-tavern, s2-tavern]
+  - id: s2-c2
+    for: second "straight" in line 4
+    options: [Straight to, Into]
+    picked: Into
+    by: victor
+    why: He says прямая once. The doubling was the translator's irony, not his.
+    serves: [s2-straight-road, s2-into]
+
+drafts:
+  - id: s2-d1
+    by: claude
+    text: |
+      Sorry for myself, a little,
+      Sorry for dogs with no door.
+      This straight road has led me
+      Straight to the tavern door.
+    verdict: rejected
+    serves: [s2-hinge, s2-straight-road]
+    breaks: [s2-homeless]
+    why: The line was twisted to reach a rhyme. "Homeless" became an image, and a word rhymes with itself.
+    review: '@s2-d1-review'
+  - id: s2-d2
+    by: victor
+    text: |
+      I pity myself a little
+      Stray dogs I pity too.
+      That led me straight
+      To a bar door
+    verdict: rejected
+    breaks: [s2-hinge, s2-led, s2-straight-road, s2-rhyme-dogs-tavern]
+    why: |
+      "Pity" breaks the hinge with "sorry for". "That led me" names the pity as the cause. No rhyme. "Bar door" was worth keeping for its two hard stresses.
+    review: '@s2-d2-review'
+  - id: s2-d3
+    by: claude
+    text: |
+      Sorry for myself, a little,
+      For stray dogs, nothing more.
+      This straight road has led me
+      Straight to a bar door.
+    verdict: rejected
+    breaks: [s2-hinge]
+    why: Adds a second minimizer that is not in the Russian and drops the repeated "Sorry".
+    review: '@s2-d3-review'
+  - id: s2-d4
+    by: both
+    text: |
+      Sorry for myself, a little,
+      Sorry for dogs with no home.
+      This straight road has led me
+      Straight to a barroom.
+    verdict: superseded
+    serves: [s2-hinge, s2-homeless, s2-straight-road]
+    why: Victor's line 2 says exactly what the Russian says. "Barroom" lands softly.
+    review: '@s2-d4-review'
+    compare:
+      - ['For stray dogs, nothing more', a bar door]
+      - [Sorry for dogs with no home, a barroom]
+  - id: s2-d5
+    by: victor
+    text: |
+      Sorry for myself, a little,
+      Sorry for dogs with no home.
+      This straight road has led me
+      Straight to a drinking hole.
+    verdict: superseded
+    serves: [s2-rhyme-dogs-tavern, s2-tavern]
+    why: Better rhyme. The second "straight" is still an addition.
+    review: '@s2-d5-review'
+    compare:
+      - [barroom]
+      - [drinking hole]
+  - id: s2-d6
+    by: both
+    text: |
+      Sorry for myself, a little,
+      Sorry for dogs with no home.
+      This straight road has led me
+      Into a drinking hole.
+    verdict: kept
+    serves: [s2-hinge, s2-a-little, s2-homeless, s2-straight-road, s2-led, s2-into, s2-rhyme-dogs-tavern]
+    why: '''Straight'' once, as in the Russian, and ''into'' is the literal preposition.'
+    review: '@s2-d6-review'
+    compare:
+      - [Straight to]
+      - [Into]

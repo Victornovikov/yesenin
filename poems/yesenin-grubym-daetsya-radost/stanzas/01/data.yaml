@@ -1,0 +1,237 @@
+# Local lines start at 1. Feature evidence (lines) counts from the start of the poem.
+# Alignments list Russian, literal English and (optionally) verse. Empty strings skip a language.
+stanza: 1
+
+role: '@s1-role'
+
+joint: '@s1-joint'
+
+passage:
+  rhyme: s1-rhyme-sorrow-pity
+  following: 2
+  cue: '@s1-cue'
+
+pairs:
+  '1':
+    lines: [2, 4]
+    ru:
+      style: solid
+      words: [печаль, жаль]
+    en:
+      style: dotted
+      words: [Sorrow, sorry]
+    note: '@s1-pair-1'
+
+lines:
+  - pronunciation: Grúbym dayótsya rádost’,
+    gloss_links:
+      To-the-coarse: [s1-rough-tender, s1-attack]
+      is-given: [s1-given]
+      joy: [s1-emotion-last]
+    alignments:
+      rough: [Грубым, To-the-coarse, rough]
+      joy: [радость, joy, Joy]
+      given: [дается, is-given, is given]
+    threads:
+      - id: joy
+        gloss: joy
+        note: '@s1-thread-1-1'
+  - pronunciation: Nézhnym dayótsya pechál’.
+    gloss_links:
+      To-the-tender: [s1-rough-tender, s1-attack]
+      is-given: [s1-given]
+      sorrow: [s1-rhyme-sorrow-pity, s1-emotion-last]
+    alignments:
+      tender: [Нежным, To-the-tender, tender]
+      sorrow: [печаль, sorrow, Sorrow]
+      given: [дается, is-given, given]
+      sorrow-gloss: ['', sorrow]
+    threads:
+      - id: pity
+        gloss: sorrow
+        note: '@s1-thread-2-1'
+  - pronunciation: Mne nichegó ne nádo,
+    gloss_links:
+      To-me: [s1-attack]
+    alignments:
+      me: [Мне, To-me]
+      nothing: [ничего, nothing, nothing]
+  - pronunciation: Mne nikogó ne zhál’.
+    gloss_links:
+      To-me: [s1-attack]
+      pity: [s1-rhyme-sorrow-pity, s1-hard-close, s1-love-overtone]
+    alignments:
+      me: [Мне, To-me]
+      nobody: [никого, no one, No one]
+      pity-gloss: ['', pity]
+      denial: [не жаль, no one is a pity, sorry for]
+    threads:
+      - id: pity
+        gloss: pity
+        note: '@s1-thread-4-1'
+
+features:
+  - id: s1-given
+    name: Fate hands it out
+    kind: grammar
+    ru: дается
+    what: '@s1-given-original'
+    en: is given / given
+    state: carried
+    lines: 01-02
+  - id: s1-rough-tender
+    name: Rough against tender
+    kind: word
+    ru: грубым / нежным
+    what: '@s1-rough-tender-original'
+    en: rough / tender
+    state: carried
+    lines: 01-02
+  - id: s1-rhyme-sorrow-pity
+    name: Sorrow rhymes with pity
+    kind: sound
+    thread: pity
+    ru: печаль / жаль
+    what: '@s1-rhyme-sorrow-pity-original'
+    en: Sorrow given to / sorry for
+    state: changed
+    note: '@s1-rhyme-sorrow-pity-translation'
+    lines: 02,04
+  - id: s1-three-beats
+    anchors:
+      ru: []
+      en: []
+    name: Three beats a line
+    kind: sound
+    ru: three stresses per line
+    what: '@s1-three-beats-original'
+    en: three stresses per line
+    state: carried
+    lines: 01-04
+  - id: s1-attack
+    name: Lines open on a stress
+    kind: sound
+    ru: Грубым, Нежным, Мне, Мне
+    what: '@s1-attack-original'
+    en: Joy, Sorrow, There, No
+    state: carried
+    note: '@s1-attack-translation'
+    lines: 01-04
+  - id: s1-hard-close
+    name: Hard final syllable
+    kind: sound
+    ru: жаль
+    what: '@s1-hard-close-original'
+    en: for
+    state: changed
+    note: '@s1-hard-close-translation'
+    lines: '04'
+  - id: s1-emotion-last
+    anchors:
+      ru:
+        - [1, радость, 1]
+        - [2, печаль, 1]
+      en:
+        - [1, rough, 1]
+        - [2, tender, 1]
+    name: Emotion ends the line
+    kind: structure
+    ru: радость, печаль at the line ends
+    what: '@s1-emotion-last-original'
+    en: rough, tender at the line ends
+    state: changed
+    note: '@s1-emotion-last-translation'
+    lines: 01-02
+  - id: s1-love-overtone
+    name: Pity that also means love
+    kind: word
+    thread: pity
+    ru: жаль
+    what: '@s1-love-overtone-original'
+    en: sorry for
+    state: lost
+    note: '@s1-love-overtone-translation'
+    lines: 04-05
+
+examples:
+  s1-pity-options:
+    - [Pity, 'Direct, more formal']
+    - [Care for, Suggests affection]
+    - [Sorry for, 'Conversational, echoes “sorrow”']
+
+choices:
+  - id: s1-c1
+    for: грубым
+    options: [rough, rude, coarse]
+    picked: rough
+    by: victor
+    why: '''Rude'' means bad manners in modern English. ''Rough'' is the physical opposite of ''tender''.'
+    serves: [s1-rough-tender]
+  - id: s1-c2
+    for: печаль
+    options: [sorrow, sadness, grief, pain, woe]
+    picked: sorrow
+    by: victor
+    why: It nearly rhymes with "sorry", which solved line 4.
+    serves: [s1-rhyme-sorrow-pity]
+  - id: s1-c3
+    for: жаль
+    options: [sorry for, pity, care for]
+    picked: sorry for
+    by: both
+    why: |
+      The Russian is a state that happens to him, not a transitive act. "Sorry for myself" is the stock idiom for self-pity. "Pity" is colder and formal. "Care for" means affection.
+    serves: [s1-rhyme-sorrow-pity, s2-hinge]
+    breaks: [s1-love-overtone]
+  - id: s1-c4
+    for: дается
+    options: [is given, is for, are destined for]
+    picked: is given
+    by: claude
+    why: '''Is for'' can read as ''is suitable for'' and costs a beat.'
+    serves: [s1-given, s1-three-beats]
+
+drafts:
+  - id: s1-d1
+    by: claude
+    text: |
+      The rough are given joy,
+      The tender are given sorrow.
+      There's nothing that I need,
+      There's no one I'm sorry for.
+    verdict: superseded
+    serves: [s1-given, s1-three-beats, s1-rhyme-sorrow-pity]
+    breaks: [s1-attack]
+    why: Right verb and beat count, but every line opens on a weak "The" or "There's".
+  - id: s1-d2
+    by: victor
+    text: |
+      Joy is for the rough,
+      Sorrow for the tender
+      There is nothing I need
+      No one I care for
+    verdict: rejected
+    serves: [s1-attack]
+    breaks: [s1-rhyme-sorrow-pity, s1-given, s1-three-beats]
+    why: The inversion is tighter and proverb-like. "Care for" is affection, not pity.
+  - id: s1-d3
+    by: both
+    text: |
+      Joy is for the rough,
+      Sorrow for the tender.
+      There is nothing I need,
+      No one I'm sorry for.
+    verdict: superseded
+    serves: [s1-attack, s1-rhyme-sorrow-pity]
+    breaks: [s1-given, s1-three-beats]
+    why: Lines 1 and 2 carry two beats and lose "given".
+  - id: s1-d4
+    by: both
+    text: |
+      Joy is given to the rough,
+      Sorrow given to the tender.
+      There is nothing I need,
+      No one I'm sorry for.
+    verdict: kept
+    serves: [s1-given, s1-three-beats, s1-attack, s1-rhyme-sorrow-pity, s1-rough-tender]
+    why: Attempt 3's opening punch with attempt 1's verb and beat count.

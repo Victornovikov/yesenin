@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 from string import Template
 
-import yaml
+from verse import gloss_runs
 
 
 TOOLS = Path(__file__).resolve().parent
@@ -38,23 +38,6 @@ def stanza_of(number):
 
 def line_numbers(n):
     return range(n * 4 - 3, n * 4 + 1)
-
-
-def gloss_runs(line, anchors, features):
-    """Fail on missing, overlapping or stale references instead of linking the wrong word."""
-    for word, ids in anchors.items():
-        if word not in line or not set(ids) <= features:
-            raise ValueError(f"Invalid gloss link {word!r} in {line!r}")
-    pattern = "|".join(map(re.escape, sorted(anchors, key=len, reverse=True)))
-    found = set()
-    for part in re.split(f"({pattern})", line):
-        if part in anchors:
-            found.add(part)
-            yield {"t": part, "f": anchors[part]}
-        else:
-            yield {"t": part}
-    if found != anchors.keys():
-        raise ValueError(f"Overlapping gloss link in {line!r}")
 
 
 def marked(runs, echo=None, glossary=(), focus=()):
@@ -128,12 +111,11 @@ def reader_data(data, essay, notes, counts):
         for key in ("ru", "en", "gloss"):
             del stanza[key]
         for draft in stanza["attempts"]:
-            if i == 1 and f'draft-{draft["n"]}' in essay["scenes"]:
-                entry = essay["scenes"][f'draft-{draft["n"]}']
-                draft["review"] = entry["note"]
-                draft["compare"] = entry.get("compare")
-            else:
-                draft["compare"] = notes.get("comparisons", {}).get(i + 1, {}).get(draft["n"])
+            number = draft["n"]
+            review = notes["reviews"].get(i + 1, {}).get(number)
+            if review is not None:
+                draft["review"] = review
+            draft["compare"] = notes["comparisons"].get(i + 1, {}).get(number)
             if draft["compare"]:
                 previous = stanza["attempts"][draft["n"] - 2]
                 for version, terms in zip((previous, draft), draft["compare"], strict=True):
@@ -142,8 +124,8 @@ def reader_data(data, essay, notes, counts):
     return json.dumps(data, ensure_ascii=False, default=str).replace("<", "\\u003c")
 
 
-def render(data, folder, page, base="", annotations=None):
-    essay = yaml.safe_load((folder / page).read_text(encoding="utf-8"))
+def render(data, source, base=""):
+    essay, notes, book = source.essay, source.notes, source.book
     stanzas, meta = data["stanzas"], data["meta"]
     features = [f for s in stanzas for f in s["features"]]
     names = {f["id"]: f["name"] for f in features}
@@ -157,8 +139,6 @@ def render(data, folder, page, base="", annotations=None):
     counts["added"] = len(data["additions"])
 
     from screenplay import Edition
-    notes = yaml.safe_load((folder / annotations).read_text(encoding="utf-8"))
-    book = yaml.safe_load((folder / 'screenplay.yaml').read_text(encoding="utf-8"))
     payload = json.loads(reader_data(data, essay, notes, counts))
     edition = Edition(data, payload, book, notes, names)
     paths = ["app.js", "camera.js", "style.css", "fonts/fonts.css"]

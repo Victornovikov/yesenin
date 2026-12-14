@@ -1,0 +1,222 @@
+# Local lines start at 1. Feature evidence (lines) counts from the start of the poem.
+# Alignments list Russian, literal English and (optionally) verse. Empty strings skip a language.
+stanza: 3
+
+role: '@s3-role'
+
+joint: '@s3-joint'
+
+passage:
+  rhyme: s3-bathos-rhyme
+  cue: '@s3-cue'
+
+pairs:
+  '3':
+    lines: [2, 4]
+    ru:
+      style: solid
+      words: [страны, штаны]
+    en:
+      style: solid
+      words: [not, shot]
+    note: '@s3-pair-3'
+
+lines:
+  - pronunciation: Chto zh vy rugáyetes’, d’yávoly?
+    gloss_links:
+      you: [s3-address]
+      devils: [s3-swear, s3-spill]
+    alignments:
+      cursing: [ругаетесь, cursing, cursing]
+      devils: [дьяволы, devils, bastards]
+      you: [вы, you, you]
+  - pronunciation: Il’ ya ne syn straný?
+    gloss_links:
+      Or: [s3-retort]
+      country: [s3-bathos-rhyme]
+    alignments:
+      or: [Иль, Or, 'or not?']
+      i: [я, I, I]
+      country: [сын страны, son of the country, country's son]
+      or-i: [Иль я, Or am I]
+    threads:
+      - id: high
+        gloss: son of the country
+        note: '@s3-thread-2-1'
+  - pronunciation: Kázhdy iz nas zakládyval
+    gloss_links:
+      Each of us: [s3-we]
+      has-pawned (at some time): [s3-habitual, s3-spill]
+    alignments:
+      each: [Каждый из нас, Each of us, Each of us]
+  - pronunciation: Za ryúmku svoí shtaný.
+    gloss_links:
+      For a small glass: [s3-small-price]
+      pants: [s3-pants, s3-bathos-rhyme]
+    alignments:
+      pants: [штаны, pants, shirt off his back]
+      glass: [рюмку, a small glass, shot]
+    threads:
+      - id: low
+        gloss: a small glass
+        note: '@s3-thread-4-1'
+      - id: low
+        gloss: pants
+        note: '@s3-thread-4-2'
+
+features:
+  - id: s3-address
+    name: Speaks to the room
+    kind: structure
+    ru: вы
+    what: '@s3-address-original'
+    en: you
+    state: carried
+    lines: '09'
+  - id: s3-swear
+    name: The swear word
+    kind: register
+    ru: дьяволы
+    what: '@s3-swear-original'
+    en: bastards
+    state: changed
+    note: '@s3-swear-translation'
+    lines: '09'
+  - id: s3-retort
+    anchors:
+      ru:
+        - [2, Иль, 1]
+      en:
+        - [2, 'or not?', 1]
+    name: Answering a charge
+    kind: grammar
+    ru: Иль
+    what: '@s3-retort-original'
+    en: or not?
+    state: moved
+    note: '@s3-retort-translation'
+    lines: '10'
+  - id: s3-we
+    name: The only "we"
+    kind: grammar
+    ru: каждый из нас
+    what: '@s3-we-original'
+    en: Each of us here
+    state: carried
+    lines: '11'
+  - id: s3-habitual
+    name: A shared record
+    kind: grammar
+    ru: закладывал
+    what: '@s3-habitual-original'
+    en: has pawned
+    state: carried
+    lines: '11'
+  - id: s3-small-price
+    name: One small glass
+    kind: word
+    thread: low
+    ru: за рюмку
+    what: '@s3-small-price-original'
+    en: for a shot
+    state: carried
+    lines: '12'
+  - id: s3-pants
+    anchors:
+      ru:
+        - [4, штаны, 1]
+      en:
+        - [4, The shirt off his back, 1]
+    name: Pawned pants
+    kind: idiom
+    thread: low
+    ru: штаны
+    what: '@s3-pants-original'
+    en: the shirt off his back
+    state: changed
+    note: '@s3-pants-translation'
+    lines: '12'
+  - id: s3-bathos-rhyme
+    name: Country rhymes with pants
+    kind: sound
+    thread: high
+    ru: страны / штаны
+    what: '@s3-bathos-rhyme-original'
+    en: not / shot
+    state: changed
+    note: '@s3-bathos-rhyme-translation'
+    lines: 10,12
+  - id: s3-spill
+    name: Lines that spill over
+    kind: sound
+    ru: дьяволы / закладывал
+    what: '@s3-spill-original'
+    en: bastards / pawned
+    state: lost
+    lines: 09,11
+
+examples:
+  s3-manuscript:
+    line: 11
+    before: Иль я за рюмку водки
+    gloss: Or I, for a glass of vodka…
+
+choices:
+  - id: s3-c1
+    for: дьяволы
+    options: [bastards, devils, sons of bitches, animals, swine, dogs]
+    picked: bastards
+    by: victor
+    why: |
+      Nobody says "you devils" in a bar now. "Sons of bitches" is too long. "Animals" and "swine" are contempt from above. "Dogs" collides with the strays he just pitied.
+    serves: [s3-swear]
+  - id: s3-c2
+    for: штаны
+    options: [the shirt off his back, hocked his pants, pawned his trousers]
+    picked: the shirt off his back
+    by: victor
+    why: People do not pawn trousers in English. The idiom carries the meaning at once.
+    serves: [s3-pants]
+  - id: s3-c3
+    for: за рюмку
+    options: [for a shot, to get a shot, for just one]
+    picked: for a shot
+    by: both
+    why: |
+      "Just one" was unclear with no drink named. "To get" is filler and drifts toward an injection or a chance at something.
+    serves: [s3-small-price]
+
+drafts:
+  - id: s3-d1
+    by: claude
+    text: |
+      What are you cursing for, devils?
+      Am I not my country's son?
+      There's none of us hasn't pawned
+      His trousers for just one.
+    verdict: rejected
+    serves: [s3-we, s3-habitual, s3-bathos-rhyme]
+    breaks: [s3-swear, s3-pants, s3-small-price, s3-retort]
+    why: Victor's three objections. "Devils" is not how anyone swears, nobody pawns trousers, and "just
+      one" is unclear.
+  - id: s3-d2
+    by: claude
+    text: |
+      What are you cursing for, bastards?
+      Or am I not my country's son?
+      Each of us here has hocked
+      His pants for a shot. Just one.
+    verdict: superseded
+    serves: [s3-swear, s3-retort, s3-small-price, s3-we]
+    why: Fixes all three. Victor preferred the shirt idiom.
+  - id: s3-d3
+    by: both
+    text: |
+      What are you cursing for, bastards?
+      Am I my country's son or not?
+      Each of us here has pawned
+      The shirt off his back for a shot.
+    verdict: kept
+    serves: [s3-address, s3-swear, s3-retort, s3-we, s3-habitual, s3-small-price, s3-pants]
+    why: |
+      Victor's "pawned the shirt off his back". Line 2 was turned around so "not" meets "shot", and "or not?" is how a man in a bar demands an answer.

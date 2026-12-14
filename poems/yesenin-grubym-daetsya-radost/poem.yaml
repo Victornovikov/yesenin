@@ -37,7 +37,8 @@ files:
   gloss: gloss.en.txt
   translation: translation.en.txt
   translation_marked: translation.marked.en.md
-  path: path.yaml
   reading: reading.md
-  essay: essay.yaml
-  annotations: annotations.yaml
+  record: translation.yaml
+  commentary: edition.md
+  screenplay: presentation/screenplay.yaml
+  essay: presentation/essay.yaml

@@ -1,0 +1,194 @@
+# Local lines start at 1. Feature evidence (lines) counts from the start of the poem.
+# Alignments list Russian, literal English and (optionally) verse. Empty strings skip a language.
+stanza: 4
+
+role: '@s4-role'
+
+joint: '@s4-joint'
+
+passage:
+  rhyme: s4-rhyme-heat-street
+  cue: '@s4-cue'
+
+pairs:
+  4a:
+    lines: [1, 3]
+    ru:
+      style: dotted
+      words: [окна, измокнув]
+    note: '@s4-pair-4a'
+  4b:
+    lines: [2, 4]
+    ru:
+      style: solid
+      words: [зной, мной]
+    en:
+      style: solid
+      words: [heat, street]
+    note: '@s4-pair-4b'
+
+lines:
+  - pronunciation: Mútno glyazhú na ókna,
+    gloss_links:
+      Blearily: [s4-bleary]
+      windows: [s4-odd-rhyme]
+    alignments:
+      look: [гляжу на окна, I look at the windows]
+      hazy: [Мутно, Blearily, Hazy]
+      blurry: [Мутно, Blearily]
+      windows: ['', windows]
+  - pronunciation: V sérdtse toská i znoy.
+    gloss_links:
+      heart: [s4-heart-then-heat]
+      aching: [s4-ache]
+      heat: [s4-rhyme-heat-street, s4-heart-then-heat]
+    alignments:
+      heat: [зной, heat, heat]
+      longing: [тоска, aching, longing]
+      heat-gloss: ['', heat]
+      heart: [сердце, heart, Heart]
+    threads:
+      - id: heat
+        gloss: heat
+        note: '@s4-thread-2-1'
+  - pronunciation: Kátitsya, v sólntse izmóknuv,
+    gloss_links:
+      Rolls: [s4-rolls]
+      in the sun having-got-soaked: [s4-wet-word, s4-odd-rhyme]
+    alignments:
+      soaked: [в солнце измокнув, in the sun having-got-soaked, sweating in sunlight]
+      rolls: [Катится, Rolls, Rolling]
+      soaked-gloss: ['', having-got-soaked]
+    threads:
+      - id: heat
+        gloss: in the sun having-got-soaked
+        note: '@s4-thread-3-1'
+  - pronunciation: Úlitsa péredo mnoy.
+    gloss_links:
+      in front of: [s4-weak-beat]
+      me: [s4-rhyme-heat-street]
+    alignments:
+      the-street: [Улица, The street, the street]
+      street: [Улица, street, street]
+      me: ['', me]
+
+features:
+  - id: s4-bleary
+    name: Bleary gaze
+    kind: word
+    ru: мутно
+    what: '@s4-bleary-original'
+    en: Hazy
+    state: changed
+    note: '@s4-bleary-translation'
+    lines: '13'
+  - id: s4-ache
+    name: Ache without an object
+    kind: word
+    ru: тоска
+    what: '@s4-ache-original'
+    en: longing
+    state: changed
+    note: '@s4-ache-translation'
+    lines: '14'
+  - id: s4-heart-then-heat
+    name: Heart first, heat last
+    kind: structure
+    thread: heat
+    ru: В сердце … зной
+    what: '@s4-heart-then-heat-original'
+    en: Heart … heat
+    state: carried
+    lines: '14'
+  - id: s4-rhyme-heat-street
+    name: Exact rhyme
+    kind: sound
+    ru: зной / мной
+    what: '@s4-rhyme-heat-street-original'
+    en: heat / street
+    state: carried
+    lines: 14,16
+  - id: s4-rolls
+    name: The street rolls
+    kind: image
+    ru: катится
+    what: '@s4-rolls-original'
+    en: Rolling
+    state: carried
+    lines: 15-16
+  - id: s4-wet-word
+    name: The one wet word
+    kind: image
+    thread: heat
+    ru: в солнце измокнув
+    what: '@s4-wet-word-original'
+    en: sweating in sunlight
+    state: changed
+    note: '@s4-wet-word-translation'
+    lines: '15'
+  - id: s4-weak-beat
+    name: A slack middle beat
+    kind: sound
+    ru: передо
+    what: '@s4-weak-beat-original'
+    en: is
+    state: carried
+    lines: '16'
+  - id: s4-attack
+    name: Lines open on a stress
+    kind: sound
+    ru: Мутно, В сердце, Катится, Улица
+    what: '@s4-attack-original'
+    en: Hazy, Heart, Rolling, In front
+    state: changed
+    note: '@s4-attack-translation'
+    lines: 13-16
+  - id: s4-odd-rhyme
+    name: Slant rhyme on odd lines
+    kind: sound
+    ru: окна / измокнув
+    what: '@s4-odd-rhyme-original'
+    en: window / sunlight
+    state: lost
+    lines: 13,15
+
+choices:
+  - id: s4-c1
+    for: тоска
+    options: [longing, ache]
+    picked: longing
+    by: victor
+    why: '''Longing and heat'' sounds better. ''Ache'' is closer in sense.'
+    breaks: [s4-ache]
+  - id: s4-c2
+    for: катится
+    options: [Rolling, Swinging]
+    picked: Rolling
+    by: claude
+    why: The street slides past a man who cannot hold his gaze still. "Swinging" is a pendulum.
+    serves: [s4-rolls]
+
+drafts:
+  - id: s4-d1
+    by: victor
+    text: |
+      Hazy through window I look
+      Longing and heat in my heart
+      Swinging like sweating sun
+      In front of me is the street
+    verdict: superseded
+    serves: [s4-wet-word, s4-weak-beat]
+    breaks: [s4-rolls, s4-rhyme-heat-street, s4-heart-then-heat]
+    why: |
+      "Sweating" and the last line are right as written. "Like" makes a simile he does not make, and "heart" at the end of line 2 cannot meet "street".
+  - id: s4-d2
+    by: both
+    text: |
+      Hazy, I look through the window,
+      Heart full of longing and heat.
+      Rolling, sweating in sunlight,
+      In front of me is the street.
+    verdict: kept
+    serves: [s4-heart-then-heat, s4-rhyme-heat-street, s4-rolls, s4-wet-word, s4-weak-beat]
+    why: Victor's words reordered. "Heat" moved to the line end, where it rhymes and where the Russian
+      has it.

@@ -2433,7 +2433,7 @@ These are the exact links and the short occurrence notes for V27.3–5 and V28.3
 | 25–27 | Я … Я … Я, готов, робкий, Глянь | I … I … I, done-for, timid, Look | I am … I am … I am, gone, timid, Look |
 | 28 | Душу, мою, затыкать | soul, My, to plug | soul, mine, To plug |
 
-**Source** · [Marked Russian](../poems/yesenin-grubym-daetsya-radost/original.marked.ru.md), [marked English](../poems/yesenin-grubym-daetsya-radost/translation.marked.en.md), [annotations](../poems/yesenin-grubym-daetsya-radost/annotations.yaml) and [essay](../poems/yesenin-grubym-daetsya-radost/essay.yaml). Compact cues are directions for this script. The underlying texts govern spelling and offsets.
+**Source** · [Marked Russian](../poems/yesenin-grubym-daetsya-radost/original.marked.ru.md), [marked English](../poems/yesenin-grubym-daetsya-radost/translation.marked.en.md), [stanza annotations](../poems/yesenin-grubym-daetsya-radost/stanzas/) and [essay](../poems/yesenin-grubym-daetsya-radost/presentation/essay.yaml). Compact cues are directions for this script. The underlying texts govern spelling and offsets.
 
 <a id="drafts"></a>
 
@@ -3359,9 +3359,9 @@ Start from the existing [poem folder](../poems/yesenin-grubym-daetsya-radost/), 
 |---|---|
 | [poem.yaml](../poems/yesenin-grubym-daetsya-radost/poem.yaml), [reading.md](../poems/yesenin-grubym-daetsya-radost/reading.md) | Titles, dating, authorship, form, interpretations and open questions |
 | [Original](../poems/yesenin-grubym-daetsya-radost/original.ru.txt), [gloss](../poems/yesenin-grubym-daetsya-radost/gloss.en.txt), [translation](../poems/yesenin-grubym-daetsya-radost/translation.en.txt) | Authoritative line breaks and clean text |
-| The two marked files and annotations.yaml | Source spans for beats and threads, individual sound endpoints, gloss phrases, joint notes, optional short comparisons |
-| essay.yaml | Source notes by scene name, rough pronunciation, provenance of the stage plate, existing presentation copy to compare with this revision |
-| path.yaml | Feature outcomes, attempt order, word decisions, costs, additions, open questions and principles |
+| The two marked files and stanzas/NN/data.yaml | Source spans for beats and threads, individual sound endpoints, gloss phrases, joint notes, optional short comparisons |
+| presentation/essay.yaml | Source notes by scene name, provenance of the stage plate, existing presentation copy to compare with this revision |
+| path.yaml (generated export) | Feature outcomes, attempt order, word decisions, costs, additions, open questions and principles |
 | This screenplay | Viewport ranges and camera instructions, sequence of reveals, captions, pair strengths, explicit alignments, return behavior and the proposed appendix copy |
 
 In each scene’s Source line, a short label such as “crowd” means the corresponding entry under essay.scenes. The ID beginning with s and a stanza number means a feature in path.yaml. D and W mean the numbered draft and choice in this file. The interpretations are editorial readings. The choice of arc strength, mobile framing, pace and most transitions are design proposals.

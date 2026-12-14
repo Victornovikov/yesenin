@@ -1,0 +1,209 @@
+# Local lines start at 1. Feature evidence (lines) counts from the start of the poem.
+# Alignments list Russian, literal English and (optionally) verse. Empty strings skip a language.
+stanza: 6
+
+role: '@s6-role'
+
+joint: '@s6-joint'
+
+passage:
+  rhyme: s6-rhyme-whole-soul
+  cue: '@s6-cue'
+
+pairs:
+  '6':
+    lines: [2, 4]
+    ru:
+      style: solid
+      words: [весь, лезь]
+    en:
+      style: solid
+      words: [whole, soul]
+    note: '@s6-pair-6'
+
+lines:
+  - pronunciation: Kovyryáy, kovyryáy, moy míly,
+    gloss_links:
+      Pick, pick: [s6-pick-again]
+      my dear one: [s6-endearment]
+    alignments:
+      dear: [мой милый, my dear one, my dear]
+      pick: [Ковыряй, Pick, Pick]
+      repeat: ['Ковыряй, ковыряй', 'Pick, pick', 'Pick away, pick away']
+    threads:
+      - id: soul
+        gloss: Pick, pick
+        note: '@s6-thread-1-1'
+  - pronunciation: Suy tudá pálets ves’,
+    gloss_links:
+      Shove in-there the finger: [s6-shove-rhythm]
+      whole: [s6-rhyme-whole-soul, s6-shove-rhythm]
+    alignments:
+      finger: [палец весь, finger whole, finger whole]
+      whole: ['', '', whole]
+    threads:
+      - id: soul
+        gloss: Shove in-there the finger whole
+        note: '@s6-thread-2-1'
+  - pronunciation: Tól’ko vot s éftoy síloy
+    gloss_links:
+      Only, mind: [s6-only]
+      this-here: [s6-dialect, s6-nose-to-soul]
+      force: [s6-force, s6-nose-to-soul]
+    alignments:
+      dialect: [эфтой, this-here, don't you go]
+      this-force: [с эфтой силой, with this-here force, that hard]
+      force: [силой, force, that hard]
+  - pronunciation: V dúshu svoyú ne lez’.
+    gloss_links:
+      your own: [s6-your-own, s6-nose-to-soul]
+      soul: [s6-nose-to-soul]
+      climb: [s6-rhyme-whole-soul, s6-nose-to-soul]
+    alignments:
+      own: [свою, your own, your own]
+      soul: ['', '', soul]
+    threads:
+      - id: soul
+        gloss: Into your own soul do not climb
+        note: '@s6-thread-4-1'
+
+features:
+  - id: s6-pick-again
+    name: Picks up the verb
+    kind: structure
+    thread: soul
+    ru: ковыряет → Ковыряй, ковыряй
+    what: '@s6-pick-again-original'
+    en: picking → Pick away, pick away
+    state: carried
+    lines: 20-21
+  - id: s6-endearment
+    name: The only endearment
+    kind: register
+    ru: мой милый
+    what: '@s6-endearment-original'
+    en: my dear
+    state: carried
+    note: '@s6-endearment-translation'
+    lines: '21'
+  - id: s6-shove-rhythm
+    name: Six syllables, three beats
+    kind: sound
+    ru: Суй туда палец весь
+    what: '@s6-shove-rhythm-original'
+    en: Shove in your finger whole
+    state: carried
+    lines: '22'
+  - id: s6-nose-to-soul
+    name: From nose to soul
+    kind: image
+    thread: soul
+    ru: с эфтой силой … в душу … не лезь
+    what: '@s6-nose-to-soul-original'
+    en: that hard … digging in your own soul
+    state: carried
+    lines: 20-24
+  - id: s6-dialect
+    name: A village word
+    kind: register
+    ru: эфтой
+    what: |
+      @s6-dialect-original
+    en: don't you go
+    state: moved
+    note: '@s6-dialect-translation'
+    source: https://www.culture.ru/lectures/dictionaries/57424/evtot
+    lines: '23'
+  - id: s6-only
+    name: '"Only, mind you"'
+    kind: word
+    ru: Только вот
+    what: '@s6-only-original'
+    en: Just
+    state: carried
+    lines: '23'
+  - id: s6-force
+    name: Force
+    kind: word
+    ru: силой
+    what: '@s6-force-original'
+    en: that hard
+    state: changed
+    lines: '23'
+  - id: s6-your-own
+    name: Your own
+    kind: word
+    ru: свою
+    what: '@s6-your-own-original'
+    en: your own
+    state: carried
+    lines: 24,28
+  - id: s6-rhyme-whole-soul
+    name: Exact rhyme
+    kind: sound
+    ru: весь / лезь
+    what: '@s6-rhyme-whole-soul-original'
+    en: whole / soul
+    state: carried
+    lines: 22,24
+
+choices:
+  - id: s6-c1
+    for: Суй туда палец весь
+    options: [Shove in your finger whole, Shove up the finger whole, Shove the finger up there whole]
+    picked: Shove in your finger whole
+    by: both
+    why: |
+      Victor's word order matches the Russian line beat for beat. "The finger" is the obscene gesture in English, and "shove up" pulls toward a vulgar idiom. "In" is the literal sense of туда.
+    serves: [s6-shove-rhythm]
+  - id: s6-c2
+    for: эфтой
+    options: [don't you go, that there, a-digging, with all them muscles, 'Your soul, though, leave alone']
+    picked: don't you go
+    by: victor
+    why: |
+      "That there" has become a caricature and is awkward with an abstract noun. The Appalachian and New York options each relocate him. "Don't you go" is homely and belongs to no one place.
+    serves: [s6-dialect]
+  - id: s6-c3
+    for: силой
+    options: [that hard, with that there force, with that there muscle]
+    picked: that hard
+    by: claude
+    why: Plain speech for "with this force", and "that" still points at what the boy is doing.
+    breaks: [s6-force]
+
+drafts:
+  - id: s6-d1
+    by: claude
+    text: |
+      Pick away, pick away, my dear,
+      Shove the finger up there whole,
+      Just don't, with that there muscle,
+      Go digging in your soul.
+    verdict: superseded
+    serves: [s6-pick-again, s6-rhyme-whole-soul, s6-nose-to-soul]
+    breaks: [s6-shove-rhythm, s6-your-own]
+    why: The frame held. Line 2 was a syllable long, and "that there muscle" did not sound like anyone.
+  - id: s6-d2
+    by: both
+    text: |
+      Pick away, pick away, my dear,
+      Shove in your finger whole,
+      Just don't, with that there force,
+      Go digging in your soul.
+    verdict: rejected
+    serves: [s6-shove-rhythm, s6-force]
+    breaks: [s6-dialect]
+    why: Victor's objection. "That there" does not carry the rural, imperfect, endearing note.
+  - id: s6-d3
+    by: both
+    text: |
+      Pick away, pick away, my dear,
+      Shove in your finger whole,
+      Just don't you go that hard
+      Digging in your own soul.
+    verdict: kept
+    serves: [s6-pick-again, s6-endearment, s6-shove-rhythm, s6-nose-to-soul, s6-dialect, s6-only, s6-your-own,
+      s6-rhyme-whole-soul]
+    why: |
+      The dialect marker moves into "don't you go". "Your own" restores свою and puts two stresses at the end, so the warning lands heavily.

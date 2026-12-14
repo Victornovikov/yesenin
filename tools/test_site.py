@@ -10,8 +10,8 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-import build
-import render
+import edition
+import verse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +72,7 @@ class EditionTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             subprocess.run([sys.executable, ROOT / "tools/build.py", POEM],
                            cwd=directory, check=True)
-            for path in ["docs/index.html", f"docs/data/{SLUG}.js"]:
+            for path in ["docs/index.html", f"docs/data/{SLUG}.js", f"poems/{SLUG}/path.yaml"]:
                 self.assertEqual((Path(directory) / path).read_bytes(), (ROOT / path).read_bytes(), path)
 
     def test_fragments(self):
@@ -129,7 +129,7 @@ class EditionTests(unittest.TestCase):
     def test_rendered_text(self):
         # Both complete editions must preserve all three witnesses.
         for key, path in [("ru", "original.ru.txt"), ("gl", "gloss.en.txt"), ("en", "translation.en.txt")]:
-            blocks = build.stanzas_of(POEM / path)
+            blocks = edition.stanzas_of(POEM / path)
             if blocks[-1] == [self.date]:
                 blocks.pop()
             original = [line for stanza in blocks for line in stanza]
@@ -138,7 +138,7 @@ class EditionTests(unittest.TestCase):
     def test_gloss_links(self):
         for invalid in [{"missed": ["a"]}, {"dogs": ["missing"]}, {"dogs": ["a"], "dog": ["a"]}]:
             with self.assertRaises(ValueError):
-                list(render.gloss_runs("dogs", invalid, {"a"}))
+                list(verse.gloss_runs("dogs", invalid, {"a"}))
 
     def test_whole_poem_and_record(self):
         for source, s in zip(self.stanzas, self.edition["stanzas"], strict=True):
@@ -174,7 +174,7 @@ class EditionTests(unittest.TestCase):
         for name, key in (("draft", "attempts"), ("feature", "features"), ("choice", "choices")):
             self.assertEqual(self.page.classes[name], sum(len(s[key]) for s in self.stanzas))
         for side, filename in [("ru", "original.ru.txt"), ("en", "translation.en.txt")]:
-            expected = build.stanzas_of(POEM / filename)
+            expected = edition.stanzas_of(POEM / filename)
             for s in self.stanzas:
                 self.assertEqual(["".join(run["t"] for run in line) for line in s[side]],
                                  expected[s["n"] - 1])
@@ -192,7 +192,7 @@ class EditionTests(unittest.TestCase):
                 self.assertEqual(list(filter(None, phrases)), expected, key)
 
     def test_ambiguous_or_stale_anchors(self):
-        self.assertEqual(list(build.explicit_anchors([[1, "Я", 2]], ["Я … Я"])), [(0, 4, 5)])
+        self.assertEqual(list(verse.explicit_anchors([[1, "Я", 2]], ["Я … Я"])), [(0, 4, 5)])
         for bad in ([[2, "Я", 1]], [[1, "я", 1]], [[1, "Я", 3]], [[1, "", 1]]):
             with self.assertRaises(ValueError):
-                list(build.explicit_anchors(bad, ["Я … Я"]))
+                list(verse.explicit_anchors(bad, ["Я … Я"]))

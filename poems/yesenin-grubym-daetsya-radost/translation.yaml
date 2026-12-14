@@ -1,0 +1,69 @@
+# Poem-wide definitions and decisions. Individual records live in stanzas/NN/.
+poem: yesenin-grubym-daetsya-radost
+schema: 0.1
+
+states:
+  carried: same thing, same place
+  moved: same job, different spot
+  changed: a substitute doing similar work
+  lost: nothing took its place
+
+threads:
+  - id: pity
+    name: Pity
+    note: печаль, жаль, жалко. Denied in stanza 1, admitted in stanza 2.
+  - id: joy
+    name: Joy
+    note: радость in stanza 1, счастливый in stanza 5. Different words in Russian, linked in sense only.
+  - id: high
+    name: High word
+    note: A lofty phrase that is about to be undercut.
+  - id: low
+    name: Low landing, drink
+    note: The low word the high one lands on. Almost always drink.
+  - id: heat
+    name: Heat and thirst
+    note: Sun, frying, dryness, with one wet word in the middle.
+  - id: soul
+    name: Body into soul
+    note: Nose, finger, digging, plugging. The soul treated as an opening in the body.
+
+# Rules that emerged while translating. Each one was learned from a rejected attempt.
+principles:
+  - id: no-cause
+    rule: Do not supply a cause. The poem never says why he hurts, and nobody in it acts.
+    learned_from: "Stanza 2: 'That led me straight' blamed the pity."
+  - id: no-new-links
+    rule: Do not create a connection between stanzas that the original does not make.
+    learned_from: "Stanza 5: 'sunny' tied the boy to the sun of stanza 4."
+  - id: no-simile
+    rule: No similes. He states things flat.
+    learned_from: "Stanza 4: 'swinging like sweating sun'."
+  - id: low-word-lands
+    rule: Even lines carry the hard rhyme, and the low word belongs there.
+    learned_from: Stanza 2, кабак.
+  - id: start-on-beat
+    rule: Lines start on a stressed syllable by default. Pickups are saved for where he uses them.
+    learned_from: Stanza 1, attempt 1.
+  - id: one-marker
+    rule: One nonstandard marker in the whole poem, as in the original, and not tied to a region.
+    learned_from: "Stanza 6: 'that there' read as caricature."
+  - id: no-padding
+    rule: Nothing added to fill a line or reach a rhyme.
+    learned_from: "Stanza 5: 'to the bone', 'goes on'."
+
+# Things the English does that the Russian does not. Recorded so they are not mistaken for fidelity.
+additions:
+  - what: A long "o" runs through home, hole, nose, whole and soul.
+    where: [2, 5, 6]
+    note: It ties the tavern to the soul by sound. Accepted knowingly when "drinking hole" was chosen.
+  - what: "'Whole' sounds like 'hole', so the rhyme hints that the soul is an opening."
+    where: [6]
+    note: Yesenin gets there through logic, the same finger and the same force.
+  - what: "'Shirt' and 'shot' alliterate."
+    where: [3]
+  - what: "'Hazy' also suggests heat haze."
+    where: [4]
+
+open:
+  - '@s6-open'

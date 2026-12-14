@@ -15,11 +15,17 @@ poems/
     gloss.en.txt                word-for-word crib
     translation.en.txt          clean translation
     translation.marked.en.md    translation with beats and threads
-    path.yaml                   features, choices, attempts, reasons
-    reading.md                  the interpretation behind the translation
-    essay.yaml                  edited prose, selected passages and references
-    annotations.yaml            rhyme and echo spans, gloss threads and comparison notes
-    screenplay.yaml             shot order, line ranges, cues, commentary and appendix
+    reading.md                  interpretation of the whole poem
+    edition.md                  introduction, cross-stanza notes and appendix
+    translation.yaml            threads, principles, additions and open questions
+    stanzas/
+      01/ … 07/
+        stanza.md               reading, commentary and translation rationale
+        data.yaml               alignments, sound, features, choices and drafts
+    presentation/
+      screenplay.yaml           camera, sequence, highlights and navigation
+      essay.yaml                earlier edition, media and chapter metadata
+    path.yaml                   generated export of drafts and decisions
 ```
 
 GitHub Pages serves HTML, CSS, JavaScript and local fonts from `docs/` on main. The poem with `homepage: true` builds to `docs/index.html`. The seven-stanza screenplay and appendix are specific to this poem.
@@ -33,13 +39,21 @@ The marked files use two marks and nothing else.
 | `**…**` | a syllable that carries a beat | `**Гру**бым` |
 | `[…]{thread}` | a span that belongs to a meaning thread | `[**ра**дость]{joy}` |
 
-Thread ids are defined at the top of each poem's `path.yaml`.
+Thread IDs are defined in `translation.yaml`.
 
-## The path
+## Editing one stanza
 
-`path.yaml` holds three things for each stanza.
+Start with [stanza 2](poems/yesenin-grubym-daetsya-radost/stanzas/02/stanza.md) and its [structured record](poems/yesenin-grubym-daetsya-radost/stanzas/02/data.yaml). The table at the top is generated from the marked verse and gloss. The text between the table markers is replaced only when you request a refresh.
 
-**Features** are named, specific things the original does: a rhyme pair, an echo, an idiom, a shift of register, a beat pattern. Each feature has a short plain-English `name`, records its English counterpart, and carries one of four states.
+A heading ending in `{#s2-reading-reversal}` gives the following prose an ID. The screenplay requests that note with `copy: ['@s2-reading-reversal']`. The next heading ends the block. Working notes under headings without IDs stay out of the reader. Use a single line per paragraph unless you intend a line break.
+
+In `data.yaml`, each line has a pronunciation, links to features in the literal text, and optional thread observations and alignments. In stanza 2, `s2.l4.led` selects *привела* and “has-led”. The corresponding English verse appears on the previous line, so the same shot also selects `s2.l3.has-led-me`. Pair endpoints and explicit anchors use local line numbers. Feature evidence uses whole-poem line numbers so it can cross stanza boundaries.
+
+### Translation history
+
+The Markdown blocks for a feature (`s2-hinge`), draft (`s2-d1`) or choice (`s2-c1`) share the corresponding YAML record's ID. Historical reasons and later commentary can differ. Keep both.
+
+**Features** describe devices such as rhyme, echoes, idioms, shifts of register and beat patterns. Each feature has a short plain-English `name`, records its English counterpart, and carries one of four states.
 
 | State | Meaning |
 |---|---|
@@ -48,19 +62,19 @@ Thread ids are defined at the top of each poem's `path.yaml`.
 | changed | a substitute doing similar work |
 | lost | nothing took its place |
 
-**Choices** are word-level forks: the options weighed, the one picked, and why.
+**Choices** record the options considered for a word, the choice and the reason.
 
-**Attempts** are whole-stanza versions in the order they were written, each kept, superseded or rejected.
+**Drafts** preserve complete versions in order. Each is kept, superseded or rejected.
 
 Every verdict cites the features it `serves` or `breaks`. That link is what lets the site answer "what did this word in the Russian force in the English?"
 
-The file also keeps a list of `additions`: things the English does that the Russian does not. They are recorded so they are not mistaken for fidelity.
+`translation.yaml` separately records what English introduces under `additions`.
 
-## Reading and editing
+## Presenting the reading
 
-Edit `screenplay.yaml` for the seven acts. The builder uses `tools/screenplay.py` and `tools/page.html` to generate the two continuous readings, 63 guided positions and the appendix. The poem and draft texts come from the poem files. The pronunciation, artwork, performance reference, thread observations, gloss links and some draft comparisons still come from `essay.yaml`. Pronunciations are provisional.
+Edit `presentation/screenplay.yaml` for the seven acts. The builder uses `tools/screenplay.py` and `tools/page.html` to generate two continuous readings, 62 guided positions and the appendix. The earlier scenes in `presentation/essay.yaml` are retained for reference. Its artwork, performance reference, chapter metadata and assessment still feed the reader. Pronunciations are provisional.
 
-Each shot has an ID such as `v04-3`, a move and a desktop `view`. Optional `laptop` and `phone` values change the framing. Line ranges count from one across the poem. Commas separate distant passages. The `through` field records the last completed English line. An `earlier` entry such as `5.4.1-3` selects the first three lines of the fourth English draft of stanza 5. The `redirects` map preserves links to merged shots. Each `focus` entry matches literal phrases in the Russian, gloss and verse. The builder checks these against the text.
+Each shot has an ID such as `v04-3`, a move and a desktop `view`. Optional `laptop` and `phone` values change the framing. Line ranges count from one across the poem. Commas separate distant passages. The `through` field records the last completed English line. An `earlier` entry such as `5.4.1-3` selects the first three lines of the fourth English draft of stanza 5. The `redirects` map preserves links to merged shots. Each `focus` entry selects a named alignment. The builder checks the quoted phrases against the Russian, gloss and verse.
 
 In `docs/camera.js` the moves P, I, Z, H, C and B pan, move closer, widen, hold, compare and change columns. The reading uses native scrolling and adds travel for content taller than the viewport. Very short windows, reduced motion and unavailable animation libraries use the continuous article.
 
@@ -76,7 +90,9 @@ node --test tools/camera.test.cjs
 python3 -m http.server --directory docs 8000
 ```
 
-`check.py` checks the clean and marked verse, line counts, decisions and feature references. `build.py` generates the HTML and a standalone data export in `docs/data/<slug>.js`. Both scripts require Python 3.10+ and PyYAML. Rebuild after changing reader scripts or styles so the HTML references the new asset versions. Keep both generated files under version control.
+When the verse, beat marks or gloss change, run `python3 tools/build.py poems/yesenin-grubym-daetsya-radost --refresh-excerpts` before the checks above. This refreshes the Markdown tables and runs a full build.
+
+`tools/edition.py` assembles the Markdown blocks and structured records. `check.py` checks the texts, editorial references, decisions and annotations. `build.py` validates the sources and writes the static HTML, `docs/data/<slug>.js` and the public `poems/<slug>/path.yaml` export linked from the colophon. Keep all three generated files under version control. The build reads none of them. Both scripts require Python 3.10+ and PyYAML. Rebuild after changing reader scripts or styles so the HTML references the new asset versions.
 
 Open [the local site](http://localhost:8000/) with and without JavaScript. With Playwright and Chromium available, run `node tools/reader.browser.cjs` from another terminal. It checks forward and reverse scrolling, mobile glosses, lenses, appendix links, history and fallback layouts. It accepts an optional site URL.
 

@@ -10,7 +10,8 @@ try:
 except ImportError:
     sys.exit("PyYAML is required to check a poem.")
 
-import build
+import edition
+import verse
 
 
 def declared_beats(description):
@@ -29,7 +30,7 @@ def check_marked(lines, clean, label, beats, threads, errors):
     for number, (marked, original) in enumerate(zip(lines, clean), 1):
         where = f"{label}.{number}"
         try:
-            chars = build.parse_marked(marked)
+            chars = verse.parse_marked(marked)
         except ValueError as error:
             errors.append(f"{where}: {error}")
             continue
@@ -43,38 +44,34 @@ def check_marked(lines, clean, label, beats, threads, errors):
             print(f"note: {where} has {count} {unit}: {original}")
 
 
-def check_texts(files, meta, stanzas, threads, errors):
-    text_keys = ("original", "translation", "gloss", "original_marked", "translation_marked")
-    texts = {key: build.stanzas_of(files[key]) for key in text_keys}
+def check_texts(source, threads, errors):
+    form = source.meta.get("form") or {}
+    for side, key in (("ru", "original"), ("en", "translation")):
+        beats = declared_beats(form.get(side) or "")
+        for i, clean in enumerate(source.texts[key]):
+            marked = source.texts[key + "_marked"][i]
+            check_marked(marked, clean, f"{side} {i + 1}", beats, threads, errors)
 
-    # A clean text may include the date as a separate block after the last stanza.
-    for key in ("original", "translation"):
-        blocks = texts[key]
-        if (meta.get("dated") is not None and len(blocks) == len(stanzas) + 1
-                and blocks[-1] == [str(meta["dated"])]):
-            blocks.pop()
 
-    if any(len(blocks) != len(stanzas) for blocks in texts.values()):
-        counts = ", ".join(f"{key}={len(blocks)}" for key, blocks in texts.items())
-        errors.append(f"expected {len(stanzas)} stanzas, got {counts}")
-        return
-
-    form = meta.get("form") or {}
-    for index, stanza in enumerate(stanzas):
-        number = index + 1
-        expected = len(stanza["ru"].strip().splitlines())
-        for key, blocks in texts.items():
-            lines = blocks[index]
-            if len(lines) != expected or any(not line.strip() for line in lines):
-                errors.append(f"{files[key].name} stanza {number}: expected {expected} nonempty lines")
-
-        for side, key, field in (("ru", "original", "ru"), ("en", "translation", "final")):
-            clean = texts[key][index]
-            if clean != stanza[field].strip().splitlines():
-                errors.append(f"stanza {number}: {field} differs from {files[key].name}")
-            marked = texts[key + "_marked"][index]
-            beats = declared_beats(form.get(side) or "")
-            check_marked(marked, clean, f"{side} {number}", beats, threads, errors)
+def check_notes(source, stanza, errors):
+    n = stanza["n"]
+    local = {f["id"] for f in stanza["features"]}
+    if source.essay["passages"][n - 1]["rhyme"] not in local:
+        errors.append(f"stanza {n}: unknown sound feature")
+    for j, links in enumerate(source.essay["gloss_links"][n - 1]):
+        line = 4 * (n - 1) + j + 1
+        gloss = source.texts["gloss"][n - 1][j]
+        try:
+            list(verse.gloss_runs(gloss, links, local))
+        except ValueError as error:
+            errors.append(f"line {line}: {error}")
+        for phrase in source.notes["gloss"].get(line, []):
+            if gloss.count(phrase) != 1:
+                errors.append(f"line {line}: missing or ambiguous gloss {phrase!r}")
+        for lang, side in (("ru", "original"), ("en", "translation")):
+            word = source.notes["sound"][lang].get(line)
+            if word is not None and source.texts[side][n - 1][j].count(word) != 1:
+                errors.append(f"line {line}: missing or ambiguous rhyme {word!r}")
 
 
 def check_anchors(feature, stanza, errors):
@@ -91,7 +88,7 @@ def check_anchors(feature, stanza, errors):
         lines = stanza["ru" if side == "ru" else "final"].strip().splitlines()
         try:
             # Fully consume the same span resolver used for the published text.
-            list(build.explicit_anchors(entries, lines))
+            list(verse.explicit_anchors(entries, lines))
         except ValueError as error:
             errors.append(f"{feature['id']} ({side}): {error}")
 
@@ -126,20 +123,19 @@ def check_record(stanza, features, errors):
 
 
 def check(folder):
-    meta = yaml.safe_load((folder / "poem.yaml").read_text(encoding="utf-8"))
-    files = {key: folder / name for key, name in meta["files"].items()}
-    errors = [f"missing file {path.name}" for path in files.values() if not path.is_file()]
-    if errors:
-        return errors
+    return validate(edition.load(folder))
 
-    ledger = yaml.safe_load(files["path"].read_text(encoding="utf-8"))
+
+def validate(source):
+    ledger = source.ledger
+    errors = []
     stanzas = ledger["stanzas"]
     if not stanzas:
         return ["the translation record has no stanzas"]
     threads = {thread["id"] for thread in ledger["threads"]}
     if len(threads) != len(ledger["threads"]):
         errors.append("duplicate thread ID")
-    check_texts(files, meta, stanzas, threads, errors)
+    check_texts(source, threads, errors)
 
     # Choices may refer to a feature in a later stanza, so collect all IDs first.
     features = {}
@@ -156,9 +152,19 @@ def check(folder):
             if "thread" in feature and feature["thread"] not in threads:
                 errors.append(f"bad thread on {name}")
             check_anchors(feature, stanza, errors)
+            lines = source.book["evidence"][name]["lines"]
+            if not isinstance(lines, str):
+                errors.append(f"{name}: quote evidence lines as a string")
+                continue
+            for span in lines.split(","):
+                bounds = span.split("-")
+                if (len(bounds) > 2 or not all(b.isdecimal() for b in bounds)
+                        or not 1 <= int(bounds[0]) <= int(bounds[-1]) <= 4 * len(stanzas)):
+                    errors.append(f"{name}: invalid evidence lines {lines}")
 
     for stanza in stanzas:
         check_record(stanza, features, errors)
+        check_notes(source, stanza, errors)
     for addition in ledger["additions"]:
         for number in addition.get("where", []):
             if number not in range(1, len(stanzas) + 1):

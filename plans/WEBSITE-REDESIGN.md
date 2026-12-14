@@ -89,7 +89,7 @@ Use the existing threads to explain how the poem develops. Let readers follow a 
 
 ### Sound and meaning meet in the same passage
 
-Keep the last line of stanza one and the first line of stanza two together when changing the emphasis. A reader should be able to see *не жаль* turn into *Жаль* without scrolling. [Poemage](../research/design/layered-scrolling/papers/poemage.pdf) · [Opening stanza](../poems/yesenin-grubym-daetsya-radost/path.yaml#L65)
+Keep the last line of stanza one and the first line of stanza two together when changing the emphasis. A reader should be able to see *не жаль* turn into *Жаль* without scrolling. [Poemage](../research/design/layered-scrolling/papers/poemage.pdf) · [Opening stanza](../poems/yesenin-grubym-daetsya-radost/stanzas/01/stanza.md)
 
 | What changes | Why | Expected impact |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ Keep the last line of stanza one and the first line of stanza two together when 
 | **Sound.** Mark beat syllables and the selected rhyme pair. Give the stressed Russian words a pronunciation cue and English sense in the note. Keep the underlying verse copyable. | A stress mark alone tells a newcomer little about what to listen for. | Readers can connect *pechál’* and *zhál’* to sorrow and pity. The editor needs to check pronunciation cues and explain departures from the three-beat pattern. |
 | **Meaning.** Start with Pity. Offer the other five threads by name, one at a time. Link each occurrence to the next, including those outside the excerpts. Pair color with a label or underline. | Six simultaneous colors make it hard to see one idea develop. | Readers can follow pity from denial to self-pity to the dogs. Seeing another thread takes a deliberate switch. Plain clears all marks. |
 
-**Check.** Switch from Sound to Meaning at *жаль*, then back to Plain. The reader should be able to point to the word that changes the speaker’s claim, even without color. [Marked Russian](../poems/yesenin-grubym-daetsya-radost/original.marked.ru.md) · [Thread definitions](../poems/yesenin-grubym-daetsya-radost/path.yaml#L18)
+**Check.** Switch from Sound to Meaning at *жаль*, then back to Plain. The reader should be able to point to the word that changes the speaker’s claim, even without color. [Marked Russian](../poems/yesenin-grubym-daetsya-radost/original.marked.ru.md) · [Thread definitions](../poems/yesenin-grubym-daetsya-radost/translation.yaml#L11)
 
 ### Hearing the poem
 
@@ -109,7 +109,7 @@ The English comparisons can appear in the essay immediately. A recording is a la
 | **The English read aloud.** Read the finished translation through at speaking pace and note where the voice departs from the marked beats. | Scansion leaves room for disagreement. “And picking his nose” has only two marked English beats. | The editor can describe how that line lands in performance and flag any stress markings worth revisiting. |
 | **Russian audio.** Offer a native speaker’s reading with play, pause and replay. Try synchronized line highlighting only if listeners have trouble following the recording. | A reader who cannot sound out Cyrillic can still hear the repeated word, the pause and the change of tone. | Readers can replay the turn across the stanza break. A recording needs a speaker and editing time. Line tracking adds timing work whenever the performance changes. |
 
-**Check.** Ask a listener to locate the return of *жаль* without watching a moving highlight. Compare the spoken English stress in stanza five with the [marked translation](../poems/yesenin-grubym-daetsya-radost/translation.marked.en.md) and [notes on the weak opening beat](../poems/yesenin-grubym-daetsya-radost/path.yaml#L716).
+**Check.** Ask a listener to locate the return of *жаль* without watching a moving highlight. Compare the spoken English stress in stanza five with the [marked translation](../poems/yesenin-grubym-daetsya-radost/translation.marked.en.md) and [notes on the weak opening beat](../poems/yesenin-grubym-daetsya-radost/stanzas/05/data.yaml#L166).
 
 ## 3. The English translation
 
@@ -161,18 +161,18 @@ Here an earlier draft earns its place. **“Runny” and “sunny”** rhyme bea
 
 ### An ending with a point of view
 
-The detailed record follows the examples. It tracks 63 features of the Russian and four additions in English. [English additions](../poems/yesenin-grubym-daetsya-radost/path.yaml#L1149) · [Feature counts and examples](../research/design/layered-scrolling/README.md#how-to-tell-whether-a-design-helps)
+The detailed record follows the examples. It tracks 63 features of the Russian and four additions in English. [English additions](../poems/yesenin-grubym-daetsya-radost/translation.yaml#L56) · [Feature counts and examples](../research/design/layered-scrolling/README.md#how-to-tell-whether-a-design-helps)
 
 | What changes | Why | Expected impact |
 | --- | --- | --- |
 | **Editorial assessment.** Replace the opening filters of What survived with a short argument under What works and what doesn’t. Give a success, a loss and an English invention equal attention, quoting the relevant lines. | The count of preserved features cannot say how much the opening rhyme mattered. | Readers who open no notes still encounter the translator’s hardest tradeoffs and can form their own judgment. |
 | **Detailed ledger.** Follow the argument with the existing filters and a separate list of English additions. Show the Russian evidence, the English result and the reason for each verdict. Derive totals from the poem record. | A word match and a poetic effect answer different questions. The equivalents “dry” and “nose” lose the rhyme of *сух* and *носу*. | A reader can inspect 38 carried, 2 moved, 15 changed and 8 lost features, plus 4 additions. Keeping the additions separate prevents double counting. |
 
-**Check.** Read the conclusion with every note closed. Then filter for losses and find the stanza five rhyme even though both English words have matches. [Rhyme entry](../poems/yesenin-grubym-daetsya-radost/path.yaml#L723)
+**Check.** Read the conclusion with every note closed. Then filter for losses and find the stanza five rhyme even though both English words have matches. [Rhyme entry](../poems/yesenin-grubym-daetsya-radost/stanzas/05/data.yaml#L174)
 
 ### A way to follow words between languages
 
-Why do a man’s pants become “the shirt off his back”? That pairing gives an English-speaking reader a reason to ask what someone would actually say in a bar. [Ugarit alignment study](../research/design/layered-scrolling/papers/ugarit.pdf) · [The choice in stanza three](../poems/yesenin-grubym-daetsya-radost/path.yaml#L428)
+Why do a man’s pants become “the shirt off his back”? That pairing gives an English-speaking reader a reason to ask what someone would actually say in a bar. [Ugarit alignment study](../research/design/layered-scrolling/papers/ugarit.pdf) · [The choice in stanza three](../poems/yesenin-grubym-daetsya-radost/stanzas/03/data.yaml#L173)
 
 | What changes | Why | Expected impact |
 | --- | --- | --- |
@@ -189,7 +189,7 @@ Describe the limits of the work alongside the method. The collaborators scanned 
 
 ### Drafts as evidence
 
-Open the comparison with a question the reader can answer by ear. Why did we give up “runny” and “sunny” for “drippy” and “happy”? [Stanza five drafts](../poems/yesenin-grubym-daetsya-radost/path.yaml#L633) · [Translatory and other literary precedents](../research/design/layered-scrolling/sources.md#literary-and-editorial-precedents) · [Visualizing Mouvance](../research/design/layered-scrolling/papers/visualizing-mouvance.pdf)
+Open the comparison with a question the reader can answer by ear. Why did we give up “runny” and “sunny” for “drippy” and “happy”? [Stanza five drafts](../poems/yesenin-grubym-daetsya-radost/stanzas/05/data.yaml#L215) · [Translatory and other literary precedents](../research/design/layered-scrolling/sources.md#literary-and-editorial-precedents) · [Visualizing Mouvance](../research/design/layered-scrolling/papers/visualizing-mouvance.pdf)
 
 | What changes | Why | Expected impact |
 | --- | --- | --- |
@@ -197,7 +197,7 @@ Open the comparison with a question the reader can answer by ear. Why did we giv
 | **The complete record.** Add “See all five attempts” for this stanza and equivalent links for the others. Reuse the chronological drafts, word options, reasons and links to the features each choice served or broke. | Selecting illustrative examples gives the editor considerable influence over the reader’s judgment. | Readers can challenge the selection against all 28 drafts and 22 choices. Generating examples from the record keeps quotations and verdicts in sync. |
 | **How we translated it.** Put an optional method note after the finished poem. Explain the collaborators’ roles, how they tested each stanza, why they reopened earlier decisions and which judgments still need an outside ear. | A list of rejected drafts alone leaves the criteria unclear. | Readers can understand how a rule emerged from a particular failure, such as repeating “straight” in stanza two. |
 
-**Check.** From the boy’s stanza, find the rejected rhyme, explain what it added, open the full history and return to the same comparison. [Method and attribution](../sources.md#the-english-translation) · [Stanza two](../poems/yesenin-grubym-daetsya-radost/path.yaml#L215)
+**Check.** From the boy’s stanza, find the rejected rhyme, explain what it added, open the full history and return to the same comparison. [Method and attribution](../sources.md#the-english-translation) · [Stanza two](../poems/yesenin-grubym-daetsya-radost/stanzas/02/stanza.md)
 
 ## A durable reading experience
 

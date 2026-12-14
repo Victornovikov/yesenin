@@ -1,0 +1,523 @@
+# Camera and reading order. Each @key refers to a Markdown block.
+# View presets use inclusive poem line numbers. A comma folds the gap between extracts.
+# Focus references alignments in stanzas/NN/data.yaml. Through is the last completed English line.
+opening:
+  project: ['@project-1', '@project-2']
+  introduction: ['@introduction-1', '@introduction-2', '@introduction-3', '@introduction-4']
+  quotation: '@lezhnev'
+  critic: A. Lezhnev
+  publication: Press and Revolution · 1925
+  source: https://rvb.ru/20vek/esenin/pss7/vol4/notes/334.html
+
+gloss_note: '@hyphens'
+
+acts: [First reading, The Russian poem, How the lines work, The English takes shape, Full comparison,
+  The English poem, Drafts and sources]
+
+redirects:
+  v03-2: v03-1
+  v04-2: v04-3
+  v04-4: v04-3
+  v05-2: v05-1
+  v08-3: v08-4
+  v12-2: v12-1
+  v14-2: v14-1
+  v14-4: v14-3
+  v15-2: v15-1
+  v16-2: v16-1
+  v22-2: v22-1
+  v23-1: combined
+  v23-2: combined
+  v23-3: combined
+  v23-4: combined
+  v24-1: english
+
+scenes:
+  - title: The opening claim
+    act: 2
+    shots:
+      - id: v03-1
+        move: I
+        view: page 01-04
+        focus: [s1.l1.rough, s1.l2.tender, s1.l1.joy, s1.l2.sorrow]
+        copy: ['@s1-reading-temperament']
+      - id: v03-3
+        move: H
+        view: page 01-04
+        focus: [s1.l1.given, s1.l2.given]
+        copy: ['@s1-reading-given']
+      - id: v03-4
+        move: H
+        view: page 01-04
+        focus: [s1.l1.rough, s1.l2.tender, s1.l3.me, s1.l4.me]
+        copy: ['@s1-reading-dative']
+      - id: v03-5
+        view: close 03-04
+        move: I
+        focus: [s1.l3.nothing, s1.l4.nobody]
+        copy: ['@s1-reading-nothing']
+  - title: The reversal
+    act: 2
+    shots:
+      - id: v04-1
+        move: C
+        view: page 01-04
+        sound: '1'
+        focus: [s1.l2.sorrow-gloss, s1.l4.pity-gloss]
+        copy: ['@s1-reading-sorrow-sound', '@s1-reading-sorrow']
+      - id: v04-3
+        move: P
+        view: page 03-06
+        threads: pity:4-6
+        phone: page 04-06
+        copy: ['@s2-reading-reversal']
+      - id: v04-5
+        move: I
+        view: close 05-06
+        focus: [s2.l1.little, s2.l2.homeless]
+        aside: '@s2-reading-homeless-context'
+        copy: ['@s2-reading-homeless']
+  - title: The road to the tavern
+    act: 2
+    shots:
+      - id: v05-1
+        move: P
+        view: page 05-08
+        focus: [s2.l3.road, s2.l4.me, s2.l4.led, s2.l3.has-led-me]
+        copy: ['@s2-reading-road']
+      - id: v05-3
+        move: H
+        view: page 05-08
+        sound: '2'
+        copy: ['@s2-reading-dogs-sound', '@s2-reading-dogs']
+  - title: Belonging
+    act: 2
+    shots:
+      - id: v06-1
+        move: P
+        view: page 08-10
+        focus: [s3.l1.cursing, s3.l1.devils]
+        copy: ['@s3-reading-address']
+      - id: v06-2
+        move: I
+        view: page 09-12
+        focus: [s3.l2.or, s3.l2.i, s3.l2.country]
+        copy: ['@s3-reading-retort']
+      - id: v06-5
+        move: H
+        view: page 09-12
+        focus: [s3.l2.or-i, s3.l3.each]
+        variant: s3-manuscript
+        copy: ['@s3-reading-manuscript']
+      - id: v06-3
+        move: H
+        view: close 10-12
+        phone: page 10-12
+        sound: '3'
+        threads: high low
+        copy: ['@s3-reading-country-sound', '@s3-reading-country']
+      - id: v06-4
+        move: P
+        view: page 11-14
+        focus: [s4.l1.look]
+        copy: ['@s3-reading-silence']
+  - title: Longing and heat
+    act: 2
+    shots:
+      - id: v07-1
+        move: P
+        view: page 13-16
+        focus: [s4.l1.hazy, s4.l2.heat, s4.l3.soaked]
+        copy: ['@s4-reading-heat']
+      - id: v07-2
+        move: I
+        view: word 14
+        focus: [s4.l2.longing]
+        copy: ['@s4-reading-toska-sound', '@s4-reading-toska']
+      - id: v07-3
+        move: Z
+        view: page 13-16
+        phone: page 14-16
+        focus: [s4.l3.rolls, s4.l4.the-street]
+        copy: ['@s4-reading-street']
+  - title: The child
+    act: 2
+    shots:
+      - id: v08-1
+        move: P
+        view: page 15-19
+        focus: [s4.l4.street, s5.l1.street, s5.l1.boy, s5.l3.boy]
+        copy: ['@s5-reading-street']
+      - id: v08-2
+        move: H
+        view: page 17-20
+        sound: 5a
+        focus: [s5.l1.drippy, s5.l3.happy-en]
+        copy: ['@s5-reading-boy-sound', '@s5-reading-boy']
+      - id: v08-4
+        move: C
+        view: pair 01,17-20
+        threads: joy
+        copy: ['@s5-reading-happiness']
+  - title: The warning
+    act: 2
+    shots:
+      - id: v09-1
+        move: P
+        view: page 19-22
+        threads: soul:20-21
+        copy: ['@s6-reading-picking']
+      - id: v09-2
+        move: I
+        view: close 21-22
+        focus: [s6.l1.dear]
+        copy: ['@s6-reading-dear']
+      - id: v09-3
+        move: P
+        view: page 21-24
+        focus: [s6.l3.dialect]
+        copy: ['@s6-reading-dialect-sound', '@s6-reading-dialect']
+      - id: v09-4
+        move: H
+        view: page 21-24
+        focus: [s6.l1.pick, s6.l2.finger, s6.l3.this-force]
+        copy: ['@s6-reading-warning']
+      - id: v09-5
+        move: I
+        view: close 23-24
+        focus: [s6.l4.own]
+        copy: ['@s6-reading-soul']
+  - title: The speaker
+    act: 2
+    shots:
+      - id: v10-1
+        move: P
+        view: page 24-27
+        focus: [s7.l1.already-gone, s7.l1.timid]
+        copy: ['@s7-reading-exhaustion']
+      - id: v10-2
+        move: I
+        view: close 25-27
+        phone: page 25-27
+        threads: high low
+        copy: ['@s7-reading-bottles']
+      - id: v10-3
+        move: P
+        view: page 25-28
+        sound: '7'
+        threads: low:27 soul
+        copy: ['@s7-reading-rhyme-sound', '@s7-reading-rhyme']
+  - title: The finger and the corks
+    act: 2
+    shots:
+      - id: v11-1
+        move: Z
+        view: pair 21,24,27-28
+        threads: soul:21,24,28 low:27
+        copy: ['@s7-reading-corks']
+      - id: v11-2
+        move: C
+        view: pair 24-25,28
+        focus: [s6.l4.own, s7.l1.already, s7.l4.mine]
+        copy: ['@s7-reading-pronouns']
+      - id: v11-3
+        move: C
+        view: pair 04,27-28
+        threads: pity soul
+        copy: ['@s7-reading-ending']
+  - title: Three beats
+    act: 3
+    shots:
+      - id: v12-1
+        move: I
+        view: page 01-04
+        beats: 1-4
+        pron: 1-4
+        copy: ['@s1-reading-beat']
+      - id: v12-3
+        move: P
+        view: page 09-12
+        beats: 9-12
+        pron: 9-12
+        copy: ['@s3-reading-rhythm']
+      - id: v12-4
+        move: P
+        view: page 17-20
+        beats: 16-20
+        pron: 16-20
+        focus: [s5.l1.pickup]
+        copy: ['@s5-reading-rhythm']
+      - id: v12-5
+        move: P
+        view: page 25-28
+        beats: 25-28
+        pron: 25-28
+        copy: ['@s7-reading-rhythm']
+  - title: Rhyme and echo
+    act: 3
+    shots:
+      - id: v13-1
+        move: Z
+        view: page 01-04
+        sound: '1'
+        copy: ['@s1-reading-pattern']
+      - id: v13-2
+        move: I
+        view: page 13-16
+        pron: 13-16
+        sound: 4a 4b
+        focus: [s4.l1.blurry, s4.l1.windows, s4.l2.heat-gloss, s4.l3.soaked-gloss, s4.l4.me]
+        copy: ['@s4-reading-echoes-sound', '@s4-reading-echoes']
+      - id: v13-3
+        move: P
+        view: page 17-20
+        pron: 17-20
+        sound: 5b 5a
+        copy: ['@s5-reading-rhyme-sound', '@s5-reading-rhyme']
+  - title: Changes of register
+    act: 3
+    shots:
+      - id: v14-1
+        move: C
+        view: pair 07-08,10,12,26-28
+        threads: high low
+        sound: 3 7
+        copy: ['@reading-register']
+      - id: v14-3
+        move: Z
+        view: page 02-06
+        threads: pity
+        sound: '1'
+        copy: ['@reading-priorities']
+  - title: The first English lines
+    act: 4
+    shots:
+      - id: v15-1
+        move: B
+        view: band 01-02
+        through: 2
+        beats: 1-2
+        focus: [s1.l1.joy, s1.l2.sorrow]
+        earlier: [1.1.1-2]
+        copy: ['@s1-reading-first-beat']
+      - id: v15-3
+        move: H
+        view: band 01-02
+        through: 2
+        beats: 1-2
+        focus: [s1.l1.given, s1.l2.given]
+        earlier: [1.3.1]
+        copy: ['@s1-reading-is-given']
+      - id: v15-4
+        move: C
+        view: band 01-04
+        through: 4
+        sound: '1'
+        options: s1-pity-options
+        copy: ['@s1-reading-sorry-for']
+  - title: Repeating “sorry for”
+    act: 4
+    shots:
+      - id: v16-1
+        move: P
+        view: band 03-06
+        through: 6
+        threads: pity:4-6
+        focus: [s1.l4.denial, s2.l1.self-pity, s2.l2.dogs-pity]
+        phone: page 04-06
+        copy: ['@s2-reading-repeat-sorry']
+      - id: v16-3
+        move: P
+        view: band 05-08
+        through: 8
+        sound: '2'
+        earlier: [2.1.2-4]
+        copy: ['@s2-reading-no-home']
+      - id: v16-4
+        through: 8
+        move: I
+        view: band 07-08
+        focus: [s2.l3.straight, s2.l4.into]
+        earlier: [2.5.3-4]
+        copy: ['@s2-reading-straight']
+  - title: Translating the tavern
+    act: 4
+    shots:
+      - id: v17-1
+        move: P
+        view: band 09-12
+        through: 9
+        focus: [s3.l1.you, s3.l1.devils]
+        earlier: [3.1.1]
+        copy: ['@s3-reading-devils']
+      - id: v17-2
+        move: H
+        view: band 09-12
+        phone: page 09-12
+        through: 10
+        focus: [s3.l2.or]
+        earlier: [3.2.2]
+        copy: ['@s3-reading-or']
+      - id: v17-3
+        move: H
+        view: band 09-12
+        phone: page 09-12
+        through: 12
+        sound: '3'
+        focus: [s3.l4.pants, s3.l4.glass]
+        earlier: [3.2.4]
+        copy: ['@s3-reading-shirt']
+  - title: Translating the street
+    act: 4
+    shots:
+      - id: v18-1
+        move: P
+        view: band 13-16
+        through: 13
+        focus: [s4.l1.hazy]
+        copy: ['@s4-reading-hazy']
+      - id: v18-2
+        move: H
+        view: band 13-16
+        phone: page 13-16
+        through: 14
+        focus: [s4.l2.longing, s4.l2.heart, s4.l2.heat]
+        beats: '14'
+        earlier: [4.1.2]
+        copy: ['@s4-reading-longing']
+      - id: v18-3
+        move: H
+        view: band 13-16
+        phone: page 13-16
+        through: 16
+        sound: 4b
+        focus: [s4.l3.rolls, s4.l4.the-street]
+        copy: ['@s4-reading-rolling']
+  - title: Translating the child
+    act: 4
+    shots:
+      - id: v19-1
+        move: P
+        view: band 16-20
+        laptop: band 16-19
+        phone: page 16-19
+        through: 18
+        beats: '17'
+        focus: [s4.l4.the-street, s5.l1.the-street]
+        copy: ['@s5-reading-in-the']
+      - id: v19-2
+        move: H
+        view: band 17-19
+        through: 19
+        sound: 5a
+        focus: [s5.l1.snotty, s5.l3.happy]
+        earlier: [5.4.1-3]
+        copy: ['@s5-reading-drippy']
+      - id: v19-3
+        move: P
+        view: band 17-20
+        phone: page 17-20
+        through: 20
+        beats: '20'
+        copy: ['@s5-reading-short-line']
+  - title: Translating the warning
+    act: 4
+    shots:
+      - id: v20-1
+        move: P
+        view: band 20-24
+        laptop: band 20-22
+        phone: page 20-22
+        through: 21
+        focus: [s5.l4.picking, s6.l1.repeat, s6.l1.dear]
+        copy: ['@s6-reading-pick-away']
+      - id: v20-2
+        move: I
+        view: band 21-22
+        phone: close 21-22
+        through: 22
+        beats: '22'
+        pron: '22'
+        copy: ['@s6-reading-stresses']
+      - id: v20-3
+        move: P
+        view: band 21-24
+        phone: page 21-24
+        through: 24
+        sound: '6'
+        focus: [s6.l3.dialect, s6.l3.force, s6.l4.own]
+        earlier: [6.2.3-4]
+        copy: ['@s6-reading-speech']
+  - title: The last four lines
+    act: 4
+    shots:
+      - id: v21-1
+        move: P
+        view: band 24-28
+        laptop: band 25-28
+        phone: page 25-28
+        through: 25
+        focus: [s7.l1.gone, s7.l1.already-gloss]
+        earlier: [7.1.1]
+        copy: ['@s7-reading-gone']
+      - id: v21-2
+        move: H
+        view: band 24-28
+        laptop: band 25-28
+        phone: page 25-28
+        through: 27
+        focus: [s7.l2.host, s7.l3.corks]
+        copy: ['@s7-reading-multitude']
+      - id: v21-3
+        move: H
+        view: band 24-28
+        laptop: band 25-28
+        phone: page 25-28
+        through: 28
+        sound: '7'
+        focus: [s7.l4.plug, s7.l4.mine]
+        earlier: [7.4.4]
+        copy: ['@s7-reading-plug']
+  - title: A new echo in English
+    act: 4
+    shots:
+      - id: v22-1
+        move: Z
+        view: solo 06,08,20,22,24
+        through: 28
+        focus: [s2.l2.home, s2.l4.hole, s5.l4.nose, s6.l2.whole, s6.l4.soul]
+        english_only: true
+        copy: ['@reading-new-echo']
+
+appendix:
+  - title: Translation and sources
+    blocks: ['@appendix-1-1']
+  - title: What the English keeps and loses
+    blocks: ['@appendix-2-1', '@appendix-2-2', '@appendix-2-3', '@appendix-2-4', '@appendix-2-5']
+    description: Hear what happened to the first rhyme and the last grand word.
+  - title: Six drafts of stanza two
+    blocks: ['@s2-study-0', '@s2-study-1', '@s2-study-2', '@s2-study-3', '@s2-study-4', '@s2-study-5',
+      '@s2-study-6', '@s2-study-7']
+    description: The reversal, the dogs and the road into the tavern.
+  - title: All 28 drafts
+    blocks: ['@appendix-4-1', '@appendix-4-2', '@s5-sunny']
+    description: Read any stanza in order or follow one line through its revisions.
+  - title: 22 word choices
+    blocks: ['@appendix-5-1', '@s1-alternatives']
+    description: Why “sorry for”? Why a shirt?
+  - title: What crossed into English
+    blocks: ['@appendix-6-1']
+    description: Look up any of the 63 things we heard or saw in the Russian.
+  - title: What English adds
+    blocks: ['@appendix-7-1', '@appendix-7-2', '@appendix-7-3', '@appendix-7-4']
+    description: A vowel runs from a home to a soul.
+  - title: How we worked
+    blocks: ['@appendix-8-1', '@appendix-8-2']
+    description: Seven rules we learned by breaking them.
+    rules: ['@rule-1', '@rule-2', '@rule-3', '@rule-4', '@rule-5', '@rule-6', '@rule-7']
+  - title: Sources and open questions
+    blocks: ['@appendix-9-1', '@appendix-9-2', '@appendix-9-3', '@appendix-9-4', '@appendix-9-5', '@appendix-9-6']
+    description: The date, the village word and a voice reading the poem.
+  - title: Colophon
+    blocks: ['@appendix-10-1']
+    description: Who made this and where to send a correction.
