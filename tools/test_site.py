@@ -1,8 +1,10 @@
 """Regression checks for the published Yesenin essay. Run from the repo root."""
 from collections import Counter
 from html.parser import HTMLParser
+from html import unescape
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -55,7 +57,9 @@ class EditionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.page = Page()
-        cls.page.feed((ROOT / "docs/index.html").read_text(encoding="utf-8"))
+        html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        cls.page.feed(html)
+        cls.edition = json.loads(re.search(r'id="edition-data">(.*?)</script>', html, re.S)[1])
         js = (ROOT / f"docs/data/{SLUG}.js").read_text(encoding="utf-8")
         data = json.loads(js.removeprefix("window.POEM = ").rstrip(";\n"))
         cls.stanzas = data["stanzas"]
@@ -106,6 +110,36 @@ class EditionTests(unittest.TestCase):
         for invalid in [{"missed": ["a"]}, {"dogs": ["missing"]}, {"dogs": ["a"], "dog": ["a"]}]:
             with self.assertRaises(ValueError):
                 list(render.gloss_runs("dogs", invalid, {"a"}))
+
+    def test_whole_poem_and_record(self):
+        for source, s in zip(self.stanzas, self.edition["stanzas"], strict=True):
+            self.assertEqual(s["features"], source["features"])
+            self.assertEqual(s["choices"], source["choices"])
+            for attempt, original in zip(s["attempts"], source["attempts"], strict=True):
+                self.assertEqual({k: attempt[k] for k in original}, original)
+            for i, row in enumerate(s["rows"]):
+                self.assertEqual(row["n"], 4 * (s["n"] - 1) + i + 1)
+                self.assertNotRegex(row["gl"], r"<(em|strong)>")
+                for key in ["ru", "gl", "en"]:
+                    plain = unescape(re.sub(r"<[^>]*>", "", row[key]))
+                    expected = (source["gloss"][i] if key == "gl"
+                                else "".join(run["t"] for run in source[key][i]))
+                    self.assertEqual(plain, expected)
+
+    def test_combined_lenses(self):
+        stanzas = self.edition["stanzas"]
+        rows = [r for s in stanzas for r in s["rows"]]
+        self.assertEqual(len(rows), 28)
+        for r in rows[3:5]:
+            for k in ["ru", "gl", "en"]:
+                self.assertIn('data-thread="pity"', r[k])
+        self.assertIn("<em><strong>жаль</strong></em>", rows[3]["ru"])
+        for i in (17, 19):
+            self.assertIn("<em>", rows[i]["ru"])
+            self.assertNotIn("<em>", rows[i]["en"])
+        self.assertEqual(rows[19]["en"].count("<strong>"), 2)
+        self.assertEqual(stanzas[1]["attempts"][5]["compare"], [["Straight to"], ["Into"]])
+        self.assertEqual(stanzas[4]["attempts"][4]["compare"], [["runny", "sunny"], ["drippy", "happy"]])
 
     def test_full_record(self):
         for name, key in (("draft", "attempts"), ("feature", "features"), ("choice", "choices")):

@@ -2,7 +2,7 @@
 
 Russian poems, starting with Yesenin, their English translations, and the path from one to the other.
 
-Each poem is a continuous essay for someone who knows no Russian. The original and a literal gloss lead into a close reading, the finished translation and an assessment of the choices behind it.
+The reader opens on the complete Russian poem paired with a literal English gloss. An optional guided reading follows the speaker, the finished translation and the choices behind it.
 
 ## Layout
 
@@ -18,6 +18,7 @@ poems/
     path.yaml                   features, choices, attempts, reasons
     reading.md                  the interpretation behind the translation
     essay.yaml                  edited prose, selected passages and references
+    annotations.yaml            rhyme and echo spans, gloss threads and comparison notes
 ```
 
 GitHub Pages serves plain HTML, CSS, JavaScript and local fonts from `docs/`. The poem with `homepage: true` builds to `docs/index.html`. A second poem with an essay builds to `docs/<slug>/index.html`. Add its link to the homepage and the list below when it is ready.
@@ -58,9 +59,9 @@ The file also keeps a list of `additions`: things the English does that the Russ
 
 The template is `tools/page.html`. The five chapters in `essay.yaml` order the scenes of the guided reading. Its HTML is trusted editorial copy. The builder takes quoted lines and drafts from the poem files. Scene fields `lines` and `english` count from one across the poem. In a comparison of `attempts`, `lines` counts within the draft. The six consecutive drafts in chapter four belong to stanza two of this poem. Another poem would need its own selection and reading sequence.
 
-The site presents the Russian with a literal gloss, then follows the speaker and the translation choices through to the finished English and the assessment. Read poem opens a clean text. Explore switches between Plain, Sound, Meaning and Compare. The pronunciation guide is provisional. Each entry in `gloss_links` matches an exact phrase in the corresponding gloss line to one or more feature IDs from that stanza.
+Choose Original, Sound, Meaning, Together, English, Drafts or Record to switch views at the current passage. Together lets readers combine beats, rhymes and threads independently. The pronunciation guide is provisional. Each entry in `gloss_links` matches an exact phrase in the corresponding gloss line to one or more feature IDs from that stanza.
 
-Link to the first draft at `#draft-1`, all six at `#six`, the translation at `#english` or the assessment at `#assessment`. Examples of direct links include `#sound-2`, `#meaning-soul-6`, `#compare-6/s6-dialect` and `#record-lost`. The old numbered and stanza links still work.
+Link to the reversal at `#together/4`, the guide at `#guide/reversal`, or two drafts at `#drafts/5?draft=6&show=compare`. Numbers after a slash refer to lines. Earlier stanza links such as `#sound-2`, `#meaning-soul-6`, `#compare-6/s6-dialect` and `#record-lost` still work.
 
 ## Building the site
 
@@ -68,6 +69,7 @@ Link to the first draft at `#draft-1`, all six at `#six`, the translation at `#e
 python3 tools/check.py poems/yesenin-grubym-daetsya-radost
 python3 tools/build.py poems/yesenin-grubym-daetsya-radost
 python3 -m unittest discover -s tools
+node --test tools/swipe.test.cjs
 python3 -m http.server --directory docs 8000
 ```
 

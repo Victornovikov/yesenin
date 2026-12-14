@@ -1,5 +1,7 @@
 """Render the guided reading and its complete, linkable reference material."""
 from collections import Counter, defaultdict
+from copy import deepcopy
+import json
 from hashlib import sha256
 from html import escape
 from itertools import groupby
@@ -311,7 +313,6 @@ def passage(s, essay, threads, notes):
     ids = {f["id"] for f in s["features"]}
     if cue["rhyme"] not in ids:
         raise ValueError(f"Missing sound feature in stanza {n}")
-    options = "".join(f'<option value="{f["id"]}">{escape(f["name"])}</option>' for f in s["features"])
     jumps = "".join(f'<span id="meaning-{t["id"]}-{n}"></span>' for t in threads)
     aligned = []
     for i, number in enumerate(line_numbers(n)):
@@ -324,8 +325,7 @@ def passage(s, essay, threads, notes):
     return f"""<section class="inspect" id="plain-{n}" data-n="{n}" data-default="{cue["rhyme"]}">
       <span id="sound-{n}"></span><span id="compare-{n}"></span>{jumps}
       <div class="fallback">{ref(f"Stanza {n}")}</div>
-      <p class="soundcopy">{escape(cue["cue"])} Bold type marks the beats. Underlines pair the sounds.</p>
-      <div class="controls"><label>Look at <select aria-label="Feature to compare">{options}</select></label></div>
+      <p class="soundcopy">{escape(cue["cue"])} Bold type marks the beats.</p>
       <div class="align">{"".join(aligned)}</div><div class="focusnote"></div>
       <div class="thread-notes">{"".join(notes)}</div>
       <div class="links">{link(f"wordbook-{n}", "Words")}{link(f"attempts-{n}", "Drafts")}
@@ -422,7 +422,83 @@ def record(data, names, counts):
     return "\n".join(sections)
 
 
-def render(data, folder, page, base=""):
+def marked(runs, echo=None, glossary=()):
+    """Intersect sound, thread and feature boundaries without changing a character."""
+    text = "".join(r["t"] for r in runs)
+    boundaries = []
+    for phrase, thread in glossary:
+        if text.count(phrase) != 1:
+            raise ValueError(f"Ambiguous gloss {phrase!r} in {text!r}")
+        start = text.index(phrase)
+        boundaries.append((start, start + len(phrase), thread))
+    if echo and text.count(echo) != 1:
+        raise ValueError(f"Missing or ambiguous sound {echo!r} in {text!r}")
+    start = text.index(echo) if echo else -1
+    chars = []
+    for run in runs:
+        for ch in run["t"]:
+            pos = len(chars)
+            meaning = run.get("th") or next((th for a, b, th in boundaries if a <= pos < b), "")
+            chars.append((ch, meaning, bool(echo and start <= pos < start + len(echo)),
+                          bool(run.get("b")), " ".join(run.get("f", []))))
+    parts = []
+    for (thread, rhyme, beat, features), group in groupby(chars, key=lambda c: c[1:]):
+        part = escape("".join(c[0] for c in group), quote=False)
+        if beat:
+            part = f"<strong>{part}</strong>"
+        if rhyme:
+            part = f"<em>{part}</em>"
+        attrs = (f' data-thread="{thread}"' if thread else "") + (f' data-f="{features}"' if features else "")
+        parts.append(f"<span{attrs}>{part}</span>" if attrs else part)
+    return "".join(parts)
+
+
+def reader_data(data, essay, notes, counts):
+    """Prepare the enhanced reading without changing the standalone poem export."""
+    data = deepcopy(data)
+    data.update(chapters=essay["chapters"], assessment=essay["assessment"], counts=counts)
+    used = Counter()
+    for stanza in data["stanzas"]:
+        i = stanza["n"] - 1
+        ids = {f["id"] for f in stanza["features"]}
+        rows, observations = [], []
+        for j, (ru, en, gloss) in enumerate(zip(stanza["ru"], stanza["en"], stanza["gloss"], strict=True)):
+            line = 4 * i + j + 1
+            keys = []
+            for thread, runs in groupby(ru, lambda r: r.get("th")):
+                if thread:
+                    phrase = "".join(r["t"] for r in runs)
+                    note = essay["threads"][thread][used[thread]]
+                    linked = notes["gloss"].get(line, [])
+                    observations.append([thread, phrase, note, linked[len(keys)] if linked else phrase])
+                    keys.append(thread)
+                    used[thread] += 1
+            anchor = list(gloss_runs(gloss, essay["gloss_links"][i][j], ids))
+            pairs = zip(notes["gloss"].get(line, []), keys, strict=True) if notes["gloss"] else ()
+            rows.append(dict(n=line, pron=essay["pronunciation"][line - 1],
+                             ru=marked(ru, notes["sound"]["ru"].get(line)),
+                             gl=marked(anchor, glossary=pairs),
+                             en=marked(en, notes["sound"]["en"].get(line))))
+        stanza.update(rows=rows, observations=observations, cue=essay["passages"][i]["cue"],
+                      joint=notes["joint"][i], sound=essay["passages"][i]["rhyme"])
+        for key in ("ru", "en", "gloss"):
+            del stanza[key]
+        for draft in stanza["attempts"]:
+            if i == 1 and f'draft-{draft["n"]}' in essay["scenes"]:
+                entry = essay["scenes"][f'draft-{draft["n"]}']
+                draft["review"] = entry["note"]
+                draft["compare"] = entry.get("compare")
+            else:
+                draft["compare"] = notes.get("comparisons", {}).get(i + 1, {}).get(draft["n"])
+            if draft["compare"]:
+                previous = stanza["attempts"][draft["n"] - 2]
+                for version, terms in zip((previous, draft), draft["compare"], strict=True):
+                    if any(term not in version["text"] for term in terms):
+                        raise ValueError(f"Stale draft comparison in stanza {i + 1}")
+    return json.dumps(data, ensure_ascii=False, default=str).replace("<", "\\u003c")
+
+
+def render(data, folder, page, base="", annotations=None):
     essay = yaml.safe_load((folder / page).read_text(encoding="utf-8"))
     stanzas, meta = data["stanzas"], data["meta"]
     features = [f for s in stanzas for f in s["features"]]
@@ -436,6 +512,9 @@ def render(data, folder, page, base=""):
     counts = {k: totals[k] for k in data["states"]}
     counts["added"] = len(data["additions"])
     reading, contents = chapters(data, essay, counts)
+    marks = yaml.safe_load((folder / annotations).read_text(encoding="utf-8")) if annotations else {
+        "sound": {"ru": {}, "en": {}}, "joint": [p["cue"] for p in essay["passages"]], "gloss": {}
+    }
     title = meta["title_en"]
     ending = essay["title_break"]
     if not title.endswith(ending):
@@ -450,14 +529,11 @@ def render(data, folder, page, base=""):
     paths = ["app.js", "style.css", "fonts/fonts.css"]
     version = sha256(b"".join((TOOLS.parent / "docs" / path).read_bytes() for path in paths)).hexdigest()[:12]
     return Template((TOOLS / "page.html").read_text(encoding="utf-8")).substitute(
-        base=base, version=version, chapter_count=len(essay["chapters"]), start=escape(essay["chapters"][0]["title"]),
+        base=base, version=version, edition_data=reader_data(data, essay, marks, counts),
         author=escape(meta["author"]), dated=meta["dated"], translator=escape(meta["translation"]["translator"]),
         artwork=escape(essay["artwork"]), title_ru=escape(meta["title_ru"]), title_en=escape(title),
         display_title=display, intro=essay["intro"], performance=escape(essay["performance"]),
         reader=escape(essay["reader"]), chapters=reading, contents=contents,
         clean_english=poem(stanzas, essay, "en"), russian=poem(stanzas, essay, "ru"),
-        stanza_options="".join(f'<option>{s["n"]}</option>' for s in stanzas),
-        thread_options="".join(f'<option value="{t["id"]}" data-note="{escape(t["note"])}">'
-                               f'{escape(t["name"])}</option>' for t in data["threads"]),
         passages="\n".join(passage(s, essay, data["threads"], notes[s["n"]]) for s in stanzas),
         record=jumps + record(data, names, counts), comparisons=comparisons(stanzas, essay))

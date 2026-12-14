@@ -40,3 +40,4 @@ files:
   path: path.yaml
   reading: reading.md
   essay: essay.yaml
+  annotations: annotations.yaml

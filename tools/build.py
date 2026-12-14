@@ -193,7 +193,8 @@ def build(folder):
             directory /= meta["slug"]
         directory.mkdir(parents=True, exist_ok=True)
         page = directory / "index.html"
-        html = render(data, folder, files["essay"], base="" if home else "../")
+        html = render(data, folder, files["essay"], base="" if home else "../",
+                      annotations=files.get("annotations"))
         page.write_text(html, encoding="utf-8")
         print(f"wrote {page} ({page.stat().st_size // 1024} KB)")
     out = pathlib.Path("docs/data") / f"{meta['slug']}.js"

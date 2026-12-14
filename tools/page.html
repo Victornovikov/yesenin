@@ -13,55 +13,52 @@
   <script src="${base}app.js?v=$version" defer></script>
 </head>
 <body>
-  <a class="skip" href="#claim">Skip to the poem</a>
-  <div id="edition">
-    <header id="mast">
-      <div class="upper">
-        <a class="brand" href="#opening">Yesenin</a>
-        <nav aria-label="Reading tools">
-          <a href="#poem">Read poem</a>
-          <a id="openX" href="#plain-1">Explore ↗</a>
-        </nav>
-      </div>
-      <div class="lower">
-        <a class="indexlink" href="#contents" aria-label="Contents and chapter navigation">
-          <span id="masterIndex">1 of $chapter_count</span>
-          <b id="where">$start</b><span aria-hidden="true">⌄</span>
-        </a>
-        <output id="overall" aria-live="off">0%</output>
-      </div>
-      <div id="meter"></div>
-    </header>
-    <div tabindex="0" id="stream" role="region" aria-label="Guided reading">
-      <main>
-        <div id="opening" class="cover" data-stanza="1">
-          <div class="artist">$author <i>·</i> $dated</div>
-          <div class="image">
-            <img src="$base$artwork" alt="" width="1376" height="768" fetchpriority="high">
-            <div class="cyr" lang="ru">$title_ru</div>
-            <h1>$display_title</h1>
-          </div>
-          <div class="under">
-            <p class="lead">$intro</p>
-            <div class="enter">
-              <a href="#original">Begin the reading ↓</a>
-              <a href="#english">Read the English ↗</a>
-            </div>
-          </div>
-        </div>
-        $chapters
-      </main>
+<div id="app" hidden>
+  <a href="#reading" class="skip">Skip to the reading</a>
+  <header id="mast">
+    <div class="frame top">
+      <button type="button" class="brand" data-act="home">Yesenin</button>
+      <nav aria-label="Reading">
+        <button data-act="poem">Poem</button>
+        <button data-act="guide">Guide</button>
+      </nav>
+      <button data-act="index" class="index" aria-label="Contents" aria-haspopup="dialog"><span>Contents</span><i aria-hidden="true"></i></button>
     </div>
-    <button id="returnJump" hidden>Return</button>
-  </div>
-  <div id="library">
-    <section id="contents" data-title="Contents" class="drawer">
-      <h2 class="fallback">Contents</h2>
-      $contents
-      <a class="extra" href="#record">Translation record</a>
-      <a class="extra" href="#credits">Method and sources</a>
-      <a class="extra" href="$performance" target="_blank" rel="noopener">Listen in Russian · $reader ↗</a>
+  </header>
+  <main>
+    <section class="frame cover" id="cover">
+      <div class="plate">
+        <div class="author">$author &nbsp; · &nbsp; $dated</div>
+        <img src="$base$artwork" fetchpriority="high" alt="" width="1376" height="768">
+        <div class="rtitle" lang="ru">$title_ru</div>
+        <h1>$display_title</h1>
+      </div>
+      <div class="intro">
+        <p>$intro</p>
+        <nav aria-label="Start reading" id="start"></nav>
+      </div>
+    </section>
+    <div id="reading">
+      <div id="toolbar">
+        <div class="frame" id="controls"></div>
+        <div id="progress"></div>
+      </div>
+      <div class="frame" id="work"></div>
+    </div>
+    <footer class="frame">
+      <div><small>Yesenin in English</small><p>$author · $dated<br>Translated by $translator</p></div>
+      <nav aria-label="Further reading">
+        <button data-act="credits">Method &amp; sources</button>
+        <a href="$performance" target="_blank" rel="noopener">Listen in Russian · $reader ↗</a>
+        <button data-act="home">Back to the opening ↑</button>
+      </nav>
+    </footer>
+  </main>
+  <dialog id="menu" aria-labelledby="menu-title">
+    <div class="menuhead"><h2 id="menu-title">Contents</h2><button data-act="close" aria-label="Close">×</button></div>
+    <div id="options"></div>
       <div class="preferences" hidden>
+        <label><input type="checkbox" id="glossCheck" checked> Show literal English with Russian</label>
         <div class="tabbar" role="group" aria-label="Text size">
           <button data-size="small">Small</button><button data-size="regular">Regular</button><button data-size="large">Large</button>
         </div>
@@ -69,56 +66,28 @@
           <button data-paper="paper">Paper</button><button data-paper="light">White</button><button data-paper="dark">Dark</button>
         </div>
       </div>
-    </section>
-    <section class="drawer" id="poem" data-title="Read the poem">
-      <nav class="tabbar" aria-label="Poem language">
-        <button data-read="en" aria-pressed="true">English</button>
-        <button data-read="ru" aria-pressed="false">Russian</button>
-        <label><input type="checkbox" id="glossCheck" checked> Gloss</label>
-      </nav>
-      <div id="unmarked">
-        <h2>$title_en</h2><p class="by">$author · $dated</p>
-        $clean_english
-        <p class="by">Translated by $translator</p>
-      </div>
-      <div id="rus">
-        <h2 lang="ru">$title_ru</h2>
-        $russian
-      </div>
-    </section>
-    <section class="drawer" id="explore" data-title="Explore">
-      <h2 class="fallback">Explore</h2>
-      <div class="lensbar">
-        <div class="settings">
-          <label>Stanza <select id="stz">$stanza_options</select></label>
-          <a href="#record">Translation record ↗</a>
-        </div>
-        <nav class="tabbar" id="lenscontrols" aria-label="Reading lens">
-          <button data-lens="plain">Plain</button>
-          <button data-lens="sound">Sound</button>
-          <button data-lens="meaning">Meaning</button>
-          <button data-lens="compare">Compare</button>
-        </nav>
-        <div class="settings" id="meaning-tools">
-          <select aria-label="Meaning thread" id="thread">$thread_options</select>
-          <button id="prevhit" aria-label="Previous occurrence">←</button>
-          <button id="nexthit" aria-label="Next occurrence">→</button>
-        </div>
-      </div>
-      <div id="lensnote" class="hint" aria-live="polite"></div>
-      $passages
-      <a href="$performance" target="_blank" rel="noopener">Listen in Russian · $reader ↗</a>
-    </section>
-    $record
-    $comparisons
-  </div>
-  <dialog id="surface" aria-labelledby="paneTitle">
-    <div class="top">
-      <button id="navback" hidden>← Back</button>
-      <h2 id="paneTitle">Explore</h2>
-      <button id="closePane">Return ×</button>
-    </div>
-    <div id="reader"></div>
   </dialog>
+  <div role="status" class="sr" id="status"></div>
+</div>
+<main id="static" class="frame">
+  <h1 id="opening">$title_en</h1>
+  <p>$author · $dated · Translated by $translator</p>
+  <p>$intro</p>
+  <nav id="contents" aria-label="Contents">
+    <a href="#poem">Original and literal English</a>
+    <a href="#unmarked">English translation</a>
+    $contents
+    <a href="#explore">Sound and meaning</a>
+    <a href="#record">Translation record</a>
+    <a href="$performance" target="_blank" rel="noopener">Listen in Russian · $reader ↗</a>
+  </nav>
+  <section id="poem"><h2 id="rus">Original and literal English</h2>$russian</section>
+  <section id="unmarked"><h2>English translation</h2>$clean_english</section>
+  <div class="essay" id="essay-text">$chapters</div>
+  <section id="explore"><h2>Sound and meaning</h2>$passages</section>
+  $record
+  $comparisons
+</main>
+<script type="application/json" id="edition-data">$edition_data</script>
 </body>
 </html>
