@@ -19,9 +19,9 @@ The one piece of advice in the poem, and the one open act of tenderness.
 
 ### Picking {#s6-reading-picking}
 
-An adult would ordinarily tell a child to stop picking his nose. The speaker encourages him twice and calls him *мой милый* (“my dear”).
+The verb *ковыряет* (“picks”) becomes the repeated imperative *ковыряй, ковыряй*. An adult would ordinarily tell a child to stop picking his nose. The speaker encourages him and calls him *мой милый* (“my dear”).
 
-The affectionate form of address occurs alongside a description of behaviour generally considered impolite. Both belong to the same speaker and need to sound equally natural in translation.
+The difficulty is finding an English form of address that expresses genuine affection in such an informal situation. “My dear” can sound genteel, while “kiddo” or “sonny” would give the speaker a more specifically American voice.
 
 ### Эфтой in Roman letters {#s6-reading-dialect-sound}
 
@@ -29,33 +29,51 @@ The affectionate form of address occurs alongside a description of behaviour gen
 
 ### Эфтой {#s6-reading-dialect}
 
-Yesenin grew up in a village in the Ryazan region. Here, in his Moscow tavern cycle, he uses a regional form of “this.” [Yuri Libedinsky recalled](https://rvb.ru/20vek/esenin/pss7/vol4/notes/334.html) questioning the word. Yesenin asked how else he would say it.
+Yesenin grew up in Konstantinovo, a village in the Ryazan region. In this poem from his Moscow tavern cycle, he uses *эфтой*, a regional form of the ordinary word for “this.”
+
+An English dialect equivalent risks drawing considerably more attention to itself and associating the speaker with a particular English-speaking region.
+
+#### Libedinsky’s recollection {#s6-reading-libedinsky}
+
+[Yuri Libedinsky recalled](https://rvb.ru/20vek/esenin/pss7/vol4/notes/334.html) questioning the expression. Yesenin asked how else he would say it. The anecdote suggests how natural the expression was to Yesenin.
 
 ### The warning {#s6-reading-warning}
 
-*Ковырять* describes the action of picking or poking at something. A related Russian verb, *расковырять*, can describe picking a sore open.
+*Ковырять* describes picking or poking at something. The action can have unpleasant associations. A related verb, *расковырять*, can describe picking a sore open.
 
-*С эфтой силой* (“with this much force”) refers to the physical action of the boy’s finger. The speaker applies the same description of force to the examination of one’s own feelings.
+The expression *с эфтой силой* (“with this much force”) refers back to the boy’s finger. The speaker applies the same measure of physical force to the examination of one’s own feelings.
+
+An English expression such as “think too much about yourself” would lose the physical association on which the warning depends.
 
 ### His own soul {#s6-reading-soul}
 
-[Лезть в душу](https://ruslang.ru/sites/default/files/2025-11/ASRYa-5-1.pdf#page=75) usually means prying into someone else’s private feelings. Yesenin adds *свою*, “your own.” The speaker warns the boy against doing this to himself.
+[Лезть в душу](https://ruslang.ru/sites/default/files/2025-11/ASRYa-5-1.pdf#page=75) is a familiar Russian expression for intruding on another person’s private feelings. Literally, it means to climb or get into someone’s soul.
+
+Yesenin adds *свою* (“your own”), applying the expression to self-examination. The preceding description of the boy’s finger makes the literal meaning unusually prominent. English has to convey both senses.
+
+#### A possible English idiom {#s6-reading-pry}
+
+“Pry into your own feelings” would preserve the idiomatic meaning but lose the physical image and the word “soul,” which recurs in the final stanza.
 
 ## Translating the stanza
 
 ### Pick away {#s6-reading-pick-away}
 
-The addition of “away” turns “pick” into an expression of encouragement. Repeating “Pick away” preserves the speaker’s approval of the boy’s behaviour.
+“Picking” at the end of one stanza becomes “Pick away, pick away” at the beginning of the next. The same verb changes from a description to a repeated command, as it does in Russian.
+
+“Away” conveys encouragement. In our scansion, the English places the beat at the beginning of each repeated phrase, whereas *ковыря́й* is stressed on its final syllable.
 
 ### The six syllables {#s6-reading-stresses}
 
-*Суй туда палец весь* and “Shove in your finger whole” each have six syllables. In our scansion, the stresses fall on the first, fourth and sixth syllables in both versions. The final position of “whole” also allows it to rhyme with “soul.”
+*Суй туда палец весь* and “Shove in your finger whole” each have six syllables. In our scansion, both place the stresses on the first, fourth and sixth syllables.
+
+The more usual English order would be “your whole finger.” Placing “whole” last preserves the Russian emphasis and gives us an exact rhyme with “soul,” at the expense of a less usual English construction.
 
 ### Colloquial speech {#s6-reading-speech}
 
-“That there” sounded like an imitation of a particular American dialect. We moved the colloquial quality of *эфтой* into the construction “don’t you go.”
+“That there force” sounded like an imitation of a particular American dialect. We transferred the informality of *эфтой* to the construction “don’t you go.” The English retains a colloquial tone but loses the specifically regional character of the Russian.
 
-“That hard” preserves the reference to the force of the boy’s finger. “Digging” makes the connection with his earlier action more explicit than the Russian verb *лезть*.
+“That hard” preserves the reference to the force of the boy’s finger. “Digging” makes the physical association with his earlier action more explicit than the Russian *лезть*.
 
 ## Sound and meaning
 

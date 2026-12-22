@@ -19,7 +19,11 @@ Alone with the bottles. What the drinking is for.
 
 ### Exhaustion {#s7-reading-exhaustion}
 
-*Я уж готов* can mean that the speaker is drunk or that he is completely finished. The repetition of *я* (“I”), the pauses and his admission of timidity suggest physical and emotional exhaustion.
+*Готов* ordinarily means “ready.” In colloquial Russian it can also describe someone who has had too much to drink. Here it can suggest that the speaker is completely exhausted as well.
+
+The pauses, the repeated *я* (“I”) and the admission of timidity support this reading.
+
+The literal “I am ready” would suggest preparation for something. “I am drunk” would eliminate the broader suggestion of exhaustion.
 
 ### The rhyme in Roman letters {#s7-reading-rhyme-sound}
 
@@ -27,9 +31,11 @@ rat’ · zatykát’
 
 ### The rhyme {#s7-reading-rhyme}
 
-*Рать* is an elevated, old-fashioned word for a multitude. Here it describes a collection of bottles.
+*Рать* is an elevated, old-fashioned word used here to describe a great number of bottles. Yesenin rhymes it with *затыкать*, the ordinary verb for plugging or stopping something up.
 
-Yesenin rhymes it with *затыкать*, the everyday verb for plugging or stopping something up. The contrast between elevated and ordinary vocabulary occurs again in the final rhyme.
+The contrast recalls the earlier rhyme between “country” and “pants.” In both passages the speaker uses elevated language to describe embarrassing circumstances.
+
+The English “a host of bottles” preserves the elevated register. It offers little prospect of an exact rhyme with a verb meaning “to plug.”
 
 ### The corks {#s7-reading-corks}
 
@@ -39,27 +45,43 @@ Phrases such as “examine your feelings” or “numb my feelings” would obsc
 
 ### The pronouns {#s7-reading-pronouns}
 
-The change from *свою* (“your own”) to *мою* (“my”) connects the warning to the boy with the speaker’s own condition. The word *уж* (“already”) suggests that he may have done precisely what he is advising the boy against.
+The change from *свою* (“your own”) to *мою* (“my”) connects the speaker’s warning with his own condition. *Уж* (“already”) suggests that he may have examined his own feelings to the point of exhaustion.
+
+The Russian expresses this suggestion in a single syllable. “Already” requires three in English. Omitting it makes the relationship between the warning and the speaker’s experience less explicit.
 
 ### Drinking {#s7-reading-ending}
 
-The speaker initially denies feeling pity. His sympathy for the dogs and his affection for the boy contradict that denial.
+The speaker initially distinguishes between the rough, who are given joy, and the tender, who are given sorrow. He never explicitly identifies himself with either group.
 
-We understand his drinking as an attempt to suppress feelings that have become painful to him. The poem leaves the cause of that pain unspecified.
+His sympathy for the dogs, his affection for the boy and his final admission of timidity suggest that he possesses the very tenderness he associates with suffering.
+
+We understand his drinking as an attempt to suppress painful feelings. The poem never identifies their cause. Preserving that uncertainty was one of our principal requirements for the English translation.
 
 ### The pauses {#s7-reading-rhythm}
 
-The ellipses divide the first line into two incomplete-sounding utterances. In our scansion, the line still has three beats. Yesenin conveys the speaker’s exhaustion without abandoning the established rhythm.
+The ellipses separate two short statements, *Я уж готов… Я робкий…* The pauses suggest exhaustion, although the line retains its three beats.
+
+Russian can express both statements without a present-tense form of “to be.” English requires “am” in each. The choice between “I’m” and “I am” affects both the rhythm and the deliberateness of the speaker’s delivery.
 
 ## Translating the stanza
 
 ### Gone {#s7-reading-gone}
 
-“Ready” would suggest he is prepared for something. “Gone” can mean both drunk and finished. The English loses *уж*, “already.”
+An earlier draft read “I’m already gone… I’m timid…” The final version repeats the uncontracted “I am,” preserving the separate statements and the repetition of *я*. We preferred “timid” to “shy” because it more readily suggests fear.
+
+“Gone” can suggest both drunkenness and exhaustion. We lost *уж* (“already”), which supports the interpretation that the speaker has himself undergone what he is warning the boy against.
 
 ### A multitude {#s7-reading-multitude}
 
-“Host” would preserve the grandeur of *рать*. We chose “in a line” for the rhyme with “mine.” The English describes how the bottles stand and loses the impression of an imposing multitude.
+“A host of bottles” would preserve both the elevated register of *рать* and the impression of a great multitude.
+
+We eventually chose “in a line” for its exact rhyme with “mine.” The English specifies the arrangement of the bottles and loses the emphasis on their number.
+
+This also removes the contrast in register between the two Russian rhyme words, a device Yesenin had already used in the tavern scene.
+
+#### An earlier image {#s7-reading-patrol}
+
+An earlier “bottles on patrol” introduced a military image we considered unwarranted.
 
 ### Plug {#s7-reading-plug}
 

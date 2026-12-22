@@ -17,7 +17,7 @@ TOOLS = Path(__file__).resolve().parent
 
 
 def prose(value):
-    return re.sub(r"[А-Яа-яЁё]+(?: [А-Яа-яЁё]+)*", r'<span lang="ru">\g<0></span>',
+    return re.sub(r"[А-Яа-яЁё][А-Яа-яЁё\u0301]*(?: [А-Яа-яЁё][А-Яа-яЁё\u0301]*)*", r'<span lang="ru">\g<0></span>',
                   escape(str(value).strip(), quote=False))
 
 

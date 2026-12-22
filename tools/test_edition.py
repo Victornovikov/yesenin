@@ -72,7 +72,7 @@ class EditingTests(unittest.TestCase):
 
     def test_commentary_edit_reaches_shot_without_touching_history(self):
         (self.folder / "path.yaml").unlink()  # Only the temporary export.
-        self.replace(self.notes, "The last word of the first stanza", "Revised note")
+        self.replace(self.notes, "{#s2-reading-reversal}\n\n", "{#s2-reading-reversal}\n\nRevised note ")
         edited = edition.load(self.folder)
         shot = next(s for c in edited.book["scenes"] for s in c["shots"] if s["id"] == "v04-3")
         self.assertTrue(shot["copy"][0].startswith("Revised note"))

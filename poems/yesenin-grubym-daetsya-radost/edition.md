@@ -44,9 +44,11 @@ The principal losses are the abrupt ending of the first stanza, the close rhyme 
 
 ### Register {#reading-register}
 
-Yesenin repeatedly combines elevated vocabulary with ordinary or coarse expressions. The patriotic *сын страны* (“son of the country”) occurs alongside *штаны* (“pants”). The archaic *рать* (“host”) describes bottles.
+Yesenin repeatedly uses elevated language in descriptions of poverty, drunkenness and embarrassment. The patriotic expression *сын страны* (“son of the country”) occurs alongside *штаны* (“pants”). The archaic *рать* (“host”) describes bottles.
 
-In both passages, rhyme reinforces the contrast. A translation that consistently adopts a dignified literary vocabulary would lose this variation in the speaker’s voice.
+We hear an element of self-mockery in these contrasts.
+
+The English has to accommodate considerable differences in register while remaining convincing as the speech of a single person. In both passages, the original also reinforces the contrast through rhyme.
 
 ### Translation priorities {#reading-priorities}
 
@@ -56,9 +58,11 @@ The first difficulty was *жаль*. We needed an English equivalent that could 
 
 ### An echo in English {#reading-new-echo}
 
-“Home,” “hole,” “nose,” “whole” and “soul” share a stressed vowel in English. “Hole” and “whole” are pronounced identically.
+The English words “home,” “hole,” “nose,” “whole” and “soul” share a stressed vowel. “Hole” and “whole” are pronounced identically.
 
-This sequence has no direct equivalent in the Russian. It introduces a further sound association between the tavern and the final image of the soul as an opening.
+This additional correspondence emerged from several separate translation decisions, including the choice of “drinking hole” for *кабак*.
+
+It connects the tavern, the boy’s gesture and the final image of the soul through sound. The association is more pronounced in English than it is in Russian.
 
 ## Translation and sources
 

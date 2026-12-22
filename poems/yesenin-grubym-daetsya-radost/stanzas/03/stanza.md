@@ -19,15 +19,23 @@ His one attempt to belong. Nobody answers.
 
 ### The address {#s3-reading-address}
 
-He asks the men why they are swearing and calls them devils in the same sentence. This is the first time he addresses anyone directly.
+The speaker addresses the men in the tavern directly for the first time. He calls them *дьяволы* (“devils”) while protesting against their swearing.
+
+The insult has to be plausible among men with whom he subsequently claims a common experience. The literal English “devils” risks sounding playful or old-fashioned. A stronger insult might suggest greater hostility than the passage warrants.
 
 ### The defensive question {#s3-reading-retort}
 
-The second question begins with *иль* (“or”), as though the speaker were responding to an objection. His insistence that he too is a son of the country suggests that his right to belong has been called into question. The poem leaves the circumstances of the argument unspecified.
+The second question begins with *иль* (“or”), as though the speaker were responding to an objection. His insistence that he too is a son of the country suggests that his right to belong has been called into question.
+
+“Am I a son of this country?” could be a genuine inquiry. “Am I not a son of this country?” expects agreement. The opening “or” further suggests an argument whose circumstances Yesenin leaves unspecified.
 
 ### The manuscript {#s3-reading-manuscript}
 
-In a [surviving draft](https://djvu.online/file/l3z86NhTucC0y), Yesenin began line 11 with another “Or I.” He changed it to “Each of us.” The speaker now includes himself among the men he has just insulted.
+In a [surviving draft](https://djvu.online/file/l3z86NhTucC0y), Yesenin began line 11 with another *Иль я* (“Or I”). He replaced it with *Каждый из нас* (“Each of us”).
+
+The revision changes the basis of the speaker’s defence. He claims membership in the group on the grounds that they have all experienced the same humiliation.
+
+“Each of us” preserves the emphasis on every individual, including the speaker himself. A more general “we” would weaken it.
 
 ### Country and pants in Roman letters {#s3-reading-country-sound}
 
@@ -35,31 +43,37 @@ straný · shtaný
 
 ### Country and pants {#s3-reading-country}
 
-The expression *сын страны* (“son of the country”) belongs to an elevated, patriotic register. Yesenin rhymes *страны* (“country”) with *штаны* (“pants”), an ordinary, colloquial word.
+*Сын страны* (“son of the country”) belongs to an elevated, patriotic register. The evidence the speaker offers for his kinship with his countrymen is that each of them has pawned his trousers for a drink.
 
-The contrast is particularly effective because the two words sound so similar. Preserving the difference in register and the exact rhyme presents two separate difficulties in English.
+The exact rhyme between *страны* (“country”) and *штаны* (“pants”) reinforces the incongruity.
+
+An English translation can preserve both the patriotic expression and the reference to trousers. Finding an exact rhyme between the two is considerably more difficult.
 
 ### Line endings {#s3-reading-rhythm}
 
-The first and third lines continue for two syllables after the final stress. The second and fourth end on the stress itself.
+The first and third lines end with two unstressed syllables, *дья́волы* and *закла́дывал*. The second and fourth end on a stress, *страны́* and *штаны́*. The alternation gives particular emphasis to the rhyming words.
 
-This alternation produces a pronounced difference in the length of the line endings. An English line ending in “pawned,” for instance, would lose both unstressed syllables of *закладывал*.
+The Russian verb *закладывал* has four syllables. Its English equivalent, “pawned,” has one. Reproducing the longer ending in English would require additional words or a different position for the verb.
 
 ## Translating the stanza
 
 ### Devils {#s3-reading-devils}
 
-“Devils” sounded unlikely in a modern English bar. “Bastards” seemed plausible between men speaking familiarly. We ruled out “dogs” because he had just expressed sympathy for the strays.
+“Devils” sounded unlikely to us in a modern English bar. “Swine” suggested contempt for the men, while “dogs” introduced an unwanted association with the strays the speaker had just pitied.
+
+We chose “bastards” as an insult that could plausibly occur between men speaking familiarly. It preserves the colloquial aggression but loses the religious vocabulary of *дьяволы*.
 
 ### Moving “or” {#s3-reading-or}
 
-We replaced the opening “Or” with the more confrontational English construction “Am I … or not?” This allowed us to end the line with a stressed monosyllable that rhymes exactly with “shot.”
+An earlier draft read “Or am I not my country’s son?” It preserved the opening *иль* and the suggestion that the speaker was responding to an objection.
+
+“Am I my country’s son or not?” places the challenge at the end of the sentence and gives us an exact rhyme with “shot.” It also makes the English question more confrontational.
 
 ### Shirt and shot {#s3-reading-shirt}
 
-“The shirt off his back” is a familiar English expression for giving up one’s last possession. It also introduces the repeated *sh* sound in “shirt” and “shot.”
+Our earlier draft read “Each of us here has hocked / His pants for a shot. Just one.” We preferred the familiar English expression “the shirt off his back” because it conveys the extent of the sacrifice immediately.
 
-We retain an exact rhyme in “not” and “shot” but lose the comic incongruity of rhyming “country” with “pants.”
+The substitution introduces the repeated *sh* sound in “shirt” and “shot.” We retain an exact rhyme in “not” and “shot,” but lose the physical comedy of the trousers and the contrast between the two Russian rhyme words.
 
 ## Sound and meaning
 

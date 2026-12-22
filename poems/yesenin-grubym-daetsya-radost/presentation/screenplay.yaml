@@ -50,6 +50,7 @@ scenes:
         view: page 01-04
         focus: [s1.l1.given, s1.l2.given, s1.l1.rough, s1.l2.tender, s1.l3.me, s1.l4.me]
         copy: ['@s1-reading-given']
+        support: {label: '“Rough” and “tender”', text: '@s1-reading-temperaments'}
       - id: v03-5
         view: close 03-04
         move: I
@@ -68,8 +69,10 @@ scenes:
         move: P
         view: page 03-06
         threads: pity:4-6
+        focus: [s1.l4.me, s2.l1.me]
         phone: page 04-06
         copy: ['@s2-reading-reversal']
+        support: {label: 'The grammar of мне жаль', text: '@s2-reading-impersonal'}
       - id: v04-5
         move: I
         view: close 05-06
@@ -148,6 +151,7 @@ scenes:
         sound: 5a
         focus: [s5.l1.drippy, s5.l3.happy-en]
         copy: ['@s5-reading-boy-sound', '@s5-reading-boy']
+        support: {label: 'Two meanings of “snot-nosed”', text: '@s5-reading-snot-nosed'}
       - id: v08-4
         move: C
         view: pair 01,17-20
@@ -167,6 +171,7 @@ scenes:
         view: page 21-24
         focus: [s6.l3.dialect]
         copy: ['@s6-reading-dialect-sound', '@s6-reading-dialect']
+        support: {label: 'Libedinsky’s recollection', text: '@s6-reading-libedinsky'}
       - id: v09-4
         move: H
         view: page 21-24
@@ -177,6 +182,7 @@ scenes:
         view: close 23-24
         focus: [s6.l4.own]
         copy: ['@s6-reading-soul']
+        support: {label: '“Pry into your own feelings”', text: '@s6-reading-pry'}
   - title: The speaker
     act: 2
     shots:
@@ -218,6 +224,7 @@ scenes:
         beats: 1-4
         pron: 1-4
         copy: ['@s1-reading-beat']
+        support: {label: 'The beats in the English opening', text: '@s1-reading-intervals'}
       - id: v12-3
         move: P
         view: page 09-12
@@ -299,6 +306,7 @@ scenes:
         sound: '1'
         options: s1-pity-options
         copy: ['@s1-reading-sorry-for']
+        support: {label: '“Pity” and “care for”', text: '@s1-reading-pity-alternatives'}
   - title: Repeating “sorry for”
     act: 4
     shots:
@@ -310,6 +318,7 @@ scenes:
         focus: [s1.l4.denial, s2.l1.self-pity, s2.l2.dogs-pity]
         phone: page 04-06
         copy: ['@s2-reading-repeat-sorry']
+        support: {label: 'An earlier draft with “nothing more”', text: '@s2-reading-nothing-more'}
       - id: v16-3
         move: P
         view: band 05-08
@@ -397,6 +406,7 @@ scenes:
         focus: [s5.l1.snotty, s5.l3.happy]
         earlier: [5.4.1-3]
         copy: ['@s5-reading-drippy']
+        support: {label: 'Repeating “kid” at the line ends', text: '@s5-reading-kid-rhyme'}
       - id: v19-3
         move: P
         view: band 17-20
@@ -442,7 +452,7 @@ scenes:
         phone: page 25-28
         through: 25
         focus: [s7.l1.gone, s7.l1.already-gloss]
-        earlier: [7.1.1]
+        earlier: [7.2.1]
         copy: ['@s7-reading-gone']
       - id: v21-2
         move: H
@@ -452,6 +462,7 @@ scenes:
         through: 27
         focus: [s7.l2.host, s7.l3.corks]
         copy: ['@s7-reading-multitude']
+        support: {label: '“Bottles on patrol”', text: '@s7-reading-patrol'}
       - id: v21-3
         move: H
         view: band 24-28

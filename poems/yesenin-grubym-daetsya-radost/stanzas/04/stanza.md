@@ -21,7 +21,9 @@ Gives up on the room and looks out the window. The heat begins.
 
 The poem records no reply to the speaker’s questions. His attention turns to the windows.
 
-*Мутно* describes his blurred vision. The heat and the unusual image of a street soaked in sunlight also suggest a heavy, humid atmosphere. The following stanza describes the air as dry.
+*Мутно* describes the way he sees. Together with the heat and the image of a street soaked in sunlight, it can also give an impression of heavy, humid air, although the following stanza describes the air as dry.
+
+“Blearily” would locate the disturbance in the speaker’s vision. “Through a haze” could make it a condition of the atmosphere. The choice affects how we understand the entire scene.
 
 ### Тоска in Roman letters {#s4-reading-toska-sound}
 
@@ -29,13 +31,19 @@ toská
 
 ### Тоска {#s4-reading-toska}
 
-In his [commentary on Pushkin](https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/88/11/2020718811/2020718811.pdf#page=342), Vladimir Nabokov describes one shade of *тоска* as “a longing with nothing to long for.” Yesenin locates the feeling in the heart and leaves its cause and object unspecified.
+In his [commentary on Pushkin](https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/71/88/11/2020718811/2020718811.pdf#page=342), Vladimir Nabokov describes one shade of *тоска* as “a longing with nothing to long for.”
+
+This is the closest Yesenin comes to naming the speaker’s distress. He gives it neither a cause nor an object.
+
+“Grief” might suggest a loss, “longing” a particular desire, and “ache” a physical sensation. Each English equivalent favours a different aspect of the Russian word.
 
 ### The delayed subject {#s4-reading-street}
 
-*Катится* (“rolls”) begins the sentence. Its subject, *улица* (“street”), appears in the following line.
+*Катится* (“rolls”) begins the sentence. Its subject, *улица* (“street”), appears in the following line. The movement is described before we learn that it is the street itself that appears to move.
 
-English normally places the subject before the verb. “The street rolls” would identify the subject immediately and remove the delay that Yesenin achieves through word order.
+This unusual order contributes to the impression of impaired perception established by *мутно*.
+
+English normally places the subject before the verb. “The street rolls” would identify the moving object immediately.
 
 ### The two pairs of sounds in Roman letters {#s4-reading-echoes-sound}
 
@@ -43,25 +51,31 @@ English normally places the subject before the verb. “The street rolls” woul
 
 ### The two pairs of sounds {#s4-reading-echoes}
 
-*Окна* (“windows”) and *измокнув* (“soaked”) share the sequence of sounds *-okn-*. The resemblance is less complete than the exact rhyme between *зной* (“heat”) and *мной* (“me”).
+*Окна* (“windows”) and *измокнув* (“soaked”) share the stressed vowel and the following consonants, *-okn-*. Their remaining sounds differ. The even lines rhyme exactly in *зной* (“heat”) and *мной* (“me”).
+
+The stanza thus has two degrees of sound correspondence. The ordinary English equivalents of “windows” and “soaked” have little in common phonetically. Preserving the weaker resemblance would require considerable changes to the imagery or wording.
 
 ## Translating the stanza
 
 ### Hazy {#s4-reading-hazy}
 
-“Hazy” can describe impaired vision and the appearance of the air in intense heat. The atmospheric suggestion is more explicit in English.
+“Hazy” can describe the speaker’s impaired vision and suggest the appearance of the air in intense heat. The atmospheric meaning is more explicit in English.
 
-We also changed the Russian plural “windows” to a single “window” and the direction of the speaker’s gaze from “at” to “through.”
+The Russian says that he looks *на окна*, “at the windows.” Our “through the window” makes it clear that he is looking outside and changes the plural to a singular. The English gives a more definite account of his surroundings than the original.
 
 ### Longing {#s4-reading-longing}
 
-“Ache” came closer to pain without an object. We chose “longing” for the rhythm of “longing and heat.” Moving “heat” back to the end gave us a rhyme with “street.”
+“Ache” came closer to the sense of pain without an identifiable object. We preferred the sound of “longing and heat.” The additional unstressed syllable in “longing” changes the interval between the last two beats.
+
+We accepted the possibility that “longing” might suggest a more specific desire. Moving “heat” to the end of the line restored its Russian position and gave us an exact rhyme with “street.”
 
 ### Rolling {#s4-reading-rolling}
 
-Russian postpones the subject of “rolls” until the following line. English postpones it until the last word of the stanza, where “street” rhymes with “heat.”
+Our first draft read “Swinging like sweating sun.” The word “like” introduced a comparison absent from the Russian. Yesenin describes the street itself as rolling and becoming soaked in sunlight.
 
-“Sweating” introduces a bodily association absent from the literal expression “soaked in sunlight.”
+“Rolling, sweating in sunlight” preserves the delayed identification of the subject. English postpones “street” until the final word, where it rhymes with “heat.”
+
+“Sweating” retains the suggestion of moisture but introduces a bodily association of its own.
 
 ## Sound and meaning
 

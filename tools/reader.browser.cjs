@@ -86,7 +86,17 @@ async function checkRevisions(page) {
   }
   await visit(page, 'v04-4');
   assert.equal(await page.locator('.live').getAttribute('id'), 'v04-3');
-  assert.match(await page.innerText('.live .caption'), /negative and then in the affirmative/);
+  assert.match(await page.innerText('.live .caption'), /restructuring both English lines/);
+  assert.equal(await page.locator('.caption details.support').count(), 10);
+  const support = page.locator('#v04-3 details.support');
+  for (const expanded of [true, false]) {
+    await support.locator('summary').evaluate((summary) => summary.click());
+    await page.waitForFunction((expanded) =>
+      document.querySelector('#v04-3 details.support').open === expanded, expanded);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await support.locator('p').isVisible(), expanded);
+    assert.equal(await page.locator('.live').getAttribute('id'), 'v04-3');
+  }
   for (const [old, current, text] of [
     ['v06-4', 'v07-1', /no reply/],
     ['v09-2', 'v09-1', /мой милый/],
@@ -100,6 +110,8 @@ async function checkRevisions(page) {
   assert.match(await page.innerText('.live .earlier-verse'), /Иль я за рюмку водки/);
   await visit(page, 'v19-2');
   assert.match(await page.innerText('.live .earlier-verse'), /nose runny/);
+  await visit(page, 'v21-1');
+  assert.match(await page.innerText('.live .earlier-verse'), /already gone/);
   await visit(page, 'v22-1');
   assert.equal(await page.locator('.live .en:visible').count(), 5);
   assert.equal(await page.locator('.live .ru:visible').count(), 0);
@@ -459,6 +471,8 @@ async function bookmarks(browser) {
       assert.equal(await page.locator('.pair .gl:visible').count(), 28);
       assert.equal(await page.locator('.trip .en:visible').count(), 56);
       if (options.javaScriptEnabled === false) {
+        await page.click('#v04-3 details.support summary');
+        assert.ok(await page.locator('#v04-3 details.support p').isVisible());
         assert.equal(await page.locator('.draft:visible').count(), 28);
         assert.equal(await page.locator('#next-view').isVisible(), false);
       } else {

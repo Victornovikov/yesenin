@@ -27,6 +27,7 @@ lines:
       A-pity: [s2-hinge]
       a-little: [s2-a-little]
     alignments:
+      me: [мне, to-me]
       little: [немного, a-little, a little]
       self-pity: [Жаль, A-pity, Sorry for]
     threads:

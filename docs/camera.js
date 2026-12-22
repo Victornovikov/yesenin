@@ -372,7 +372,7 @@
     function position(id, progress = 1, continuation = 0) {
       if (!trigger) return null;
       const frame = frames.find((f) => f.id === id);
-      return frame ? trigger.start + frame.start + frame.arrival * progress + continuation : null;
+      return frame ? trigger.start + frame.start + frame.arrival * progress + Math.min(frame.overflow, continuation) : null;
     }
     function here() {
       const y = scrollY;

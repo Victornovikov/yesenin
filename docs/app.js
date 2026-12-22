@@ -1144,6 +1144,12 @@
     window.ScrollTrigger?.clearScrollMemory('manual');
     document.addEventListener('click', click);
     document.addEventListener('change', change);
+    // Expanding a note can add another screen of text to a pinned passage.
+    byId('guided').addEventListener('toggle', (event) => {
+      if (!event.target.matches('details.support') || !camera?.active || appendix) return;
+      cancelAdvance();
+      applySize(knownPlace());
+    }, true);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.open) (forElement(e.target) || forAct(place?.act))?.close();
       if (e.target !== nextButton || !['Enter', ' '].includes(e.key)) cancelAdvance();

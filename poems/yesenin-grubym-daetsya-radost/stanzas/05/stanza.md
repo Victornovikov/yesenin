@@ -19,9 +19,11 @@ The boy. The one happy figure, because he has not looked inside himself yet.
 
 ### The street {#s5-reading-street}
 
-*Улица* (“street”) is the subject of the preceding sentence. At the beginning of the next stanza, *на улице* (“in the street”) establishes the setting for the boy.
+Yesenin again connects two stanzas by repeating a word. Earlier, *жаль* introduced a contradiction. Here, the repetition of *улица* (“street”) accompanies a change of subject.
 
-The repetition connects the two stanzas while the grammatical function of the word changes.
+The street first appears to move before the speaker’s eyes. In the next sentence it becomes the setting for the boy.
+
+English can reproduce this transition quite closely with “street” and “in the street.”
 
 ### The boy in Roman letters {#s5-reading-boy-sound}
 
@@ -29,19 +31,29 @@ soplívy · schastlívy
 
 ### The boy {#s5-reading-boy}
 
-*Сопливый* literally describes someone with a runny nose. It can also be a disparaging description of someone very young or inexperienced. The English “snot-nosed” has a similar range of meanings.
+*Сопливый* describes a child with a runny nose. It can also disparage someone very young or inexperienced. The word is striking in view of the affection with which the speaker subsequently addresses the boy.
 
-Yesenin places the adjective after the noun, allowing it to rhyme with *счастливый* (“happy”). The usual English word order, “a snot-nosed boy” and “a happy boy,” would put the same noun at the end of both lines.
+In Russian, *сопливый* follows the noun and rhymes with *счастливый* (“happy”). “The boy is so happy” preserves the position of the second adjective. The natural English “a snot-nosed boy” puts the first adjective in the wrong position for the rhyme.
+
+#### The English adjective {#s5-reading-snot-nosed}
+
+“Snot-nosed” has a similar range of meanings. It can describe the child’s appearance or dismiss him as too young to know much.
 
 ### Happiness {#s5-reading-happiness}
 
-The opening associates joy with insensitivity. The only person explicitly described as happy is a small child.
+The opening associates *радость* (“joy”) with the insensitive. The only person explicitly described as happy, *счастливый*, is a small child.
 
-We read his happiness as a consequence of his innocence. The speaker’s subsequent warning against examining his own soul suggests what he believes might deprive the boy of it.
+We read the boy’s happiness as a consequence of his innocence. The subsequent warning suggests that the speaker believes the boy can preserve it by refraining from examining his own feelings.
+
+Yesenin uses different words for joy and happiness. Repeating “joy” here would make the connection with the opening more explicit than it is in Russian.
 
 ### The first two syllables {#s5-reading-rhythm}
 
-Two unstressed syllables introduce the boy. In the last line, only the words for “picks” and “nose” have strong natural stresses. In our reading the opening “and” carries a much lighter beat.
+The first stanza begins each line on a stress. The stanza introducing the boy begins with two unstressed syllables, *А на*, before the first beat on *у́лице*.
+
+The final line also has a relatively weak opening. In ordinary speech only the words for “picks” and “nose” receive prominent stresses.
+
+Insisting on three equally strong beats in the English would make this description more emphatic than it sounds in Russian.
 
 ### The paired adjectives in Roman letters {#s5-reading-rhyme-sound}
 
@@ -49,23 +61,31 @@ soplívy · schastlívy
 
 ### The paired adjectives {#s5-reading-rhyme}
 
-In this stanza the strongest rhyme falls on the odd lines. *Сопливый* and *счастливый* share their entire stressed ending, *-ли́вый*.
+In the stanza about the boy, the strongest rhyme occurs on the first and third lines. *Сопливый* and *счастливый* share the entire ending *-ли́вый*, including the consonant preceding the stressed vowel.
 
-The even lines end in *сух* (“dry”) and *носу* (“nose”), a much looser correspondence. The change in the rhyme pattern gives particular prominence to the two adjectives describing the boy.
+The even lines, *сух* (“dry”) and *носу* (“nose”), have a much weaker correspondence.
+
+The reversal gives particular prominence to the association between the boy’s appearance and his happiness. Preserving that emphasis requires an English rhyme between the two descriptions of the boy, even at the expense of the usual even-line rhyme.
 
 ## Translating the stanza
 
 ### Repeating “street” {#s5-reading-in-the}
 
-We repeated “street” across the break to keep the shift from the scene to the child in it. “In the” gives us two unstressed syllables before the first beat.
+“In the street” repeats the preceding stanza’s final word and supplies two unstressed syllables before the first beat.
+
+We omitted the opening Russian conjunction *А*, which marks the change of subject, relying on the stanza break to make the transition clear.
+
+We preferred the more informal “kid” to “boy” for the speaker’s initial description of the child.
 
 ### Drippy and happy {#s5-reading-drippy}
 
-“Snot-nosed kid” preserved the disparaging connotation of *сопливый*, but it left us repeating “kid” at the ends of both lines.
+“Nose runny” and “so sunny” gave us an exact rhyme. We rejected “sunny” because it associated the boy’s happiness with the preceding stanza’s sunlight.
 
-“Runny” and “sunny” gave us an exact rhyme. We rejected “sunny” because it introduced an association between the boy’s happiness and the preceding stanza’s sunlight.
+“Nose drippy” allows the adjective to come last and provides a partial rhyme with “happy.” We lose much of the dismissive connotation of *сопливый*.
 
-“Drippy” preserves the physical description and gives us a partial rhyme with “happy.” We lose much of the dismissive connotation of the Russian adjective.
+#### The repeated noun {#s5-reading-kid-rhyme}
+
+One draft paired “a snot-nosed kid” with “such a happy kid.” The repeated noun occupied the position where the Russian adjectives rhyme.
 
 ### The short line {#s5-reading-short-line}
 

@@ -206,6 +206,9 @@ class Edition:
             quote = f'<div class="translation-quote"><small>In the translation</small>{verse}</div>' + quote
         if shot.get('aside'):
             note += f'<aside class="context">{rich(shot["aside"])}</aside>'
+        if support := shot.get('support'):
+            note += (f'<details class="support"><summary>{prose(support["label"])}</summary>'
+                     f'{rich(support["text"])}</details>')
         labels = f'<div class="tags">{tags(names)}</div>' if names else ''
         caption = f'<div class="caption">{quote}{self.comparison(shot)}{note}{labels}</div>'
         return f'''<section class="take {presets}{flags}" id="{key}" {attrs}

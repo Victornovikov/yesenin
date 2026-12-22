@@ -19,23 +19,29 @@ Takes the denial back, and arrives at the tavern.
 
 ### The reversal {#s2-reading-reversal}
 
-The last word of the first stanza, *жаль*, opens the second. It occurs first in the negative and then in the affirmative.
+By moving *мне* (“to me”) from the first position to the second, Yesenin places *жаль* at the very end of one stanza and the very beginning of the next. The same word expresses first the absence of pity and then its presence.
 
-A natural English rendering, “I pity no one. I pity myself a little,” preserves the contradiction but moves the repeated word to the same position in both sentences. The abrupt ending and the repetition across the stanza break disappear.
+English normally places the subject before the verb. “I pity no one. I pity myself a little” preserves the contradiction but loses the immediate repetition. Reproducing it requires restructuring both English lines.
+
+#### The impersonal construction {#s2-reading-impersonal}
+
+Russian expresses pity here through an impersonal construction. *Мне жаль* means roughly “I feel sorry,” although *мне* is literally “to me.” The person experiencing the feeling is in the dative case. This allows *мне* to follow *жаль* as easily as it precedes it.
 
 ### Pity for the dogs {#s2-reading-homeless}
 
-He qualifies his pity for himself with “a little.” He adds no such qualification when he speaks of the homeless dogs.
+The speaker qualifies his admission of self-pity with *немного* (“a little”). His sympathy for the homeless dogs is unqualified. The distinction suggests a greater reluctance to acknowledge his own suffering than that of the animals.
+
+The English needs to preserve this difference while maintaining the parallel construction of the two lines.
 
 #### Context {#s2-reading-homeless-context}
 
-Applied to a person, “dog” can be an insult in Russian. In [another poem from the same cycle](https://rvb.ru/20vek/esenin/pss7/vol1/poems/097.html), Yesenin’s speaker would give a dog his best necktie.
+In [another poem from the same cycle](https://rvb.ru/20vek/esenin/pss7/vol1/poems/097.html), the speaker describes having no friends among people and being willing to give a dog his best necktie.
 
 ### The road as subject {#s2-reading-road}
 
-The road is the grammatical subject of the sentence. The speaker is its object. He describes his arrival at the tavern as something that happened to him.
+The road is the grammatical subject of the sentence. The speaker is its object. As in the opening lines, the grammatical construction leaves his own agency unspecified.
 
-“I went straight to the tavern” would be more idiomatic in English but would give the speaker a more active role.
+“I went straight to the tavern” would give him a more active role. “That led me to the tavern” would suggest that his pity caused him to drink. Neither is explicit in the Russian.
 
 ### Dogs and tavern in Roman letters {#s2-reading-dogs-sound}
 
@@ -43,23 +49,37 @@ sobák · kabák
 
 ### Dogs and tavern {#s2-reading-dogs}
 
-*Собак* (“dogs”) and *кабак* (“tavern”) form an exact rhyme. Both words end on a stressed syllable with a final *k* sound.
+*Собак* (“dogs”) and *кабак* (“tavern”) form an exact rhyme. Both words end on a stressed syllable with a hard *k* sound. Yesenin achieves this with ordinary vocabulary and natural word order.
 
-Neither “dogs” nor “tavern” offers an obvious English rhyme that would preserve the meaning of the other line.
+In English, “dogs” and “tavern” share neither their final sounds nor their stress patterns. Reproducing the rhyme requires changing the vocabulary or rearranging the words within each line. A third possibility is to accept a less exact rhyme.
 
 ## Translating the stanza
 
 ### Repeating “sorry for” {#s2-reading-repeat-sorry}
 
-“Sorry for” ends the first stanza and begins the next two lines. English repeats the phrase identically three times. Russian varies the third occurrence slightly, from *жаль* to *жалко*.
+“Sorry for” ends the first stanza and begins the next two lines. The repetition is slightly more regular than in Russian, where *жаль* becomes *жалко* on its third occurrence.
+
+We restored the repeated “Sorry for” and retained the qualification only in the line about himself.
+
+#### The limit on sympathy {#s2-reading-nothing-more}
+
+An earlier draft read “Sorry for myself, a little, / For stray dogs, nothing more.” The addition of “nothing more” restricted the speaker’s sympathy a second time.
 
 ### Home and hole {#s2-reading-no-home}
 
-“Dogs with no door” invented a detail for the rhyme. “With no home” restores the meaning. “Drinking hole” gives us a colloquial alternative to “tavern,” a stressed ending and a partial rhyme with “home.”
+“Homeless dogs” would leave us looking for a rhyme with “dogs.” Rephrasing it as “dogs with no home” allowed us to use a different rhyme word without changing the meaning.
+
+Our earlier “dogs with no door” had introduced a detail absent from the Russian.
+
+“Drinking hole” preserves the colloquial register and final stress of *кабак*. “Home” and “hole” share a stressed vowel, although their final consonants differ.
 
 ### The second “straight” {#s2-reading-straight}
 
-An earlier draft read “This straight road has led me / Straight to a drinking hole.” Repeating “straight” exaggerated the irony already present in the Russian. We replaced “Straight to” with “Into.”
+The expression “a straight road” can suggest an honest course of conduct. Its destination here is a tavern.
+
+Our earlier “This straight road has led me / Straight to a drinking hole” emphasised the irony twice. We replaced “Straight to” with “Into.”
+
+We also retained the road as the subject. An earlier “That led me” had suggested a causal relationship between the speaker’s pity and his drinking.
 
 ## Sound and meaning
 

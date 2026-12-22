@@ -23,17 +23,23 @@ The opening stanza establishes the rhythm, emotional tone and central themes of 
 
 ### The repeated verb and the dative {#s1-reading-given}
 
-The repeated *дается* (“is given”) suggests that joy and sorrow are beyond our control.
+The repeated *дается* (“is given”) suggests that happiness and sorrow depend on one’s temperament and are largely beyond one’s control.
 
-All four lines begin in the dative case — “to the coarse,” “to the tender,” “to me,” “to me.” The speaker introduces himself in the same grammatical position as the two groups he has just described.
+All four lines begin in the dative case — “to the coarse,” “to the tender,” “to me,” “to me.” The speaker occupies the same grammatical position as the recipients of joy and sorrow, without saying which group he belongs to.
 
-The literal “To me nothing is needed” preserves this construction at the expense of natural English. “I need nothing” and “I pity no one” preserve the parallelism of the last two lines but lose their grammatical connection with the first two.
+Natural English expressions such as “I need nothing” and “I pity no one” make the speaker the grammatical subject and lose the parallel construction of the four lines.
+
+#### Rough and tender {#s1-reading-temperaments}
+
+*Грубый* can describe insensitivity as well as bad manners. Its opposite here is *нежный*, “tender.”
 
 ### Nothing and nobody {#s1-reading-nothing}
 
-*Ничего* (“nothing”) and *никого* (“nobody”) differ only in the middle syllable. Both have three syllables, with the stress on the last. Substituting one for the other leaves the rhythm of the two lines almost identical.
+*Ничего* (“nothing”) and *никого* (“nobody”) differ only in the middle syllable. Both have three syllables, with the stress on the last.
 
-Their usual English equivalents, “nothing” and “no one,” have less in common phonetically.
+The similarity in sound and construction gives the speaker’s denial of any need and his denial of any sympathy equal emphasis.
+
+“Nothing” and “no one” both begin on a stressed syllable. Preserving the Russian rhythm requires changing the placement of the surrounding words.
 
 ### Sorrow and pity in Roman letters {#s1-reading-sorrow-sound}
 
@@ -41,27 +47,35 @@ pechál’ · zhál’
 
 ### Sorrow and pity {#s1-reading-sorrow}
 
-*Печаль* (“sorrow”) and *жаль* (“pity”) form an exact rhyme. Both end on a stressed syllable.
+*Печаль* (“sorrow”) and *жаль* (“pity”) form an exact rhyme. The monosyllabic *жаль*, followed by a full stop, gives the speaker’s denial a particular finality. This makes his immediate contradiction of it in the following stanza more pronounced.
 
-The monosyllabic *жаль*, followed by a full stop, gives the stanza a particularly abrupt ending. The most obvious English equivalents, “sorrow,” “sadness” and “pity,” all end on an unstressed syllable.
+The difficulty in English begins even before we attempt to find a rhyme. The most obvious equivalents, “sorrow,” “sadness” and “pity,” all end on an unstressed syllable.
 
 ### Three beats {#s1-reading-beat}
 
-The Russian form is a three-beat *dolnik*. In the first line, two unstressed syllables separate the first two beats and just one separates the next two. The intervals vary throughout the poem.
+The Russian form is a three-beat *dolnik*. The number of unstressed syllables between successive beats varies. In *Гру́бым даётся ра́дость*, two unstressed syllables separate the first two beats and one separates the next two.
 
-This variation allows Yesenin to maintain a recognisable rhythm while using ordinary speech. In English, we can preserve the number of beats more readily than their exact distribution.
+We chose to preserve the number of beats while allowing greater variation in the English intervals.
+
+#### The opening line in English {#s1-reading-intervals}
+
+In “**Joy** is **giv**en to the **rough**,” the corresponding intervals are one and three. Both lines have three beats, but their internal rhythms differ considerably.
 
 ### The rhyme scheme {#s1-reading-pattern}
 
-In most stanzas the strongest rhyme connects the second and fourth lines. The first and third are generally less closely matched. The stanza about the boy reverses that arrangement.
+In most stanzas the second and fourth lines rhyme more closely than the first and third. The stronger rhyme also tends to fall on a stressed final syllable, giving the stanza a distinctive ending.
+
+Reproducing both pairs exactly would make the English more regular than the Russian. We therefore gave priority to the even-line rhymes, with a separate treatment for the stanza about the boy.
 
 ## Translating the stanza
 
 ### Opening stresses {#s1-reading-first-beat}
 
-Our first draft began “The rough are given joy / The tender are given sorrow.” It preserved the order in which Yesenin introduces the recipients and the emotions, but both lines began with an unstressed article.
+We chose “rough” because it can describe a lack of sensitivity as well as bad manners, preserving the contrast with “tender.”
 
-Moving “Joy” and “Sorrow” to the beginning restored the strong opening stresses. We lost their position at the ends of the lines.
+Our first draft began “The rough are given joy, / The tender are given sorrow.” Both lines began with an unstressed article, weakening the emphatic opening of the Russian.
+
+Moving “Joy” and “Sorrow” to the beginning restored the initial stresses. It also removed “sorrow” from the position where it would have to rhyme with the last line.
 
 ### Is given {#s1-reading-is-given}
 
@@ -69,11 +83,13 @@ Moving “Joy” and “Sorrow” to the beginning restored the strong opening s
 
 ### Sorry for {#s1-reading-sorry-for}
 
-“Pity” is the most direct equivalent of *жаль*. “Care for” suggests affection and weakens the sense of pity.
+“No one I’m sorry for” allows the next stanza to begin with the familiar expression “Sorry for myself.” It also introduces a partial echo of “sorrow.”
 
-We chose “sorry for” because it can be repeated across the stanza break and because “sorry” echoes “sorrow.”
+We lose the exact rhyme. The final beat falls on the preposition “for,” giving the denial less finality immediately before the speaker contradicts it.
 
-The exact rhyme disappears, and in our scansion the final stress falls on the preposition “for.” Even when stressed, it gives the stanza a less decisive ending than *жаль*.
+#### Alternatives to “sorry for” {#s1-reading-pity-alternatives}
+
+“I pity no one” is a direct translation, but it places “pity” in the middle of the line. “No one I care for” allows the phrase to occur at the end, although “care for” suggests affection more readily than pity.
 
 ## Sound and meaning
 
