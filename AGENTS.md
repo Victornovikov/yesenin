@@ -13,6 +13,32 @@ Yesenin is a close reading of Russian poetry through the process of translating 
 
 The rules for this translation came from drafts that failed. Leave the source of the speaker’s pain unstated, preserve the poem’s own connections between stanzas, keep its direct statements, and let low words land where they have force. Give each word a job beyond filling a beat or reaching a rhyme. Keep dialect markers proportionate to the Russian. Derive each new poem’s rules from its own reading and attempts.
 
+## Editorial standards for commentary
+
+Write as a translator documenting a close reading for an English-speaking reader who may know no Russian. Use precise, ordinary English. Use established literary and linguistic terms when they help, and explain them through the lines on screen.
+
+### What a note should add
+
+- Identify a specific feature of the language, verse or cultural context. Explain what it contributes to this passage. Assume the reader can already see the highlighted words and read the literal gloss.
+- Where translation is difficult, say exactly what needs preserving and why natural English makes that difficult. Show the difference with a short example. In the close reading, establish the problem. In the translation section, use the recorded drafts and choices to explain the decision and its cost.
+- Distinguish textual observations from interpretations. Support readings with specific words or constructions. Leave motives, causes and symbolic meanings open where the evidence is inconclusive.
+
+### Style
+
+- State the point directly. Avoid rhetorical questions, instructions to the reader (“Listen”, “Notice”, “Look at”), manufactured suspense and dramatic reveals.
+- Use complete sentences. Avoid poetic imitation, fragments for emphasis and clever closing lines. Explain how the verse produces an effect without trying to reproduce it in the commentary.
+
+### Examples from editorial review
+
+| Rejected wording | More useful commentary |
+| --- | --- |
+| “On the very next beat, he takes it back.” | “The last word of the first stanza, *жаль*, opens the second. It occurs first in the negative and then in the affirmative.” |
+| “Who hands out these gifts?” | “The repeated *дается* (‘is given’) leaves the giver unspecified. ‘Are destined for’ makes the suggestion of fate explicit.” |
+| “The adjectives are doing the work.” | “In this stanza the strongest rhyme falls on the odd lines, linking the two descriptions of the boy, *сопливый* and *счастливый*.” |
+| “How far should the boy put his finger in?” | “An adult would usually tell a child to stop picking his nose. The speaker encourages him twice and calls him *мой милый* (‘my dear’).” |
+
+Before accepting a note, check each sentence against the verse, the highlights and the surrounding notes. Cut paraphrase, repetition and anything written primarily for effect. Merge or remove a note if it has too little substance to justify a separate stop in the reading.
+
 ## Record the translation
 
 Use `collection.yaml` for cycle order. For a Russian-only release, record the source, date, rights and `status: wip` in `poem.yaml` and put the entire original in `original.ru.txt`. Keep its URL and stanza anchors as the edition grows. Keep `wip` internal. The reader-facing label is “Russian only”. Add translation records as the work proceeds. See the [progressive publishing plan](plans/COLLECTION-AND-PROGRESSIVE-PUBLISHING.md) for future stages.
@@ -36,7 +62,7 @@ Use Option B for every stanza under `poems/<slug>/stanzas/NN/`. Victor can edit 
 
 ## Site and verification
 
-GitHub Pages serves `docs/` from main. `tools/edition.py` assembles the sources. `tools/build.py` generates the cycle in `docs/index.html` and `docs/poems/index.html` and each poem at `docs/<slug>/index.html`. Keep the historical root bookmarks pointing at the poem named by `legacy_reader`. For a full reading the builder generates HTML with embedded reading data, the standalone `docs/data/<slug>.js` export and `poems/<slug>/path.yaml` for the public “Drafts and decisions” link. Never hand-edit generated outputs. The current edition has seven quatrains, 62 guided positions, the full comparison, the English poem and the appendix.
+GitHub Pages serves `docs/` from main. `tools/edition.py` assembles the sources. `tools/build.py` generates the cycle in `docs/index.html` and `docs/poems/index.html` and each poem at `docs/<slug>/index.html`. Keep the historical root bookmarks pointing at the poem named by `legacy_reader`. For a full reading the builder generates HTML with embedded reading data, the standalone `docs/data/<slug>.js` export and `poems/<slug>/path.yaml` for the public “Drafts and decisions” link. Never hand-edit generated outputs. The current edition has seven quatrains, 58 guided positions, the full comparison, the English poem and the appendix.
 
 Run from the repository root with Python 3.10+, PyYAML and Node. After changing the poem, gloss or beat marks, run the build once with `--refresh-excerpts` to update only the generated tables inside the Markdown files, then run the checks below.
 

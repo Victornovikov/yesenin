@@ -76,7 +76,7 @@ Every verdict cites the features it `serves` or `breaks`. That link is what lets
 
 ## Presenting the reading
 
-Edit `presentation/screenplay.yaml` for the seven acts. The builder uses `tools/screenplay.py` and `tools/page.html` to generate two continuous readings, 62 guided positions and the appendix. The earlier scenes in `presentation/essay.yaml` are retained for reference. Its artwork, performance reference, chapter metadata and assessment still feed the reader. Pronunciations are provisional.
+Edit `presentation/screenplay.yaml` for the seven acts. The builder uses `tools/screenplay.py` and `tools/page.html` to generate two continuous readings, 58 guided positions and the appendix. The earlier scenes in `presentation/essay.yaml` are retained for reference. Its artwork, performance reference, chapter metadata and assessment still feed the reader. Pronunciations are provisional.
 
 Each shot has an ID such as `v04-3`, a move and a desktop `view`. Optional `laptop` and `phone` values change the framing. Line ranges count from one across the poem. Commas separate distant passages. The `through` field records the last completed English line. An `earlier` entry such as `5.4.1-3` selects the first three lines of the fourth English draft of stanza 5. The `redirects` map preserves links to merged shots. Each `focus` entry selects a named alignment. The builder checks the quoted phrases against the Russian, gloss and verse.
 

@@ -23,7 +23,7 @@ He asks the men why they are swearing and calls them devils in the same sentence
 
 ### The defensive question {#s3-reading-retort}
 
-“Or” makes his second question sound defensive. He insists that he, too, is a son of the country. We never hear what the others have said to him.
+The second question begins with *иль* (“or”), as though the speaker were responding to an objection. His insistence that he too is a son of the country suggests that his right to belong has been called into question. The poem leaves the circumstances of the argument unspecified.
 
 ### The manuscript {#s3-reading-manuscript}
 
@@ -35,15 +35,15 @@ straný · shtaný
 
 ### Country and pants {#s3-reading-country}
 
-“Country” rhymes with “pants.” His claim to belong rests on a shared humiliation. Each of them has pawned his trousers for a drink.
+The expression *сын страны* (“son of the country”) belongs to an elevated, patriotic register. Yesenin rhymes *страны* (“country”) with *штаны* (“pants”), an ordinary, colloquial word.
 
-### The unanswered question {#s3-reading-silence}
-
-The poem records no reply. In the next stanza the speaker is looking at the windows.
+The contrast is particularly effective because the two words sound so similar. Preserving the difference in register and the exact rhyme presents two separate difficulties in English.
 
 ### Line endings {#s3-reading-rhythm}
 
-In the tavern, the first and third lines continue for two syllables after the last stress. The second and fourth end on the stress. Long and short endings alternate throughout the exchange.
+The first and third lines continue for two syllables after the final stress. The second and fourth end on the stress itself.
+
+This alternation produces a pronounced difference in the length of the line endings. An English line ending in “pawned,” for instance, would lose both unstressed syllables of *закладывал*.
 
 ## Translating the stanza
 
@@ -53,11 +53,13 @@ In the tavern, the first and third lines continue for two syllables after the la
 
 ### Moving “or” {#s3-reading-or}
 
-Moving “or” to the end made the question more confrontational in spoken English. It also put “not” in position to rhyme with “shot.”
+We replaced the opening “Or” with the more confrontational English construction “Am I … or not?” This allowed us to end the line with a stressed monosyllable that rhymes exactly with “shot.”
 
 ### Shirt and shot {#s3-reading-shirt}
 
-“The shirt off his back” conveys how much the man has given up. We lose the comic rhyme between “country” and “pants.” English adds the repeated *sh* of “shirt” and “shot.”
+“The shirt off his back” is a familiar English expression for giving up one’s last possession. It also introduces the repeated *sh* sound in “shirt” and “shot.”
+
+We retain an exact rhyme in “not” and “shot” but lose the comic incongruity of rhyming “country” with “pants.”
 
 ## Sound and meaning
 
@@ -67,7 +69,7 @@ Yesenin changed “Or I” to “Each of us” in a draft. The men share the hum
 
 ### Sound cue {#s3-cue}
 
-Listen for straný (country) and shtaný (pants). The rhyme brings a lofty claim down to earth.
+Straný (“country”) and shtaný (“pants”) rhyme exactly despite the difference in register between the patriotic expression and the ordinary word for trousers.
 
 ### страны and штаны {#s3-pair-3}
 
@@ -79,7 +81,7 @@ He claims a place among his countrymen through their shared experience of pawnin
 
 ### Line 4 · a small glass {#s3-thread-4-1}
 
-A single small glass is the price received for the clothes.
+The Russian specifies a single small glass of liquor in exchange for the trousers.
 
 ### Line 4 · pants {#s3-thread-4-2}
 
@@ -97,7 +99,7 @@ The only stanza spoken to the room, and the only one with questions.
 
 #### Assessment {#s3-address}
 
-The voice turns outward. The men in the room can hear the question.
+The shift to the second person marks the first direct address in the poem. English preserves it with “you” and “bastards.”
 
 ### The swear word
 
@@ -111,7 +113,7 @@ The modern equivalent in function. The literal word reads as a joke in an Englis
 
 #### Assessment {#s3-swear}
 
-A religious insult makes way for something we can imagine hearing across a bar.
+We chose “bastards” because “devils” sounded implausible to us as an insult in a modern English bar.
 
 ### Answering a charge
 
@@ -125,7 +127,7 @@ From the start of the line to a tag at the end.
 
 #### Assessment {#s3-retort}
 
-The small word of challenge at the start of the Russian waits until “or not?” to declare itself.
+The defensive tone of the opening *иль* (“or”) moves to the final “or not?” in English.
 
 ### The only "we"
 
@@ -145,7 +147,7 @@ Habitual past. A shared record, not tonight's event.
 
 #### Assessment {#s3-habitual}
 
-A past act stands on the record of every man here. They needn’t all have pawned their clothes tonight.
+“Has pawned” leaves the occasion unspecified. The speaker claims that each man has done this at some point.
 
 ### One small glass
 
@@ -155,7 +157,7 @@ A single small glass. The price is the insult.
 
 #### Assessment {#s3-small-price}
 
-All that clothing goes for one small measure of drink.
+The singular “a shot” preserves the small quantity of liquor for which the clothes were pawned.
 
 ### Pawned pants
 
@@ -169,7 +171,7 @@ The ready-made English idiom. A shirt is more dignified than pants, so the line 
 
 #### Assessment {#s3-pants}
 
-The familiar English phrase makes the sacrifice plain. It puts a different garment on the man.
+“The shirt off his back” conveys the extent of the sacrifice but loses the comic detail of pawning one’s trousers.
 
 ### Country rhymes with pants
 
@@ -183,7 +185,7 @@ The rhyme is exact and hard, but "son" is no longer the rhyme word.
 
 #### Assessment {#s3-bathos-rhyme}
 
-The precise sound of English “not” and “shot” keeps the snap. Country and pants no longer collide at the line ends.
+“Not” and “shot” form an exact rhyme on stressed monosyllables. The rhyme loses the contrast in register between *страны* and *штаны*.
 
 ### Lines that spill over
 
@@ -193,13 +195,13 @@ Odd lines end in three-syllable words, so the loudest stanza spills over.
 
 #### Assessment {#s3-spill}
 
-Russian lets two light syllables trail the last beat of each odd line. English shortens the first tail and cuts off the second.
+Russian places two unstressed syllables after the last beat of each odd line. English has one after the stressed syllable of “bastards” and none after “pawned.”
 
 ## Word choices
 
 ### дьяволы {#s3-c1}
 
-“Bastards” sounds like a plausible challenge in this room. “Dogs” would strike the strays he has just pitied. “Swine” puts him above the men.
+“Bastards” sounded plausible between men speaking familiarly. “Dogs” would introduce an insult using the word for the animals the speaker has just pitied.
 
 ### штаны {#s3-c2}
 
@@ -207,18 +209,18 @@ The English expression conveys how little they have left to give. It costs us th
 
 ### за рюмку {#s3-c3}
 
-A shot tells us exactly what he pawned the shirt for. “Just one” leaves us guessing.
+“A shot” identifies the drink and specifies the quantity. “Just one” leaves the reader to supply the noun.
 
 ## Draft commentary
 
 ### Draft 1 {#s3-d1}
 
-The men sound oddly mild as “devils”. The trousers are hard to believe in this English idiom, and we never learn what “just one” buys.
+“Devils” sounded mild in English, and “just one” left the drink unnamed. We also found the reference to pawning trousers less convincing in English.
 
 ### Draft 2 {#s3-d2}
 
-We can hear him swear and see the shot. The trousers still feel less natural than an English expression for parting with everything.
+“Bastards” and “a shot” clarify the insult and the price. We preferred an English idiom for giving up one’s last possession to the literal “pants.”
 
 ### Draft 3 {#s3-d3}
 
-“The shirt off his back” says how much he gave. Turn the question round and it demands an answer. “Not” meets “shot”.
+“The shirt off his back” conveys the extent of the sacrifice. Ending the question with “or not?” makes it more confrontational and gives us an exact rhyme with “shot.”

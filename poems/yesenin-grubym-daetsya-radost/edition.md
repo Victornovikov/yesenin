@@ -8,7 +8,7 @@ An attempt to analyze and translate a single poem by Sergei Yesenin.
 
 ### Scope {#project-2}
 
-We begin with the Russian original and a literal, line-by-line English translation. We then examine how rhythm, rhyme, vocabulary and imagery contribute to the poem’s meaning and how these considerations shaped our translation into English verse.
+The Russian original is accompanied by a literal, line-by-line English translation. We examine the poem’s rhythm, rhyme, vocabulary and imagery, and explain the difficulties of reproducing them in English verse.
 
 ### Sergei Yesenin {#introduction-1}
 
@@ -20,7 +20,7 @@ Written in 1923, *Joy is given to the rough* belongs to *Moscow of the Taverns* 
 
 ### Reception {#introduction-3}
 
-The cycle was among the most controversial works of Yesenin’s career. Some contemporary critics saw in it the decline of a village poet who had lost his bearings in the city. Others considered it a significant development in his lyric poetry.
+Although the poem belongs to *Moscow of the Taverns*, it was omitted from the separate collection published under that title in 1924. It appeared later that year in *Poems (1920–24)*, as the fourth of five poems in the section bearing the same name.
 
 ### The review {#introduction-4}
 
@@ -38,32 +38,40 @@ The hyphen in *is-given* shows that both English words translate a single Russia
 
 ### Assessment {#assessment}
 
-The abrupt reversal works. The hardest losses come where the sound makes two ideas inseparable.
+The English preserves the repetition across the first stanza break, most of the three-beat rhythm and the physical image of the soul as an opening.
+
+The principal losses are the abrupt ending of the first stanza, the close rhyme between the two descriptions of the boy and the elevated register of *рать* in the final stanza.
 
 ### Register {#reading-register}
 
-A straight road leads to a tavern. A son of the country pawns his pants. A “host” of bottles supplies corks. Twice the contrast between elevated and everyday language takes the form of a rhyme, *страны / штаны* and *рать / затыкать*.
+Yesenin repeatedly combines elevated vocabulary with ordinary or coarse expressions. The patriotic *сын страны* (“son of the country”) occurs alongside *штаны* (“pants”). The archaic *рать* (“host”) describes bottles.
+
+In both passages, rhyme reinforces the contrast. A translation that consistently adopts a dignified literary vocabulary would lose this variation in the speaker’s voice.
 
 ### Translation priorities {#reading-priorities}
 
-We wanted to keep the abrupt changes of register, the three beats and the repetitions across stanzas. Our first difficulty was *жаль*. The English had to echo the word for sorrow and repeat the denial’s last words at the start of the next stanza.
+We set out to preserve the three stresses per line, the changes of register and the repetitions across stanza breaks.
+
+The first difficulty was *жаль*. We needed an English equivalent that could end the stanza abruptly, rhyme with the word for sorrow and be repeated at the beginning of the following line.
 
 ### An echo in English {#reading-new-echo}
 
-Choosing “drinking hole” introduced a sound that links the dogs’ missing home, the tavern, the boy’s nose and the soul. “Hole” and “whole” sound identical. The English suggests an opening before the speaker mentions his soul.
+“Home,” “hole,” “nose,” “whole” and “soul” share a stressed vowel in English. “Hole” and “whole” are pronounced identically.
+
+This sequence has no direct equivalent in the Russian. It introduces a further sound association between the tavern and the final image of the soul as an opening.
 
 ## Translation and sources
 
 ### Finding the drafts and evidence {#appendix-1-1}
 
 Translation and sources
-The drafts, the evidence behind our reading and an assessment of the English.
+This appendix documents our drafts, the evidence behind our reading and our assessment of the translation.
 
 ## What the English keeps and loses
 
 ### Pity and sorrow {#appendix-2-1}
 
-“Sorry for” repeats across the break. In Russian the words for sorrow and pity rhyme at the ends of two lines. The English echo of “sorrow” in “sorry” is weaker, and “sorry for” has little of the regional association with love.
+“Sorry for” repeats across the stanza break. The English echo of “sorrow” in “sorry” is weaker than the exact Russian rhyme. The final beat falls on the preposition “for,” which gives the line a less abrupt ending than *жаль*.
 
 ### Country and pants {#appendix-2-2}
 
@@ -71,7 +79,7 @@ The drafts, the evidence behind our reading and an assessment of the English.
 
 ### The boy’s two adjectives {#appendix-2-3}
 
-English keeps the two adjectives at line ends, with a weaker resemblance. The repetition from “picking” to “Pick away” survives.
+“Drippy” and “happy” occupy the same positions as the Russian adjectives, but their stressed vowels differ. The repetition of the verb across the stanza break survives in “picking” and “Pick away.”
 
 ### The final rhymes {#appendix-2-4}
 
@@ -85,7 +93,7 @@ Both versions treat the soul itself as an opening. The verb “plug” allows th
 
 ### Draft index {#appendix-4-1}
 
-Seven stanzas, 28 drafts. A rejected line sometimes gave us a word worth saving. Choose a stanza to follow it.
+The 28 drafts are grouped by stanza. Each includes the reasons for keeping or revising particular lines.
 Stanza 1 (4) · Stanza 2 (6) · Stanza 3 (3) · Stanza 4 (2) · Stanza 5 (5) · Stanza 6 (3) · Stanza 7 (5)
 Whole stanza · Follow a line · Compare two drafts
 
@@ -103,13 +111,13 @@ The alternatives we considered and the reasons for our choices.
 
 ### How to read the feature record {#appendix-6-1}
 
-We marked 63 things we hoped to hear or see again in English. Some were sounds. Some were as small as one pronoun. You may count them differently.
+We identified 63 features of the Russian poem. In our assessment, 38 were preserved, 15 changed, two moved and eight lost. We also identified four effects introduced by the English translation. These classifications reflect our editorial judgments.
 All 63 · Carried 38 · Moved 2 · Changed 15 · Lost 8 · Added in English 4
-Carried — same work in the same place.
-Moved — the work turns up elsewhere.
-Changed — another device does some of the work.
-Lost — we heard no equivalent.
-Added in English — something the translation does on its own.
+**Carried.** The same device serves the same purpose in the same place.
+**Moved.** The effect occurs elsewhere in the English.
+**Changed.** A different device reproduces some of the effect.
+**Lost.** We found no equivalent in the translation.
+**Added in English.** The translation introduces an effect absent from the Russian.
 
 ## What English adds
 
@@ -119,7 +127,7 @@ Added in English — something the translation does on its own.
 
 ### Hole and whole {#appendix-7-2}
 
-“Whole” sounds like “hole.” The sound suggests an opening before the soul is mentioned.
+“Whole” and “hole” sound identical. The rhyme of “whole” with “soul” recalls the earlier phrase “drinking hole.”
 
 ### Shirt and shot {#appendix-7-3}
 
@@ -133,11 +141,13 @@ Added in English — something the translation does on its own.
 
 ### The translation method {#appendix-8-1}
 
-Before trying a line we wrote down what we wanted a reader to notice. A claim he takes back. A high word that comes to a low end. A soul that has become an opening in the body.
+Before drafting the translation, we identified the features of the Russian poem that we considered important to preserve. These included the three-beat rhythm, the contrast between elevated and colloquial vocabulary, the reversal of the speaker’s opening declaration and the physical treatment of the soul.
 
-We read [Anton Yakovlev’s translation](https://ruverses.com/sergey-esenin/rude-men-are-good-in-laughing/5342/). His repeated “I pity” carries the reversal. We wanted to preserve both the reversal and the echo of sorrow.
+We compared [Anton Yakovlev’s published translation](https://ruverses.com/sergey-esenin/rude-men-are-good-in-laughing/5342/) with the original. His repetition of “I pity” preserves the reversal. We also wanted to retain the sound association between sorrow and pity.
 
-We started with three strong beats and an exact rhyme on the even lines. We put each draft beside the Russian, marked the beats, followed the recurring words and asked what we could still hear. Sometimes a later line made us open a finished stanza again. The dogs and the tavern ended up sharing a vowel in English. We let that be enough.
+We began with three stresses per line and exact rhymes on the even lines. Each stanza was drafted and revised separately. We compared successive versions with the Russian, marked the stresses and recorded which features each version preserved or lost.
+
+Some of our initial requirements proved incompatible. In the second stanza, for example, we accepted a partial rhyme between “home” and “hole” to preserve the meaning and register of the passage.
 
 ### Rhythm in English verse {#appendix-8-2}
 
@@ -145,31 +155,45 @@ The second and fourth lines of [“Sir Patrick Spens”](https://sites.williams.
 
 ### Rule 1 {#rule-1}
 
-**Leave the cause open.** “That led me” made pity responsible for the drinking. [Read draft 2](#d2-2).
+**Unspecified causes**
+
+In [draft 2 of stanza 2](#d2-2), “That led me” suggested that pity caused the speaker to drink. We restored the road as the subject to leave his motive open.
 
 ### Rule 2 {#rule-2}
 
-**Respect the gap between stanzas.** “Sunny” made the boy an answer to the weather. [Read draft 4](#d5-4).
+**Connections between stanzas**
+
+In [draft 4 of stanza 5](#d5-4), “sunny” associated the boy’s happiness with the sunlight in the preceding stanza. We chose “happy” because the Russian makes no such connection.
 
 ### Rule 3 {#rule-3}
 
-**Make the statement directly.** The word “like” invented a comparison where the street simply moves. [Read draft 1](#d4-1).
+**Literal statements and comparisons**
+
+“Swinging like sweating sun” in [draft 1 of stanza 4](#d4-1) introduced a simile. In the Russian the street itself rolls, so we used “Rolling.”
 
 ### Rule 4 {#rule-4}
 
-**Give the low word the landing.** “Barroom” runs past the stress. “Hole” stops there. [Compare drafts 4 and 5](#d2-4).
+**Register and final stress**
+
+“Barroom” in [draft 4 of stanza 2](#d2-4) ends on an unstressed syllable. “Drinking hole” in [draft 5](#d2-5) preserves the colloquial register and the final stress of *кабак*.
 
 ### Rule 5 {#rule-5}
 
-**Try the first beat at once.** A row of weak openings softened the speaker’s rule. Save the light syllables for a turn that needs them. [Read draft 1](#d1-1).
+**Opening stresses**
+
+All four lines of [draft 1 of stanza 1](#d1-1) began with a weak “The” or “There’s.” Moving “Joy” and “Sorrow” to the beginning of the first two lines restored their initial stresses.
 
 ### Rule 6 {#rule-6}
 
-**Give him one turn of local speech.** “That there” began to sound like an imitation. [Read draft 2](#d6-2).
+**Regional speech**
+
+“That there” in [draft 2 of stanza 6](#d6-2) suggested a particular American dialect. “Don’t you go” allowed us to retain a colloquial inflection without identifying an American region.
 
 ### Rule 7 {#rule-7}
 
-**Let a short line stay short.** We could cut “to the bone” and “goes on” without losing anything the boy did. [Read draft 1](#d5-1).
+**Variations in the number of stresses**
+
+In [draft 1 of stanza 5](#d5-1), “to the bone” and “goes on” lengthened two lines without adding necessary information. We cut both phrases and accepted two strong beats in the last line.
 
 ## Sources and open questions
 

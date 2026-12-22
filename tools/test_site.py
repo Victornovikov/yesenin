@@ -107,13 +107,14 @@ class EditionTests(unittest.TestCase):
 
     def test_english_reveal_schedule(self):
         frames = self.page.frames
-        self.assertEqual(len(frames), 62)
+        self.assertEqual(len(frames), 58)
         self.assertEqual({move for _, move in frames.values()}, set("PIZHCB"))
         self.assertEqual({int(key[1:3]) for key in frames}, set(range(3, 23)))
         self.assertEqual(self.page.classes['map'], 0)
         self.assertEqual(self.page.classes['return-map'], 0)
         self.assertEqual(self.page.classes['earlier-verse'], 13)
-        for old, new in {'v04-2': 'v04-3', 'v04-4': 'v04-3', 'v15-2': 'v15-1',
+        for old, new in {'v03-4': 'v03-3', 'v04-2': 'v04-3', 'v04-4': 'v04-3', 'v15-2': 'v15-1',
+                         'v06-4': 'v07-1', 'v09-2': 'v09-1', 'v10-2': 'v10-3',
                          'v23-3': 'combined', 'v24-1': 'english', 'v24-2': 'english'}.items():
             self.assertEqual(self.page.aliases[old], new)
         self.assertEqual(list(frames)[list(frames).index('v04-1') + 1], 'v04-3')

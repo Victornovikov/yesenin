@@ -19,11 +19,7 @@ Alone with the bottles. What the drinking is for.
 
 ### Exhaustion {#s7-reading-exhaustion}
 
-*Я уж готов* can suggest both drunkenness and being completely finished. The pauses and the admission that follows, “I am timid,” make him sound exhausted and vulnerable.
-
-### The bottles {#s7-reading-bottles}
-
-*Рать* is an elevated, old-fashioned word for a multitude. Here it describes bottles. The next line concerns the ordinary corks he collects.
+*Я уж готов* can mean that the speaker is drunk or that he is completely finished. The repetition of *я* (“I”), the pauses and his admission of timidity suggest physical and emotional exhaustion.
 
 ### The rhyme in Roman letters {#s7-reading-rhyme-sound}
 
@@ -31,23 +27,29 @@ rat’ · zatykát’
 
 ### The rhyme {#s7-reading-rhyme}
 
-The elevated noun *рать* rhymes with the everyday verb *затыкать*, to plug or stop up. The contrast in register extends to the final word of the poem.
+*Рать* is an elevated, old-fashioned word for a multitude. Here it describes a collection of bottles.
+
+Yesenin rhymes it with *затыкать*, the everyday verb for plugging or stopping something up. The contrast between elevated and ordinary vocabulary occurs again in the final rhyme.
 
 ### The corks {#s7-reading-corks}
 
-The boy can go on picking his nose. Perhaps the speaker has already picked at his own feelings so much that he needs something to close the opening.
+The speaker describes the soul in physical terms. The warning to the boy suggests that a finger could enter the soul as it enters the nose. The speaker proposes to stop up his own soul with a cork.
+
+Phrases such as “examine your feelings” or “numb my feelings” would obscure the physical connection between the two stanzas.
 
 ### The pronouns {#s7-reading-pronouns}
 
-“Your own soul.” “I already…” “My soul.” Immediately after warning the boy, the speaker describes his own condition. *Уж* (“already”) suggests the warning comes too late for him.
+The change from *свою* (“your own”) to *мою* (“my”) connects the warning to the boy with the speaker’s own condition. The word *уж* (“already”) suggests that he may have done precisely what he is advising the boy against.
 
 ### Drinking {#s7-reading-ending}
 
-We read the drinking as an attempt to stop feeling. The man who claimed to pity nobody has shown pity for himself, sympathy for stray dogs and tenderness towards a stranger’s child. Now he wants to stop up his own soul.
+The speaker initially denies feeling pity. His sympathy for the dogs and his affection for the boy contradict that denial.
+
+We understand his drinking as an attempt to suppress feelings that have become painful to him. The poem leaves the cause of that pain unspecified.
 
 ### The pauses {#s7-reading-rhythm}
 
-The three beats continue in the final stanza. The ellipses break up the speaker’s delivery within that rhythm.
+The ellipses divide the first line into two incomplete-sounding utterances. In our scansion, the line still has three beats. Yesenin conveys the speaker’s exhaustion without abandoning the established rhythm.
 
 ## Translating the stanza
 
@@ -61,17 +63,19 @@ The three beats continue in the final stanza. The ellipses break up the speaker�
 
 ### Plug {#s7-reading-plug}
 
-A patch repairs a damaged surface. A cork closes an opening. “Plug” preserves the physical connection between the bottles, the corks and the soul itself.
+Our first draft read “Plugging the holes in my soul.” This introduced a distinction between the soul and the holes in it. In Russian, the soul itself is what the speaker intends to plug.
+
+We also considered “patch.” A patch repairs a damaged surface, whereas a cork closes an opening. “Plug” preserves the physical meaning of the Russian verb.
 
 ## Sound and meaning
 
 ### Combined reading {#s7-joint}
 
-The Russian word for a host of bottles rhymes with the act of plugging. English sacrifices that grandeur for “line” and “mine.” The speaker’s “my soul” answers his warning about “your own.”
+The elevated noun рать rhymes with the everyday verb затыкать. “Line” and “mine” preserve the exact rhyme but lose the contrast in register. The change from “your own” to “mine” connects the speaker’s condition with his warning to the boy.
 
 ### Sound cue {#s7-cue}
 
-Rat’ (a multitude) and zatykát’ (to plug) end on the same sound. The grand word for the bottles meets the small, practical verb.
+Rat’ (“a multitude”) and zatykát’ (“to plug”) form an exact rhyme between an elevated noun and an everyday verb.
 
 ### рать and затыкать {#s7-pair-7}
 
@@ -105,7 +109,7 @@ Said of a drunk, it means he has had it. Both drunk and finished.
 
 #### Assessment {#s7-gone}
 
-Drunk and finished can both be heard in “gone”.
+“Gone” can suggest both drunkenness and exhaustion in this context.
 
 ### Already
 
@@ -125,7 +129,7 @@ A flat confession. Closer to fearful than bashful.
 
 #### Assessment {#s7-timid}
 
-He admits to being timid as plainly as he said who gets joy.
+“Timid” retains the direct admission of fearfulness in *я робкий*.
 
 ### "I" three times
 
@@ -139,7 +143,7 @@ Uncontracted, which also slows him down the way a drunk speaks carefully.
 
 #### Assessment {#s7-three-i}
 
-Three starts on the self. English repeats “I am” on either side of the interruption as well as within the broken line.
+The English repeats “I am” three times, preserving the repetition of the Russian pronoun *я*.
 
 ### A grand word for many
 
@@ -153,7 +157,7 @@ Arrangement survives. The multitude and the mock-poetry do not.
 
 #### Assessment {#s7-host}
 
-We see how the bottles stand. We lose the imposing multitude facing him and the grand sound of the word he gives it.
+“In a line” describes the arrangement of the bottles. It loses both the sense of a multitude and the elevated register of *рать*.
 
 ### Empty, unsaid
 
@@ -163,7 +167,7 @@ He does not say they are empty. The reader works it out.
 
 #### Assessment {#s7-empties}
 
-The corks are evidence enough. Neither version tells us exactly how much is left in the bottles.
+The corks suggest that bottles have been opened. Neither version specifies how much remains in them.
 
 ### Plugging the soul itself
 
@@ -173,7 +177,7 @@ He plugs the soul itself, the way a cork closes a bottle. Not holes in it.
 
 #### Assessment {#s7-plug}
 
-He means to stop up his soul. The line needs no additional holes and no explanation of what has been getting in.
+In both versions the soul itself is the direct object of the verb “to plug.”
 
 ### Mine
 
@@ -183,7 +187,7 @@ He means to stop up his soul. The line needs no additional holes and no explanat
 
 #### Assessment {#s7-mine}
 
-The final possessive brings the boy’s warning back to the man. The English makes it the last word.
+The change from “your own” to “mine” connects the speaker’s condition with his warning to the boy. English moves the possessive to the end of the line.
 
 ### Exact closing rhyme
 
@@ -193,7 +197,7 @@ Exact masculine rhyme to close the poem.
 
 #### Assessment {#s7-rhyme-line-mine}
 
-The last sound still closes firmly. Arrangement and possession take the place of a multitude and the act of plugging.
+“Line” and “mine” reproduce the exact end rhyme. The Russian rhyme links a word for a multitude with the verb “to plug.”
 
 ## Word choices
 
@@ -203,29 +207,29 @@ The last sound still closes firmly. Arrangement and possession take the place of
 
 ### робкий {#s7-c2}
 
-Shyness would make him socially awkward. Timidity lets a little fear into his voice.
+We preferred “timid” to “shy” because it more readily suggests fear.
 
 ### рать {#s7-c3}
 
-“Host” has the grandeur. “Patrol” makes soldiers out of the bottles. Add the article to “in line” and we can see an arrangement, with a rhyme for “mine”.
+“Host” preserves the elevated register and the sense of a multitude. “In a line” allows an exact rhyme with “mine” but replaces quantity with arrangement.
 
 ### затыкать {#s7-c4}
 
-A cork can stop up an opening. A patch would make us look for a tear.
+“Plug” describes what a cork does. “Patch” would suggest repairing a tear.
 
 ### бутылок {#s7-c5}
 
-The corks let us infer that the bottles have been opened. Let the reader decide how empty they are.
+The corks imply that bottles have been opened. We omitted “empty” because the Russian leaves their contents unspecified.
 
 ## Draft commentary
 
 ### Draft 1 {#s7-d1}
 
-“Ready” sounds prepared. The invented holes make the soul a leaking vessel. Keep the act of gathering corks.
+“Ready” suggests preparation. “Plugging the holes in my soul” introduces holes where the original treats the soul itself as an opening.
 
 ### Draft 2 {#s7-d2}
 
-“Patrol” marches the bottles through the room. What matters here is how many of them the man sees.
+“On patrol” introduces a military image. We understood *рать* here as an elevated expression for a large number of bottles.
 
 ### Draft 3 {#s7-d3}
 
@@ -233,8 +237,8 @@ The bottles stand in rows. “Rows” and “closed” are a near rhyme. We want
 
 ### Draft 4 {#s7-d4}
 
-“I am” comes three times and “line” meets “mine”. But these bottles sound as though they’re queuing, and a patch would mend a tear.
+The three occurrences of “I am” preserve the repeated pronoun, and “line” rhymes exactly with “mine.” However, “in line” suggests a queue, and “patch” implies a tear.
 
 ### Draft 5 {#s7-d5}
 
-A single “a” puts the bottles in a line. “Plug” lets the man use the corks on the soul itself.
+Adding “a” to “in line” clarifies the arrangement of the bottles. “Plug” makes the soul itself the object of the action.

@@ -88,6 +88,7 @@ class Edition:
         self.rows = {r["n"]: r for s in payload["stanzas"] for r in s["rows"]}
         self.notes, self.book, self.names = notes, book, names
         self.counts = payload["counts"]
+        self.assessment = payload["assessment"]
         self.names["s1-love-overtone"] = "A possible shade of love"
         redirects = book["redirects"]
         self.aliases = {key: redirects.get(dest, dest) for key, dest in LEGACY.items()}
@@ -370,7 +371,7 @@ class Edition:
         index = ''.join(f'<a href="#ax{i:02}"><span>{p["title"]}</span><em>{p["description"]}</em></a>'
                         for i, p in enumerate(parts[1:], 2))
         contents = [rich(copy(1).splitlines()[1]) + f'<nav class="toc">{index}</nav>']
-        assessment = []
+        assessment = [rich(self.assessment)]
         selections = ['s1-rhyme-sorrow-pity s2-hinge', 's3-pants s3-small-price', '',
                       's7-host s7-mine s7-plug']
         for i, lines in enumerate(["2,4-6", "9-12", "17-20", "22-28"], 1):
@@ -400,7 +401,7 @@ class Edition:
                <div>{ref(f"Draft {j} of 6 · {a['verdict']}")}{verse}{previous}
                {rich(copy(3,j))}{link(f'd2-{j}',"See the evidence")}</div></article>''')
         steps.append(f'''<article id="ax03-7">{rich(copy(3,7).splitlines()[0])}{self.excerpt("4-8","english")}
-          <nav class="links">{link("w1-3","Why “sorry for”?")}{link("attempts-2","See all the drafts")}</nav></article>''')
+          <nav class="links">{link("w1-3","Alternatives to “sorry for”")}{link("attempts-2","See all the drafts")}</nav></article>''')
         contents.append(''.join(steps))
         def jumps(prefix):
             links = ''.join(link(f"{prefix}-{i}", f'Stanza {i}') for i in range(1, 8))
@@ -431,7 +432,7 @@ class Edition:
           <output id="total"></output><button data-clear>Clear filters</button></div>''' + ledger)
         gains = []
         for i, (title, lines) in enumerate([("A vowel", "6,8,17,20,22,24"), ("A hole", "8,22-24"),
-                                            ("A hiss", "12"), ("Haze", "13-16")], 1):
+                                            ("Shirt and shot", "12"), ("Haze", "13-16")], 1):
             source = self.excerpt("13", "source") if i == 4 else ""
             gains.append(f'<article id="ax07-{i}"><h3>{title}</h3>{source}{self.excerpt(lines,"english")}'
                          f'{rich(copy(7,i-1).splitlines()[0])}</article>')
@@ -439,9 +440,9 @@ class Edition:
                         + link("english","Read the English again") + '</nav>')
         rules = ''.join('<li>'+rich(t)+'</li>' for t in parts[7]['rules'])
         contents.append(f'''<article id="ax08-1">{rich(copy(8))}{self.excerpt('2,4-5')}</article>
-          <article id="ax08-2"><h3>Rules the drafts taught us</h3><ol>{rules}</ol></article>
+          <article id="ax08-2"><h3>Translation decisions</h3><ol>{rules}</ol></article>
           <article id="ax08-3"><h3>The rhythm in English</h3>{rich(copy(8,1))}</article>''')
-        context = ["Why 1923?", "The tavern poems", "One local word", "Listen in Russian", "Limits of this reading", "Words and idioms"]
+        context = ["Dating the poem", "The tavern poems", "Regional speech", "Recorded reading", "Limits of this reading", "Words and idioms"]
         contents.append(''.join(f'<article id="ax09-{i}"><h3>{label}</h3>{rich(copy(9,i-1))}'
                                 + ({1:self.excerpt("9-12","source"),3:self.excerpt("23")}.get(i,""))
                                 + '</article>' for i,label in enumerate(context,1)))

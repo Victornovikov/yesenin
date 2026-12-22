@@ -19,7 +19,9 @@ Takes the denial back, and arrives at the tavern.
 
 ### The reversal {#s2-reading-reversal}
 
-The last word of the first stanza is the first word of the second. The full stop makes his denial sound final. On the very next beat, he begins listing the exceptions.
+The last word of the first stanza, *жаль*, opens the second. It occurs first in the negative and then in the affirmative.
+
+A natural English rendering, “I pity no one. I pity myself a little,” preserves the contradiction but moves the repeated word to the same position in both sentences. The abrupt ending and the repetition across the stanza break disappear.
 
 ### Pity for the dogs {#s2-reading-homeless}
 
@@ -31,7 +33,9 @@ Applied to a person, “dog” can be an insult in Russian. In [another poem fro
 
 ### The road as subject {#s2-reading-road}
 
-The road is the subject of the sentence. The speaker is its object. He describes arriving at the tavern as something that happened to him, leaving his own choice unmentioned.
+The road is the grammatical subject of the sentence. The speaker is its object. He describes his arrival at the tavern as something that happened to him.
+
+“I went straight to the tavern” would be more idiomatic in English but would give the speaker a more active role.
 
 ### Dogs and tavern in Roman letters {#s2-reading-dogs-sound}
 
@@ -39,13 +43,15 @@ sobák · kabák
 
 ### Dogs and tavern {#s2-reading-dogs}
 
-The Russian words for “dogs” and “tavern” rhyme exactly. The rhyme connects the homeless dogs with the speaker’s own destination. He may recognize something of himself in the strays.
+*Собак* (“dogs”) and *кабак* (“tavern”) form an exact rhyme. Both words end on a stressed syllable with a final *k* sound.
+
+Neither “dogs” nor “tavern” offers an obvious English rhyme that would preserve the meaning of the other line.
 
 ## Translating the stanza
 
 ### Repeating “sorry for” {#s2-reading-repeat-sorry}
 
-Russian repeats one word across the break. English needs two. “Sorry for” ends the denial and begins both exceptions in exactly the same form.
+“Sorry for” ends the first stanza and begins the next two lines. English repeats the phrase identically three times. Russian varies the third occurrence slightly, from *жаль* to *жалко*.
 
 ### Home and hole {#s2-reading-no-home}
 
@@ -53,17 +59,17 @@ Russian repeats one word across the break. English needs two. “Sorry for” en
 
 ### The second “straight” {#s2-reading-straight}
 
-Yesenin calls the road straight once. We removed the second “straight” because it exaggerated the irony. “Into” also puts him inside the tavern.
+An earlier draft read “This straight road has led me / Straight to a drinking hole.” Repeating “straight” exaggerated the irony already present in the Russian. We replaced “Straight to” with “Into.”
 
 ## Sound and meaning
 
 ### Combined reading {#s2-joint}
 
-The Russian rhymes the dogs with the tavern. In English “home” and “hole” share a vowel. We removed a second “straight” that exaggerated the irony.
+The rhyme between собак (“dogs”) and кабак (“tavern”) becomes a shared stressed vowel in “home” and “hole.” The English keeps “road” as the subject of “has led.”
 
 ### Sound cue {#s2-cue}
 
-Dogs and tavern end on the same sharp sound, sobák and kabák. The straight road lands us in a bar.
+The Russian words for dogs and tavern, sobák and kabák, rhyme exactly. The road is the grammatical subject of the sentence. The speaker describes himself as being led to the tavern.
 
 ### собак and кабак {#s2-pair-2}
 
@@ -97,7 +103,7 @@ The stanza opens, on the beat, with the word stanza 1 closed on.
 
 #### Assessment {#s2-hinge}
 
-The phrase that closes the first stanza is the one that opens the second. It comes once more for the dogs.
+“Sorry for” occurs three times. The first two instances reproduce the repetition of *жаль* across the break. The third corresponds to the related form *жалко*.
 
 ### Understatement
 
@@ -107,7 +113,7 @@ Understatement. It is what makes the self-pity believable.
 
 #### Assessment {#s2-a-little}
 
-He admits just enough pity for himself to let the denial come undone.
+The qualification “a little” applies only to the speaker’s pity for himself.
 
 ### Homeless, literally
 
@@ -117,7 +123,7 @@ Literally "homeless".
 
 #### Assessment {#s2-homeless}
 
-What the dogs lack is a home. English says so at the point of rhyme.
+“Dogs with no home” preserves the meaning of “homeless dogs” and places “home” at the end of the line.
 
 ### Dogs rhyme with tavern
 
@@ -141,7 +147,7 @@ The straight-and-honest-path idiom, said with a straight face, once.
 
 #### Assessment {#s2-straight-road}
 
-A road that might promise rectitude still leads to a tavern. He calls it straight once.
+A “straight road” can suggest an honest course of conduct. The destination is a tavern. The final version preserves this irony without repeating “straight.”
 
 ### The road does the leading
 
@@ -151,7 +157,7 @@ The road led him. He did nothing.
 
 #### Assessment {#s2-led}
 
-The road leads him. The speaker describes himself as the object of the action.
+The road remains the subject of “has led.” English places the verb and its object “me” a line earlier than Russian does.
 
 ### A low word for the bar
 
@@ -165,7 +171,7 @@ A low place, not a neutral one. The word carries the judgment.
 
 #### Assessment {#s2-tavern}
 
-“Hole” keeps the place disreputable. There’s a hint of a joke in the English.
+“Drinking hole” conveys the disreputable associations of *кабак* but can sound more jocular in English.
 
 ### Led into
 
@@ -175,23 +181,23 @@ Led into, with a weak opening syllable on the line.
 
 #### Assessment {#s2-into}
 
-He ends up inside. The first word of the English line takes him through the door.
+“Into” preserves the direction expressed by the Russian preposition *в*.
 
 ## Word choices
 
 ### кабак {#s2-c1}
 
-“Dive” has the right level of contempt. “Tavern” falls away at the end. “Saloon” suggests a Western. “Hole” lands on the stress and answers “home”.
+“Tavern” ends on an unstressed syllable. “Saloon” suggests a particular American setting. “Drinking hole” supplies a stressed ending and a partial rhyme with “home.”
 
 ### second "straight" in line 4 {#s2-c2}
 
-The only straight thing Yesenin names is the road. “Into” gives us the direction of travel without insisting on the irony.
+The Russian uses “straight” once. We replaced “Straight to” with “Into” to avoid emphasising the irony twice.
 
 ## Draft commentary
 
 ### Draft 1 {#s2-d1}
 
-The dogs have been made to lack a door so that “door” can rhyme with itself.
+We invented “dogs with no door” to match “tavern door.” The result repeats the same noun at both line endings.
 
 #### Earlier review {#s2-d1-review}
 
@@ -199,7 +205,7 @@ Door has to rhyme with itself. To get there, we gave the homeless dogs a missing
 
 ### Draft 2 {#s2-d2}
 
-“Bar door” has two firm stresses. But “I pity” breaks the repetition, and “That” blames his pity for taking him to the bar.
+“I pity” breaks the repetition of “sorry for.” Replacing the road with “That” makes his pity the apparent reason for going to the bar.
 
 #### Earlier review {#s2-d2-review}
 
@@ -207,7 +213,7 @@ Door has to rhyme with itself. To get there, we gave the homeless dogs a missing
 
 ### Draft 3 {#s2-d3}
 
-“Nothing more” adds a second excuse. The stray dogs no longer get their own “Sorry”.
+“Nothing more” qualifies his pity for the dogs as well as for himself. The second line also loses its opening “Sorry.”
 
 #### Earlier review {#s2-d3-review}
 
@@ -215,7 +221,7 @@ Door has to rhyme with itself. To get there, we gave the homeless dogs a missing
 
 ### Draft 4 {#s2-d4}
 
-The repeated “Sorry for” returns. “No home” preserves the sense of “homeless.” The last word, “barroom,” has an unstressed ending.
+The repeated “Sorry for” returns. “With no home” preserves the sense of “homeless.” The last word, “barroom,” has an unstressed ending.
 
 #### Earlier review {#s2-d4-review}
 
@@ -223,7 +229,7 @@ The dogs have no home. Both lines begin with “Sorry for” again. But in “ba
 
 ### Draft 5 {#s2-d5}
 
-The dogs’ missing home answers the drinker’s hole. Two “straights” make the speaker press the joke.
+“Home” and “hole” end on the same stressed vowel followed by different consonants. The repetition of “straight” gives the irony more emphasis than it has in Russian.
 
 #### Earlier review {#s2-d5-review}
 
@@ -231,7 +237,7 @@ Home and hole share a vowel and both land firmly. Count the “straights”. Yes
 
 ### Draft 6 {#s2-d6}
 
-Let the road be straight just once. “Into” puts him inside the tavern.
+“Into” replaces “Straight to.” The word “straight” now occurs only once, and the road still leads the speaker into the tavern.
 
 #### Earlier review {#s2-d6-review}
 
@@ -241,32 +247,32 @@ Let the road be straight just once. “Into” puts him inside the tavern.
 
 ### Priorities {#s2-study-0}
 
-The first line has to take back “No one I’m sorry for.” By the fourth, the speaker has arrived at a tavern.
+The second stanza needs to repeat “sorry for” across the break, preserve the speaker’s qualification “a little” and leave his reason for drinking open. The Russian also rhymes the words for “dogs” and “tavern.”
 
 ### Draft 1 {#s2-study-1}
 
-“Dogs with no door” invents a detail to rhyme “door” with itself. The dogs lack a home.
+“Dogs with no door” introduces a detail absent from the Russian. Both even lines end with the same word, “door.”
 
 ### Draft 2 {#s2-study-2}
 
-“I pity” breaks the link with “sorry for.” “That led me” suggests that pity caused the drinking. In Russian the road leads him.
+“I pity” interrupts the repetition of “sorry for.” The phrase “That led me” also suggests that pity caused the speaker to drink. The Russian leaves the cause unspecified.
 
 ### Draft 3 {#s2-study-3}
 
-“Nothing more” adds a second qualification. The Russian qualifies his pity only for himself. We also lost the repeated “Sorry.”
+“Nothing more” adds a qualification to the speaker’s pity for the dogs. In Russian, only his pity for himself is qualified. The repeated “Sorry for” is also lost.
 
 ### Draft 4 {#s2-study-4}
 
-“With no home” restores the literal meaning. Both lines begin with “Sorry.” The stress on “barroom” falls one syllable too early.
+Both opening lines now repeat “Sorry for.” “With no home” restores the meaning of “homeless.” The final word, “barroom,” ends on an unstressed syllable.
 
 ### Draft 5 {#s2-study-5}
 
-“Home” and “hole” share a stressed vowel. Repeating “straight” exaggerates the irony.
+“Home” and “hole” share a stressed vowel. Repeating “straight” in consecutive lines exaggerates an irony expressed more economically in Russian.
 
 ### Draft 6 {#s2-study-6}
 
-“Into” places him inside the tavern. The word “straight” now occurs once, as it does in Russian.
+Replacing “Straight to” with “Into” removes the additional repetition and preserves the direction of the speaker’s movement.
 
 ### Final version {#s2-study-7}
 
-The final version repeats “sorry for” across the stanza break and leaves the reason for his drinking open.
+The final version repeats “sorry for” across the stanza break and leaves the reason for his drinking open. We accepted a partial rhyme between “home” and “hole.”

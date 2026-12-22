@@ -17,21 +17,23 @@
 
 States a rule, then claims to stand outside it.
 
-### Temperament {#s1-reading-temperament}
+### The opening stanza {#s1-reading-temperament}
 
-The opening divides people by temperament. The coarse are given joy, the tender sorrow. We chose “rough” in the translation because *грубый* can describe a lack of sensitivity as well as bad manners.
+The opening stanza establishes the rhythm, emotional tone and central themes of the poem. Three stresses per line, parallel constructions and a sharp, emphatic rhyme give it an almost proverbial quality. Much of the difficulty in translating Yesenin lies in preserving all three while retaining the simplicity of his language.
 
-### The repeated verb {#s1-reading-given}
+### The repeated verb and the dative {#s1-reading-given}
 
-*Дается* (“is given”) occurs twice. Joy and sorrow are assigned to us. Neither line says who assigns them.
+The repeated *дается* (“is given”) suggests that joy and sorrow are beyond our control.
 
-### The dative {#s1-reading-dative}
+All four lines begin in the dative case — “to the coarse,” “to the tender,” “to me,” “to me.” The speaker introduces himself in the same grammatical position as the two groups he has just described.
 
-All four lines begin in the dative case. “To the rough. To the tender. To me. To me.” The grammar stays the same as the speaker turns from people in general to himself.
+The literal “To me nothing is needed” preserves this construction at the expense of natural English. “I need nothing” and “I pity no one” preserve the parallelism of the last two lines but lose their grammatical connection with the first two.
 
 ### Nothing and nobody {#s1-reading-nothing}
 
-*Ничего* (“nothing”) becomes *никого* (“nobody”). In two almost identical lines he denies needing anything and feeling sorry for anyone.
+*Ничего* (“nothing”) and *никого* (“nobody”) differ only in the middle syllable. Both have three syllables, with the stress on the last. Substituting one for the other leaves the rhythm of the two lines almost identical.
+
+Their usual English equivalents, “nothing” and “no one,” have less in common phonetically.
 
 ### Sorrow and pity in Roman letters {#s1-reading-sorrow-sound}
 
@@ -39,11 +41,15 @@ pechál’ · zhál’
 
 ### Sorrow and pity {#s1-reading-sorrow}
 
-The sorrow assigned to the tender, *печаль*, rhymes with the pity the speaker denies feeling, *жаль*. The stanza ends sharply on one stressed syllable.
+*Печаль* (“sorrow”) and *жаль* (“pity”) form an exact rhyme. Both end on a stressed syllable.
+
+The monosyllabic *жаль*, followed by a full stop, gives the stanza a particularly abrupt ending. The most obvious English equivalents, “sorrow,” “sadness” and “pity,” all end on an unstressed syllable.
 
 ### Three beats {#s1-reading-beat}
 
 The Russian form is a three-beat *dolnik*. In the first line, two unstressed syllables separate the first two beats and just one separates the next two. The intervals vary throughout the poem.
+
+This variation allows Yesenin to maintain a recognisable rhythm while using ordinary speech. In English, we can preserve the number of beats more readily than their exact distribution.
 
 ### The rhyme scheme {#s1-reading-pattern}
 
@@ -53,7 +59,9 @@ In most stanzas the strongest rhyme connects the second and fourth lines. The fi
 
 ### Opening stresses {#s1-reading-first-beat}
 
-Our first draft kept the Russian word order. Both lines began with an unstressed “The.” Moving “Joy” and “Sorrow” to the front restored the strong openings but took the emotions out of the rhyme positions.
+Our first draft began “The rough are given joy / The tender are given sorrow.” It preserved the order in which Yesenin introduces the recipients and the emotions, but both lines began with an unstressed article.
+
+Moving “Joy” and “Sorrow” to the beginning restored the strong opening stresses. We lost their position at the ends of the lines.
 
 ### Is given {#s1-reading-is-given}
 
@@ -61,7 +69,11 @@ Our first draft kept the Russian word order. Both lines began with an unstressed
 
 ### Sorry for {#s1-reading-sorry-for}
 
-“Sorry for” echoes “sorrow” and can be repeated across the stanza break. We lose the full rhyme. The related verb *жалеть* can also mean “to love” in regional speech, a possibility harder to hear in English.
+“Pity” is the most direct equivalent of *жаль*. “Care for” suggests affection and weakens the sense of pity.
+
+We chose “sorry for” because it can be repeated across the stanza break and because “sorry” echoes “sorrow.”
+
+The exact rhyme disappears, and in our scansion the final stress falls on the preposition “for.” Even when stressed, it gives the stanza a less decisive ending than *жаль*.
 
 ## Sound and meaning
 
@@ -71,11 +83,11 @@ The stressed word *жаль* ends the denial and begins the next line. English r
 
 ### Sound cue {#s1-cue}
 
-The rhyme on sorrow and pity gives way to a repetition. Hear how the voice has to start again on “pity.”
+The Russian rhyme pechál’ and zhál’ links the second and fourth lines. Zhál’ recurs at the beginning of the next stanza.
 
 ### печаль and жаль {#s1-pair-1}
 
-The Russian rhyme joins sorrow and pity. English moves the echo to “sorrow” and “sorry” inside the lines.
+Печаль and жаль rhyme at the ends of lines two and four. “Sorrow” begins the second English line and “sorry” occurs within the fourth.
 
 ### Line 1 · joy {#s1-thread-1-1}
 
@@ -83,7 +95,7 @@ The opening makes joy depend on temperament.
 
 ### Line 2 · sorrow {#s1-thread-2-1}
 
-Sorrow is assigned to the tender. Its rhyme returns in the denial of pity.
+The rhyme links печаль (“sorrow”) with жаль (“pity”) in the fourth line.
 
 ### Line 4 · pity {#s1-thread-4-1}
 
@@ -101,7 +113,7 @@ Impersonal passive. Fate hands joy and sorrow out; nobody does anything.
 
 #### Assessment {#s1-given}
 
-The verb occurs twice in each language. Neither version names a giver.
+Russian repeats *дается* and English repeats “given.” Both leave the giver unspecified.
 
 ### Rough against tender
 
@@ -125,7 +137,7 @@ An end rhyme became an echo between two parallel phrases.
 
 #### Assessment {#s1-rhyme-sorrow-pity}
 
-The end rhyme becomes an echo from the beginning of one line to the middle of another.
+The exact rhyme between *печаль* and *жаль* becomes a partial echo between “sorrow” at the start of line two and “sorry” within line four.
 
 ### Three beats a line
 
@@ -135,7 +147,7 @@ Three-beat dolnik with loose gaps of one or two syllables.
 
 #### Assessment {#s1-three-beats}
 
-Our reading gives each line of both opening stanzas three beats.
+In our scansion, all four lines have three beats in both languages.
 
 ### Lines open on a stress
 
@@ -149,7 +161,7 @@ Every line opens on a stressed syllable, blunt.
 
 #### Assessment {#s1-attack}
 
-Each opening can take weight straight away, including the two declarations about himself.
+All four Russian lines begin on a beat. We give “There” a beat in the third English line, though it could easily be unstressed in ordinary speech.
 
 ### Hard final syllable
 
@@ -163,7 +175,7 @@ The English closes on a light beat, softer than the Russian.
 
 #### Assessment {#s1-hard-close}
 
-We can put the weight on “for”, but an English preposition has a different finality from one blunt word for pity.
+We give “for” the final beat. Even when stressed, this preposition gives the stanza a less abrupt ending than the monosyllable *жаль*.
 
 ### Emotion ends the line
 
@@ -177,7 +189,7 @@ Inverted. The two kinds of people now hold the line ends.
 
 #### Assessment {#s1-emotion-last}
 
-The English gives us the feelings first. In Russian we wait until the end of each line to learn the outcome.
+The Russian places “joy” and “sorrow” at the ends of the first two lines. The translation moves both to the beginning.
 
 ### Pity that also means love
 
@@ -191,7 +203,7 @@ In village speech жалеть means both to pity and to love, so the line faint
 
 #### Assessment {#s1-love-overtone}
 
-We hear a possibility of affection in the Russian denial. “Sorry for” gives us little room to hear love in it.
+The related verb *жалеть* can mean “to love” in regional speech. We hear a possible suggestion of affection in *жаль* that “sorry for” largely loses.
 
 ## Word choices
 
@@ -201,25 +213,25 @@ We hear a possibility of affection in the Russian denial. “Sorry for” gives 
 
 ### печаль {#s1-c2}
 
-The speaker needs a word for sorrow that can come back as part of “sorry”.
+“Sorrow” has a partial phonetic resemblance to “sorry,” which allowed us to retain some of the sound association between *печаль* and *жаль*.
 
 ### жаль {#s1-c3}
 
-“Sorry for myself” is ready to hand in ordinary speech. It lets us take back the very phrase we have just used.
+“I pity” expresses the primary meaning directly. “Sorry for” allows the phrase to occur at the end of one stanza and the beginning of the next.
 
 ### дается {#s1-c4}
 
-“Is for” can mean “suits”. “Is given” adds a beat and leaves the giver out of sight.
+“Is for” can mean “suits.” “Is given” adds a beat and leaves the giver unspecified.
 
 ### Alternatives to “sorry for” {#s1-alternatives}
 
-“I pity” describes an action more directly. “I’m sorry for” describes a feeling. “Care for” suggests affection.
+[Ushakov’s dictionary](https://terminy.info/russian-language/ushakovs-explanatory-dictionary/zhalet) records a regional sense of “to love” for the related verb *жалеть*. We hear a possible overtone of affection in *жаль* here. “Care for” would convey affection but weaken the primary sense of pity.
 
 ## Draft commentary
 
 ### Draft 1 {#s1-d1}
 
-The line has room for “given” and three beats. But all four lines start with a weak “The” or “There’s”. The man sounds slow to make his claim.
+The draft preserves “given” and three beats per line. All four lines, however, begin with an unstressed “The” or “There’s.”
 
 ### Draft 2 {#s1-d2}
 
@@ -227,8 +239,8 @@ The line has room for “given” and three beats. But all four lines start with
 
 ### Draft 3 {#s1-d3}
 
-“Sorry for” gives us the next stanza. The first two lines have lost a beat each, and we’ve lost the sense of something being handed out.
+“Sorry for” can recur at the start of stanza two. Omitting “given” reduces the first two lines to two beats each and removes the suggestion that the recipients have no choice.
 
 ### Draft 4 {#s1-d4}
 
-The final combines the stressed openings of draft 3 with the verb and beat count of draft 1.
+The final version combines the stressed openings of draft 3 with the verb and beat count of draft 1.

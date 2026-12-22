@@ -19,7 +19,9 @@ The boy. The one happy figure, because he has not looked inside himself yet.
 
 ### The street {#s5-reading-street}
 
-The last line of one stanza and the first of the next both mention the street. The speaker’s attention narrows to a single child.
+*Улица* (“street”) is the subject of the preceding sentence. At the beginning of the next stanza, *на улице* (“in the street”) establishes the setting for the boy.
+
+The repetition connects the two stanzas while the grammatical function of the word changes.
 
 ### The boy in Roman letters {#s5-reading-boy-sound}
 
@@ -27,11 +29,15 @@ soplívy · schastlívy
 
 ### The boy {#s5-reading-boy}
 
-*Сопливый* describes a runny nose. It can also be a dismissive word for someone very young or inexperienced. Two lines later the same boy is *счастливый*, happy. The two descriptions sound remarkably alike.
+*Сопливый* literally describes someone with a runny nose. It can also be a disparaging description of someone very young or inexperienced. The English “snot-nosed” has a similar range of meanings.
+
+Yesenin places the adjective after the noun, allowing it to rhyme with *счастливый* (“happy”). The usual English word order, “a snot-nosed boy” and “a happy boy,” would put the same noun at the end of both lines.
 
 ### Happiness {#s5-reading-happiness}
 
-The only person we see happy is a child. He seems oblivious to the distinction between roughness and tenderness. The speaker’s warning suggests he wants to preserve that innocence.
+The opening associates joy with insensitivity. The only person explicitly described as happy is a small child.
+
+We read his happiness as a consequence of his innocence. The speaker’s subsequent warning against examining his own soul suggests what he believes might deprive the boy of it.
 
 ### The first two syllables {#s5-reading-rhythm}
 
@@ -43,7 +49,9 @@ soplívy · schastlívy
 
 ### The paired adjectives {#s5-reading-rhyme}
 
-The boy’s two adjectives share their entire stressed ending, *-ли́вый*. These are lines one and three. The endings of lines two and four, *сух* (“dry”) and *носу* (“nose”), share only a vowel.
+In this stanza the strongest rhyme falls on the odd lines. *Сопливый* and *счастливый* share their entire stressed ending, *-ли́вый*.
+
+The even lines end in *сух* (“dry”) and *носу* (“nose”), a much looser correspondence. The change in the rhyme pattern gives particular prominence to the two adjectives describing the boy.
 
 ## Translating the stanza
 
@@ -53,11 +61,17 @@ We repeated “street” across the break to keep the shift from the scene to th
 
 ### Drippy and happy {#s5-reading-drippy}
 
-“Snot-nosed kid” and “happy kid” repeated the noun. “Runny” and “sunny” rhymed, but “sunny” linked the boy’s happiness to the previous stanza’s sunlight. “Drippy” keeps the running nose and gives a weaker echo of “happy.”
+“Snot-nosed kid” preserved the disparaging connotation of *сопливый*, but it left us repeating “kid” at the ends of both lines.
+
+“Runny” and “sunny” gave us an exact rhyme. We rejected “sunny” because it introduced an association between the boy’s happiness and the preceding stanza’s sunlight.
+
+“Drippy” preserves the physical description and gives us a partial rhyme with “happy.” We lose much of the dismissive connotation of the Russian adjective.
 
 ### The short line {#s5-reading-short-line}
 
-“And picking his nose” has two strong beats. The Russian also has only two naturally prominent stresses here. We kept the line short rather than add words to fill a third beat.
+Our first draft read “And goes on picking his nose.” The words “goes on” supplied a third beat without contributing anything necessary to the meaning.
+
+We accepted two strong beats in the final line. The corresponding Russian line also has only two naturally prominent stresses.
 
 ## Sound and meaning
 
@@ -67,7 +81,7 @@ Here the closest Russian rhyme falls on the first and third lines. “Drippy” 
 
 ### Sound cue {#s5-cue}
 
-Sukh (dry) and nosú (in the nose) share a vowel. The closer pair comes on the odd lines, soplívy and schastlívy.
+Sukh (“dry”) and nosú (“in the nose”) share a stressed vowel. The closer rhyme falls on the odd lines, between soplívy and schastlívy.
 
 ### сопливый and счастливый {#s5-pair-5a}
 
@@ -109,7 +123,7 @@ Same shape with the vowel shifted. A looser twin than the Russian pair.
 
 #### Assessment {#s5-twins}
 
-Both English adjectives sit at line ends and share a sound. They come less close than the Russian pair.
+“Drippy” and “happy” occupy the same line endings as the Russian adjectives. Their stressed vowels differ, so the rhyme is less exact.
 
 ### Snot-nosed
 
@@ -123,7 +137,7 @@ Keeps the wet and the nose. "Snot" as a word and the smallness it implies are go
 
 #### Assessment {#s5-snotty}
 
-We still see the running nose. The roughness of saying “snot” is missing.
+“Nose drippy” retains the physical description but loses the disparaging suggestion of “snot-nosed.”
 
 ### Adjective after the noun
 
@@ -133,7 +147,7 @@ The adjective follows the noun.
 
 #### Assessment {#s5-adjective-after}
 
-The boy comes into view first. The unflattering description follows him.
+“A kid, nose drippy” places the adjective after the noun, preserving its position at the end of the line.
 
 ### Two light syllables first
 
@@ -143,7 +157,7 @@ Two light syllables before the first beat. The smoothest line in the poem.
 
 #### Assessment {#s5-run-in}
 
-Two light syllables take us into the street before the first strong beat.
+Both versions have two unstressed syllables before the first beat of the stanza.
 
 ### The turning "and"
 
@@ -153,7 +167,7 @@ A contrastive "and" marking the turn from him to the boy.
 
 #### Assessment {#s5-and}
 
-The break has to turn us toward the boy on its own. The opening conjunction disappears.
+The opening conjunction *а* marks a shift of attention. The English relies on the stanza break and the change of subject to indicate it.
 
 ### Fried and dry
 
@@ -163,7 +177,7 @@ The driest line in the poem, right after the one wet word.
 
 #### Assessment {#s5-fried-dry}
 
-The frying air is left as dry as it could be, beside a running nose.
+“Fried dry” preserves the unusual use of a cooking term to describe the air. English combines the two descriptions into a single expression.
 
 ### The boy, twice
 
@@ -173,7 +187,7 @@ The noun is repeated in lines 1 and 3.
 
 #### Assessment {#s5-boy-twice}
 
-He names the boy twice, once for each adjective.
+The repetition of “kid” corresponds to the two occurrences of *мальчик* in the lines describing the boy.
 
 ### Happy, not joy
 
@@ -183,7 +197,7 @@ A different word from радость in stanza 1. The link is in sense, not in t
 
 #### Assessment {#s5-happy-not-joy}
 
-The first line and the boy belong together in thought. The boy gets a different word for happiness.
+Russian distinguishes *радость* (“joy”) in the opening from *счастливый* (“happy”) here. The translation keeps the two words distinct.
 
 ### Happy also means lucky
 
@@ -193,7 +207,7 @@ Also means lucky.
 
 #### Assessment {#s5-lucky}
 
-A possible sense of good fortune slips away in the ordinary English word for happiness.
+*Счастливый* can also mean “lucky.” The English “happy” is less likely to suggest good fortune in this context.
 
 ### A weak opening beat
 
@@ -203,7 +217,7 @@ Line 4 opens on a weak beat and has two real stresses.
 
 #### Assessment {#s5-weak-and}
 
-The light opening lets the gesture slip past. Our Russian marking gives И a slight beat. English shows two firm stresses.
+The Russian line begins with a weakly stressed conjunction. English also begins with “And,” but we mark only two strong beats, on “picking” and “nose.”
 
 ### The loosest rhyme
 
@@ -217,44 +231,44 @@ No rhyme at all. The drippy/happy pair holds the stanza together instead.
 
 #### Assessment {#s5-loose-rhyme}
 
-The faint Russian sound between dry air and nose finds no echo in the English line endings.
+*Сух* and *носу* share a stressed vowel. “Dry” and “nose” have different stressed vowels.
 
 ## Word choices
 
 ### мальчик {#s5-c1}
 
-An offhand, small word for a child glimpsed from across the street.
+We chose “kid” for its informal tone. “Brat” would add a judgment about the child’s behaviour.
 
 ### сопливый / счастливый {#s5-c2}
 
-The nose stays in the line. A grin would give the boy an expression the man never mentions. “Sunny” would bring back the sun. “Drippy” and “happy” let us keep two adjectives in answering positions.
+“Sniffling” and “grinning” would add actions the speaker never mentions. “Sunny” would connect the boy to the preceding stanza’s weather. “Drippy” and “happy” keep the two adjectives at the ends of the lines.
 
 ### opening "And" {#s5-c3}
 
-The stanza break already turns the eye toward the boy. “In the” supplies the two light syllables before “street”.
+“In the” supplies two unstressed syllables before “street.” We omitted the opening conjunction and relied on the stanza break to indicate the change of subject.
 
 ## Draft commentary
 
 ### Draft 1 {#s5-d1}
 
-“To the bone” and “goes on” lengthen the lines. “Full of joy” too neatly repeats the word that opened the poem.
+“To the bone” and “goes on” lengthen the lines unnecessarily. “Full of joy” repeats the opening noun where Russian uses a different word for happiness.
 
 ### Draft 2 {#s5-d2}
 
-The cuts help. We left the Russian word for happy in the line while we listened for its English partner.
+This draft removes “to the bone” and “goes on.” It retains *счастливый* provisionally while the English rhyme remains unresolved.
 
 ### Draft 3 {#s5-d3}
 
-Repeating “kid” gives a sound back to itself. In Russian it is two different adjectives that sound uncannily alike.
+Both odd lines end with “kid.” The normal English position of the adjectives before the noun prevents them from forming the end rhyme.
 
 ### Draft 4 {#s5-d4}
 
-“Runny” and “sunny” come wonderfully close. But “sunny” makes the boy part of the sunlight from the previous stanza.
+“Runny” and “sunny” rhyme exactly. “Sunny” introduces a connection between the boy’s happiness and the sunlight in the preceding stanza.
 
 ### Draft 5 {#s5-d5}
 
-Let the description trail the noun. “Drippy” keeps the nose wet and finds an imperfect answer in “happy”.
+Placing “drippy” after “nose” gives us a line ending that partially rhymes with “happy.” The description is less disparaging than “snot-nosed.”
 
 ### Comparing the last two drafts {#s5-sunny}
 
-Runny and sunny nearly give us the sound. But “sunny” brings the sun across from the previous stanza. The Russian leaves the boy’s happiness unexplained.
+“Runny” and “sunny” rhyme more closely than “drippy” and “happy.” We rejected “sunny” because the Russian leaves the boy’s happiness unexplained.

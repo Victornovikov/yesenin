@@ -19,11 +19,9 @@ The one piece of advice in the poem, and the one open act of tenderness.
 
 ### Picking {#s6-reading-picking}
 
-An adult would ordinarily tell a child to stop picking his nose. The speaker encourages him instead. He repeats the boy’s action twice as a command.
+An adult would ordinarily tell a child to stop picking his nose. The speaker encourages him twice and calls him *мой милый* (“my dear”).
 
-### My dear {#s6-reading-dear}
-
-“My dear.” The only endearment in the poem goes to a child at the very moment he is doing something considered impolite.
+The affectionate form of address occurs alongside a description of behaviour generally considered impolite. Both belong to the same speaker and need to sound equally natural in translation.
 
 ### Эфтой in Roman letters {#s6-reading-dialect-sound}
 
@@ -35,7 +33,9 @@ Yesenin grew up in a village in the Ryazan region. Here, in his Moscow tavern cy
 
 ### The warning {#s6-reading-warning}
 
-The verb *ковырять* can also describe picking at a sore. The speaker encourages the boy to put his whole finger in, then warns him against using that same force elsewhere.
+*Ковырять* describes the action of picking or poking at something. A related Russian verb, *расковырять*, can describe picking a sore open.
+
+*С эфтой силой* (“with this much force”) refers to the physical action of the boy’s finger. The speaker applies the same description of force to the examination of one’s own feelings.
 
 ### His own soul {#s6-reading-soul}
 
@@ -45,15 +45,17 @@ The verb *ковырять* can also describe picking at a sore. The speaker enc
 
 ### Pick away {#s6-reading-pick-away}
 
-“Pick away” encourages someone to continue. We wanted the speaker to sound as though he were siding with the child. The repetition makes his unexpected approval unmistakable.
+The addition of “away” turns “pick” into an expression of encouragement. Repeating “Pick away” preserves the speaker’s approval of the boy’s behaviour.
 
 ### The six syllables {#s6-reading-stresses}
 
-Both lines have six syllables. The stresses fall on the first, fourth and sixth. Putting “whole” last keeps the Russian emphasis and prepares the rhyme with “soul.”
+*Суй туда палец весь* and “Shove in your finger whole” each have six syllables. In our scansion, the stresses fall on the first, fourth and sixth syllables in both versions. The final position of “whole” also allows it to rhyme with “soul.”
 
 ### Colloquial speech {#s6-reading-speech}
 
-“That there” sounded like an imitation of a particular American dialect. We moved the colloquial inflection of *эфтой* into “don’t you go.” “That hard” still refers to the force of the boy’s finger.
+“That there” sounded like an imitation of a particular American dialect. We moved the colloquial quality of *эфтой* into the construction “don’t you go.”
+
+“That hard” preserves the reference to the force of the boy’s finger. “Digging” makes the connection with his earlier action more explicit than the Russian verb *лезть*.
 
 ## Sound and meaning
 
@@ -63,7 +65,7 @@ The six syllables of “Shove in your finger whole” reproduce the Russian stre
 
 ### Sound cue {#s6-cue}
 
-Ves’ (whole) and lez’ (climb) close the two commands. Say them as if the second were an afterthought.
+Ves’ (“whole”) and lez’ (“climb”) rhyme at the ends of the two commands. The second command is negative.
 
 ### весь and лезь {#s6-pair-6}
 
@@ -71,11 +73,11 @@ Russian rhymes “whole” with the verb in the warning. English pairs “whole�
 
 ### Line 1 · Pick, pick {#s6-thread-1-1}
 
-The speaker repeats the boy’s action twice as encouragement.
+The verb describing the boy’s action becomes a repeated command to continue.
 
 ### Line 2 · Shove in-there the finger whole {#s6-thread-2-1}
 
-The whole finger goes in. The force of the gesture becomes the subject of the warning.
+The instruction to insert the whole finger establishes how much force the speaker means in his warning.
 
 ### Line 4 · Into your own soul do not climb {#s6-thread-4-1}
 
@@ -93,7 +95,7 @@ Picks up the verb from the end of stanza 5.
 
 #### Assessment {#s6-pick-again}
 
-He borrows the boy’s action, addresses him directly and repeats the invitation.
+The verb changes from “picking” to the repeated imperative “Pick away.” The addition of “away” expresses encouragement.
 
 ### The only endearment
 
@@ -107,7 +109,7 @@ Slightly more genteel than the rest of the voice. Left as is.
 
 #### Assessment {#s6-endearment}
 
-A child outside receives the poem’s only endearment. “My dear” may sound a little polished.
+“My dear” preserves the poem’s only endearment, although it may sound more formal than the surrounding English.
 
 ### Six syllables, three beats
 
@@ -117,7 +119,7 @@ Six syllables, beats on the first, fourth and sixth.
 
 #### Assessment {#s6-shove-rhythm}
 
-Each line has six syllables with beats on the first, fourth and sixth.
+The Russian and English versions of line 22 each have six syllables. We place beats on the first, fourth and sixth.
 
 ### From nose to soul
 
@@ -141,7 +143,7 @@ From a pointing word to the grammar of the warning.
 
 #### Assessment {#s6-dialect}
 
-A local form of the pointing word becomes a familiar turn of English grammar. The warmth moves into the warning.
+The regional form *эфтой* means “this.” We moved its colloquial quality into the English construction “don’t you go,” losing the specific regional association.
 
 ### "Only, mind you"
 
@@ -151,7 +153,7 @@ A local form of the pointing word becomes a familiar turn of English grammar. Th
 
 #### Assessment {#s6-only}
 
-One small qualification changes permission into a warning.
+“Just” introduces the speaker’s one restriction on the permission he has given the boy.
 
 ### Force
 
@@ -161,7 +163,7 @@ Force, strength.
 
 #### Assessment {#s6-force}
 
-The noun becomes a way of describing how hard to press. You can still see the man pointing.
+The noun *силой* specifies the force of the boy’s gesture. The English expresses its intensity with the adverbial phrase “that hard.”
 
 ### Your own
 
@@ -171,7 +173,7 @@ Your own.
 
 #### Assessment {#s6-your-own}
 
-The boy’s own soul comes first. Four lines later the man speaks of his.
+The speaker refers first to the boy’s “own soul” and four lines later to “this soul of mine.” The English preserves the change in possession.
 
 ### Exact rhyme
 
@@ -181,35 +183,35 @@ Exact masculine rhyme.
 
 #### Assessment {#s6-rhyme-whole-soul}
 
-The last syllables come down firmly together. The English rhyme puts the entire finger beside the soul.
+“Whole” and “soul” form an exact rhyme. The second rhyme word changes from a verb in Russian to a noun in English.
 
 ## Word choices
 
 ### Суй туда палец весь {#s6-c1}
 
-The English line can land in precisely the same three places. “Your finger” keeps the address direct and avoids another gesture suggested by “the finger”.
+“Shove in your finger whole” matches the Russian stresses. “Your finger” keeps the address direct and avoids the unrelated gesture suggested by “the finger.”
 
 ### эфтой {#s6-c2}
 
-The Russian pointing word sounds local. Let the English warning sound familiar without giving the speaker a specific American address.
+We chose “don’t you go” to retain a colloquial tone without associating the speaker with a particular American region.
 
 ### силой {#s6-c3}
 
-“That” still points to the finger. “Hard” measures how much force the boy is using.
+“That” refers back to the gesture. “Hard” indicates the amount of force the boy uses.
 
 ## Draft commentary
 
 ### Draft 1 {#s6-d1}
 
-The repeated invitation holds. The finger line runs long. “That there muscle” gets in the way of a tender warning.
+The repeated “Pick away” conveys encouragement. The second line has an extra syllable, and “that there muscle” sounded unnatural to us.
 
 ### Draft 2 {#s6-d2}
 
-The finger now goes in on three beats. “That there force” sounds like an impression of a country speaker.
+The second line now matches the six syllables and three beats of the Russian. “That there force” sounded like an imitation of a particular dialect.
 
 ### Draft 3 {#s6-d3}
 
-The local turn goes into “don’t you go”. “Your own” brings the warning home, with two adjacent stresses on “own soul”.
+“Don’t you go” carries the colloquial inflection. “Your own” restores the emphasis of *свою* and gives us consecutive stresses on “own soul.”
 
 ## Open question
 

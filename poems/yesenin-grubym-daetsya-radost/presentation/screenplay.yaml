@@ -16,10 +16,14 @@ acts: [First reading, The Russian poem, How the lines work, The English takes sh
 
 redirects:
   v03-2: v03-1
+  v03-4: v03-3
   v04-2: v04-3
   v04-4: v04-3
   v05-2: v05-1
   v08-3: v08-4
+  v06-4: v07-1
+  v09-2: v09-1
+  v10-2: v10-3
   v12-2: v12-1
   v14-2: v14-1
   v14-4: v14-3
@@ -44,13 +48,8 @@ scenes:
       - id: v03-3
         move: H
         view: page 01-04
-        focus: [s1.l1.given, s1.l2.given]
+        focus: [s1.l1.given, s1.l2.given, s1.l1.rough, s1.l2.tender, s1.l3.me, s1.l4.me]
         copy: ['@s1-reading-given']
-      - id: v03-4
-        move: H
-        view: page 01-04
-        focus: [s1.l1.rough, s1.l2.tender, s1.l3.me, s1.l4.me]
-        copy: ['@s1-reading-dative']
       - id: v03-5
         view: close 03-04
         move: I
@@ -116,18 +115,13 @@ scenes:
         sound: '3'
         threads: high low
         copy: ['@s3-reading-country-sound', '@s3-reading-country']
-      - id: v06-4
-        move: P
-        view: page 11-14
-        focus: [s4.l1.look]
-        copy: ['@s3-reading-silence']
   - title: Longing and heat
     act: 2
     shots:
       - id: v07-1
         move: P
         view: page 13-16
-        focus: [s4.l1.hazy, s4.l2.heat, s4.l3.soaked]
+        focus: [s4.l1.hazy, s4.l1.look, s4.l2.heat, s4.l3.soaked]
         copy: ['@s4-reading-heat']
       - id: v07-2
         move: I
@@ -166,12 +160,8 @@ scenes:
         move: P
         view: page 19-22
         threads: soul:20-21
-        copy: ['@s6-reading-picking']
-      - id: v09-2
-        move: I
-        view: close 21-22
         focus: [s6.l1.dear]
-        copy: ['@s6-reading-dear']
+        copy: ['@s6-reading-picking']
       - id: v09-3
         move: P
         view: page 21-24
@@ -195,25 +185,19 @@ scenes:
         view: page 24-27
         focus: [s7.l1.already-gone, s7.l1.timid]
         copy: ['@s7-reading-exhaustion']
-      - id: v10-2
-        move: I
-        view: close 25-27
-        phone: page 25-27
-        threads: high low
-        copy: ['@s7-reading-bottles']
       - id: v10-3
         move: P
         view: page 25-28
         sound: '7'
-        threads: low:27 soul
+        threads: high low soul
         copy: ['@s7-reading-rhyme-sound', '@s7-reading-rhyme']
   - title: The finger and the corks
     act: 2
     shots:
       - id: v11-1
         move: Z
-        view: pair 21,24,27-28
-        threads: soul:21,24,28 low:27
+        view: pair 21-22,24,27-28
+        threads: soul:21-22,24,28 low:27
         copy: ['@s7-reading-corks']
       - id: v11-2
         move: C
@@ -374,7 +358,7 @@ scenes:
         move: P
         view: band 13-16
         through: 13
-        focus: [s4.l1.hazy]
+        focus: [s4.l1.hazy, s4.l1.look]
         copy: ['@s4-reading-hazy']
       - id: v18-2
         move: H
@@ -391,7 +375,7 @@ scenes:
         phone: page 13-16
         through: 16
         sound: 4b
-        focus: [s4.l3.rolls, s4.l4.the-street]
+        focus: [s4.l3.rolls, s4.l3.soaked, s4.l4.the-street]
         copy: ['@s4-reading-rolling']
   - title: Translating the child
     act: 4
@@ -494,30 +478,30 @@ appendix:
     blocks: ['@appendix-1-1']
   - title: What the English keeps and loses
     blocks: ['@appendix-2-1', '@appendix-2-2', '@appendix-2-3', '@appendix-2-4', '@appendix-2-5']
-    description: Hear what happened to the first rhyme and the last grand word.
+    description: The opening rhyme, the boy’s two adjectives and the closing image.
   - title: Six drafts of stanza two
     blocks: ['@s2-study-0', '@s2-study-1', '@s2-study-2', '@s2-study-3', '@s2-study-4', '@s2-study-5',
       '@s2-study-6', '@s2-study-7']
-    description: The reversal, the dogs and the road into the tavern.
+    description: The repetition of “sorry for” and the rhyme between “home” and “hole.”
   - title: All 28 drafts
     blocks: ['@appendix-4-1', '@appendix-4-2', '@s5-sunny']
-    description: Read any stanza in order or follow one line through its revisions.
+    description: The successive versions of all seven stanzas, with line-by-line comparisons.
   - title: 22 word choices
     blocks: ['@appendix-5-1', '@s1-alternatives']
-    description: Why “sorry for”? Why a shirt?
+    description: The alternatives considered for “sorry for,” “shirt” and twenty other choices.
   - title: What crossed into English
     blocks: ['@appendix-6-1']
-    description: Look up any of the 63 things we heard or saw in the Russian.
+    description: Our assessment of 63 features of the original.
   - title: What English adds
     blocks: ['@appendix-7-1', '@appendix-7-2', '@appendix-7-3', '@appendix-7-4']
-    description: A vowel runs from a home to a soul.
+    description: Four effects introduced by the English translation.
   - title: How we worked
     blocks: ['@appendix-8-1', '@appendix-8-2']
-    description: Seven rules we learned by breaking them.
+    description: Seven translation decisions illustrated by earlier drafts.
     rules: ['@rule-1', '@rule-2', '@rule-3', '@rule-4', '@rule-5', '@rule-6', '@rule-7']
   - title: Sources and open questions
     blocks: ['@appendix-9-1', '@appendix-9-2', '@appendix-9-3', '@appendix-9-4', '@appendix-9-5', '@appendix-9-6']
-    description: The date, the village word and a voice reading the poem.
+    description: The text, publication history, vocabulary and a recorded reading.
   - title: Colophon
     blocks: ['@appendix-10-1']
-    description: Who made this and where to send a correction.
+    description: Credits and corrections.

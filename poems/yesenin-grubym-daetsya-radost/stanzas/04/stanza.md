@@ -19,7 +19,9 @@ Gives up on the room and looks out the window. The heat begins.
 
 ### Heat {#s4-reading-heat}
 
-His vision is blurred. He feels oppressive heat in his heart, and the street outside is soaked in sunlight. The haze can seem to belong as much to the air as to his eyes.
+The poem records no reply to the speaker’s questions. His attention turns to the windows.
+
+*Мутно* describes his blurred vision. The heat and the unusual image of a street soaked in sunlight also suggest a heavy, humid atmosphere. The following stanza describes the air as dry.
 
 ### Тоска in Roman letters {#s4-reading-toska-sound}
 
@@ -31,7 +33,9 @@ In his [commentary on Pushkin](https://tile.loc.gov/storage-services/master/gdc/
 
 ### The delayed subject {#s4-reading-street}
 
-The street itself is rolling. The verb *катится* comes first. Its subject, *улица*, appears in the following line.
+*Катится* (“rolls”) begins the sentence. Its subject, *улица* (“street”), appears in the following line.
+
+English normally places the subject before the verb. “The street rolls” would identify the subject immediately and remove the delay that Yesenin achieves through word order.
 
 ### The two pairs of sounds in Roman letters {#s4-reading-echoes-sound}
 
@@ -39,13 +43,15 @@ The street itself is rolling. The verb *катится* comes first. Its subject
 
 ### The two pairs of sounds {#s4-reading-echoes}
 
-“Windows” and “soaked” share the sound *-okn-* in Russian. *Зной* (“heat”) and *мной* (“me”) rhyme exactly. The blurred vision of *мутно* and the image of being soaked in sunlight suggest a damp haze, even though the next stanza calls the air dry.
+*Окна* (“windows”) and *измокнув* (“soaked”) share the sequence of sounds *-okn-*. The resemblance is less complete than the exact rhyme between *зной* (“heat”) and *мной* (“me”).
 
 ## Translating the stanza
 
 ### Hazy {#s4-reading-hazy}
 
-“Hazy” describes the speaker’s impaired vision and can also suggest the shimmer of the street in the heat. The atmospheric meaning is more explicit in English.
+“Hazy” can describe impaired vision and the appearance of the air in intense heat. The atmospheric suggestion is more explicit in English.
+
+We also changed the Russian plural “windows” to a single “window” and the direction of the speaker’s gaze from “at” to “through.”
 
 ### Longing {#s4-reading-longing}
 
@@ -53,7 +59,9 @@ The street itself is rolling. The verb *катится* comes first. Its subject
 
 ### Rolling {#s4-reading-rolling}
 
-The Russian delays the subject of “rolls” until the next line. English delays it until the very last word of the stanza. We kept the street itself in motion.
+Russian postpones the subject of “rolls” until the following line. English postpones it until the last word of the stanza, where “street” rhymes with “heat.”
+
+“Sweating” introduces a bodily association absent from the literal expression “soaked in sunlight.”
 
 ## Sound and meaning
 
@@ -63,11 +71,11 @@ The street is the subject of “rolls.” Russian delays it until the following 
 
 ### Sound cue {#s4-cue}
 
-Znoy (heat) rhymes with mnoy (me). Even the weather belongs to the speaker.
+Znoy (“heat”) rhymes with mnoy (“me”). English preserves an exact rhyme by pairing “heat” with “street.”
 
 ### окна and измокнув {#s4-pair-4a}
 
-“Windows” and “soaked” share the stressed vowel and the following consonants, -okn-.
+The Russian words окна (“windows”) and измокнув (“soaked”) share the stressed vowel and the following consonants, -okn-.
 
 ### зной and мной {#s4-pair-4b}
 
@@ -97,7 +105,7 @@ Adds heat haze to the drunk eyes. "Bleary" would be closer.
 
 #### Assessment {#s4-bleary}
 
-The man sees through a blur. “Hazy” allows the weather into his vision as well.
+“Hazy” can refer to the speaker’s impaired vision or to the appearance of the air outside.
 
 ### Ache without an object
 
@@ -111,7 +119,7 @@ Ache without an object. The only place the pain is named, and the name means it 
 
 #### Assessment {#s4-ache}
 
-The speaker gives his ache no object. “Longing” makes it easier to imagine that he wants something.
+*Тоска* has no stated object here. “Longing” may suggest that the speaker wants something specific.
 
 ### Heart first, heat last
 
@@ -121,7 +129,7 @@ Heart first, heat last.
 
 #### Assessment {#s4-heart-then-heat}
 
-The line begins inside the heart and ends in heat.
+Both versions place “heart” near the beginning of the line and “heat” at the end.
 
 ### Exact rhyme
 
@@ -131,7 +139,7 @@ Exact masculine rhyme on the even lines.
 
 #### Assessment {#s4-rhyme-heat-street}
 
-Both even lines still meet on a stressed rhyme. English brings the street into the rhyme where Russian has “me”.
+Both even lines end on a stressed rhyme. The translation changes the rhyme partner of “heat” from “me” to “street.”
 
 ### The street rolls
 
@@ -141,7 +149,7 @@ The street itself rolls. Stated flat, with no comparison.
 
 #### Assessment {#s4-rolls}
 
-The street rolls. In both languages we have to wait until the next line to learn what is moving.
+Both languages delay the subject of “rolls” until the next line. English places “street” last in the stanza.
 
 ### The one wet word
 
@@ -155,7 +163,7 @@ Victor's find. "Sun-soaked" is a dead phrase in English. Sweat keeps the wetness
 
 #### Assessment {#s4-wet-word}
 
-English gives the sun-soaked street a body that sweats. The wetness remains strange in so much heat.
+The Russian describes the street as soaked in sunlight. “Sweating” preserves the suggestion of moisture and adds a bodily association.
 
 ### A slack middle beat
 
@@ -165,7 +173,7 @@ The middle beat of line 4 falls on a preposition, so the line goes slack.
 
 #### Assessment {#s4-weak-beat}
 
-The central beat can lean on a small grammatical word in each language.
+In our scansion the central beat of the last line falls on the preposition *передо* in Russian and on “is” in English.
 
 ### Lines open on a stress
 
@@ -179,7 +187,7 @@ Line 4 opens on an unstressed "In".
 
 #### Assessment {#s4-attack}
 
-“Hazy”, “Heart” and “Rolling” begin with a beat. On the last line we wait through “In” for “front”.
+“Hazy,” “Heart” and “Rolling” begin on the beat. In the last English line, “In” precedes the first stress on “front.”
 
 ### Slant rhyme on odd lines
 
@@ -195,18 +203,18 @@ The Russian words share the sound -okn-. English “window” and “sunlight”
 
 ### тоска {#s4-c1}
 
-“Ache” gets nearer to pain with no object. We took the sound of “longing and heat” and accepted the suggestion that he wants something.
+“Ache” conveys pain without an obvious object. We preferred the rhythm of “longing and heat,” although “longing” may suggest a particular desire.
 
 ### катится {#s4-c2}
 
-“Rolling” lets the street slide across his vision. “Swinging” would make it come back again.
+“Swinging” suggests a back-and-forth movement. “Rolling” is closer to the movement described by *катится*.
 
 ## Draft commentary
 
 ### Draft 1 {#s4-d1}
 
-Keep the sweat and the delayed street. “Like” makes a comparison, and “heart” has no answering sound in the last line.
+“Swinging like sweating sun” introduces a comparison absent from the Russian. Ending line two on “heart” also leaves it without a rhyme in line four.
 
 ### Draft 2 {#s4-d2}
 
-The street itself rolls and sweats. Heat goes back to the end of its line, ready to rhyme with street.
+“Rolling, sweating in sunlight” makes the street the subject of both actions. Moving “heat” to the end of line two restores the rhyme with “street.”

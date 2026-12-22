@@ -66,7 +66,7 @@ async function checkRevisions(page) {
   assert.ok((await page.locator('#original .pair').first().boundingBox()).y < 120);
   for (const [id, pair, lines] of [
     ['v04-1', '1', [2, 4]], ['v05-3', '2', [6, 8]], ['v06-3', '3', [10, 12]],
-    ['v13-2', '4a', [13, 15]], ['v13-3', '5a', [17, 19]], ['v13-3', '5b', [18, 20]],
+    ['v10-3', '7', [26, 28]], ['v13-2', '4a', [13, 15]], ['v13-3', '5a', [17, 19]], ['v13-3', '5b', [18, 20]],
   ]) {
     await visit(page, id);
     const positions = await page.evaluate(([pair, lines]) => {
@@ -86,7 +86,16 @@ async function checkRevisions(page) {
   }
   await visit(page, 'v04-4');
   assert.equal(await page.locator('.live').getAttribute('id'), 'v04-3');
-  assert.match(await page.innerText('.live .caption'), /exceptions/);
+  assert.match(await page.innerText('.live .caption'), /negative and then in the affirmative/);
+  for (const [old, current, text] of [
+    ['v06-4', 'v07-1', /no reply/],
+    ['v09-2', 'v09-1', /мой милый/],
+    ['v10-2', 'v10-3', /затыкать/],
+  ]) {
+    await visit(page, old);
+    assert.equal(await page.locator('.live').getAttribute('id'), current);
+    assert.match(await page.innerText('.live .caption'), text);
+  }
   await visit(page, 'v06-5');
   assert.match(await page.innerText('.live .earlier-verse'), /Иль я за рюмку водки/);
   await visit(page, 'v19-2');
@@ -270,7 +279,7 @@ async function walkthrough(page) {
     }
     return [stops.size, reverse.size, ...errors];
   });
-  assert.deepEqual(summary, [62, 62]);
+  assert.deepEqual(summary, [58, 58]);
   assert.equal(await page.locator('#original .pair').count(), 28);
   assert.equal(await page.locator('#translation .trip').count(), 28);
   await checkRevisions(page);
@@ -417,8 +426,10 @@ async function bookmarks(browser) {
   await page.goto(base);
   await page.evaluate(() => { location.hash = 'original-s3'; });
   await page.waitForURL(edition + '#original-s3');
+  await page.evaluate(() => document.fonts.ready);
   await page.goBack();
-  assert.equal(page.url(), base);
+  await page.waitForURL(base);
+  await page.locator('.cycle-list').waitFor({ state: 'visible' });
   await page.close();
   console.log('Passed legacy bookmarks and return to the cycle.');
 }
@@ -444,7 +455,7 @@ async function bookmarks(browser) {
       [844, 390, {}],
     ]) {
       const page = await open(browser, w, h, options);
-      assert.equal(await page.locator('.take:visible').count(), 62);
+      assert.equal(await page.locator('.take:visible').count(), 58);
       assert.equal(await page.locator('.pair .gl:visible').count(), 28);
       assert.equal(await page.locator('.trip .en:visible').count(), 56);
       if (options.javaScriptEnabled === false) {
