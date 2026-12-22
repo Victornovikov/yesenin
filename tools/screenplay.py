@@ -95,6 +95,8 @@ class Edition:
         self.aliases.update(redirects)
         self.reverse = defaultdict(list)
         self.frontier = 0
+        self.analysis = {s['id']: s['copy'][-1] for scene in book['scenes'] if scene['act'] == 2
+                         for s in scene['shots']}
         if set(names) != set(book["evidence"]):
             raise ValueError("Update the screenplay evidence with the translation record")
         for key, pair in book["pairs"].items():
@@ -122,6 +124,56 @@ class Edition:
                           focus=cues)
         return marked(s[side][i], self.notes["sound"][side].get(n), focus=cues)
 
+    def workshop(self, spec):
+        columns = []
+        for index, marks, lines in zip(spec['drafts'], spec['marks'], spec['excerpt'], strict=True):
+            draft = self.stanzas[1]['attempts'][index - 1]
+            text = draft['text']
+            if any(term not in text for term in marks):
+                raise ValueError(f'Stale draft highlight in 2.{index}')
+            pattern = '|'.join(re.escape(escape(term)) for term in marks)
+            rows = [re.sub(pattern, r'<mark>\g<0></mark>', escape(row)) for row in text.splitlines()]
+            excerpt = ''.join(f'<div><span class="draft-line">{i}</span>{rows[i-1]}</div>'
+                              for i in numbers(lines))
+            verdict = 'Final' if draft['verdict'] == 'kept' else draft['verdict'].capitalize()
+            columns.append(f'<div class="witness"><small>Draft {index} · {verdict}</small>'
+                           f'<div class="draft-full">{"<br>".join(rows)}</div>'
+                           f'<div class="draft-excerpt">{excerpt}</div></div>')
+        skip = link('v16-4', 'Skip to final version ↓') if spec['drafts'][1] < 6 else ''
+        pair_id = f'drafts-from-{spec["drafts"][0]}'
+        return (f'<button class="expand-drafts" aria-expanded="false" aria-controls="{pair_id}">Show complete drafts</button>'
+                f'<div class="draft-pair" id="{pair_id}">{"".join(columns)}</div>' + skip)
+
+    def scansion(self, spec):
+        rows = []
+        for lang in ('ru', 'en'):
+            words = spec[lang]
+            n = spec['line']
+            runs = self.stanzas[stanza_of(n)-1][lang][(n-1) % 4]
+            clean = lambda value: re.sub(r'\W', '', value)
+            if (clean(''.join(r['t'] for r in runs)) != ''.join(words) or
+                    [clean(r['t']) for r in runs if r.get('b')] != [words[i-1] for i in spec['beats']]):
+                raise ValueError(f'Stale {lang} scansion at line {n}')
+            cells = ''.join(f'<b>{escape(word)}</b>' if i in spec['beats'] else f'<span>{escape(word)}</span>'
+                            for i, word in enumerate(words, 1))
+            rows.append(f'<div lang="{lang}">{cells}</div>')
+        return '<div class="scansion"><small>Six syllables · beats 1, 4, 6</small>' + ''.join(rows) + '</div>'
+
+    def endings(self, revisions):
+        rows = []
+        for n in revisions:
+            draft = self.stanzas[4]['attempts'][n-1]
+            verse = draft['text'].splitlines()
+            label = 'Final' if draft['verdict'] == 'kept' else f'Draft {n}'
+            cells = []
+            for i in [0, 2]:
+                phrase = verse[i].split("there's ")[-1].split(', ')[-1].rstrip('.,')
+                start, word = phrase.rsplit(' ', 1)
+                cells.append(f'<td>{escape(start)} <mark>{escape(word)}</mark></td>')
+            rows.append(f'<tr><th scope="row">{label}</th>{"".join(cells)}</tr>')
+        return ('<table class="endings"><thead><tr><th>Version</th><th>Line 1</th><th>Line 3</th></tr></thead>'
+                f'<tbody>{"".join(rows)}</tbody></table>')
+
     def comparison(self, shot):
         """Earlier lines come from the same witnesses as the full draft history."""
         items = []
@@ -129,7 +181,8 @@ class Edition:
             stanza, revision, lines = earlier.split('.')
             draft = self.stanzas[int(stanza)-1]['attempts'][int(revision)-1]
             verse = draft['text'].splitlines()
-            excerpt = '<br>'.join(prose(verse[i-1]) for i in numbers(lines))
+            excerpt = '<br>…<br>'.join('<br>'.join(prose(verse[i-1]) for i in numbers(group))
+                                       for group in lines.split(','))
             items.append(f'<div class="earlier-verse"><small>Draft {revision}</small>{excerpt}</div>')
         if 'variant' in shot:
             v = shot['variant']
@@ -139,6 +192,12 @@ class Edition:
             options = ''.join(f'<dt>{prose(term)}</dt><dd>{prose(reason)}</dd>'
                               for term, reason in shot['options'])
             items.append(f'<dl class="alternatives">{options}</dl>')
+        if 'endings' in shot:
+            items.append(self.endings(shot['endings']))
+        if 'workshop' in shot:
+            items.append(self.workshop(shot['workshop']))
+        if 'scansion' in shot:
+            items.append(self.scansion(shot['scansion']))
         return ''.join(items)
 
     def frame(self, shot, scene):
@@ -157,9 +216,13 @@ class Edition:
             raise ValueError(f"New English lines missing at {key}")
         added = range(self.frontier+1, through+1)
         self.frontier = through
-        sound = shot.get('sound', '')
+        sound = shot.get('sound', shot.get('optional_sound', ''))
         pairs = [k for k in self.book['pairs'] if sound == 'all' or k in sound.split()]
         flags = ' solo' if shot.get('english_only') else ' parallel' if 'through' in shot else ''
+        if 'workshop' in shot:
+            flags += ' workshop'
+        if 'optional_sound' in shot:
+            flags += ' optional-sound'
         attrs = f'data-move="{shot["move"]}" data-built="{through}" data-act="{scene["act"]}"'
         body = []
         if key == 'v07-2':
@@ -187,34 +250,46 @@ class Edition:
             if n in added:
                 classes.append('entering')
             ru, gl, en = (self.language(n, side, shot) for side in ('ru', 'gl', 'en'))
-            if key == 'v12-3' and n in (9, 11):
-                ru = re.sub(r'(<strong>[^<]+</strong>)(?!.*<strong>)', r'<span class="last-beat">\1</span>', ru)
-            hint = '<small class="lightbeat">Light beat</small>' if n == 20 and key == 'v12-4' else ''
             body.append(f'''<div class="{' '.join(classes)}" data-line="{n}">
                 <div class="ru" lang="ru">{ru}</div><div class="gl">{gl}</div>
                 <div class="pron" lang="ru-Latn">{self.rows[n]["pron"]}</div>
-                <div class="en">{en}</div>{hint}</div>''')
+                <div class="en">{en}</div></div>''')
         names = list(dict.fromkeys(t for n in lines for t in thread_list(shot.get('threads', ''), n)))
         copy = shot.get('copy', [])
         quote = ''.join(f'<div class="call">{prose(item)}</div>' for item in copy[:-1])
         note = rich(copy[-1]) if copy else ''
-        if key == 'v03-5':
-            quote = ('<div class="word-change" lang="ru">'
-                     '<span>ни<b>че</b>го</span><span>ни<b>ко</b>го</span></div>')
-        if copy and 'through' in shot and not shot.get('english_only'):
+        if 'through' in shot and 'workshop' not in shot:
             verse = '<br>'.join(self.rows[n]["en"] for n in (added or lines))
             quote = f'<div class="translation-quote"><small>In the translation</small>{verse}</div>' + quote
         if shot.get('aside'):
             note += f'<aside class="context">{rich(shot["aside"])}</aside>'
-        if support := shot.get('support'):
-            note += (f'<details class="support"><summary>{prose(support["label"])}</summary>'
-                     f'{rich(support["text"])}</details>')
+        if 'recall' in shot:
+            original = ''.join(rich(self.analysis[ref]) for ref in shot['recall'])
+            note += f'<details class="support recall"><summary>Original analysis</summary>{original}</details>'
+        for label, text in shot.get('notes', {}).items():
+            extra = ''
+            if key == 'v03-3' and label == 'Nothing and nobody':
+                extra = ('<div class="word-change" lang="ru">'
+                         '<span>ни<b>че</b>го</span><span>ни<b>ко</b>го</span></div>')
+            if 'optional_sound' in shot:
+                for pair in shot['optional_sound'].split():
+                    spec = self.book['pairs'][pair]
+                    words = [self.notes['sound']['ru'][line] for line in spec['lines']]
+                    kind = 'Exact rhyme' if spec['ru'] == 'solid' else 'Loose rhyme'
+                    extra += f'<div class="sound-key">{prose(" / ".join(words))} · {kind}</div>'
+            note += f'<details class="support"><summary>{prose(label)}</summary>{extra}{rich(text)}</details>'
         labels = f'<div class="tags">{tags(names)}</div>' if names else ''
         caption = f'<div class="caption">{quote}{self.comparison(shot)}{note}{labels}</div>'
+        lead = ''
+        if key == 'v15-1':
+            stanzas = ''.join('<p lang="ru">' + '<br>'.join(self.rows[n]['ru'] for n in line_numbers(i))
+                              + '</p>' for i in range(1, len(self.stanzas)+1))
+            lead = (f'<header class="pass-intro"><h2>Translating the poem</h2>{rich(self.book["transition"])}'
+                    f'<details><summary>Full Russian poem</summary><div>{stanzas}</div></details></header>')
         return f'''<section class="take {presets}{flags}" id="{key}" {attrs}
            data-name="{escape(scene["title"])}" data-pairs="{' '.join(pairs)}">
           <h3 class="shot-heading">{escape(scene["title"])}</h3>
-          <div class="composition">
+          <div class="composition">{lead}
             <div class="passage">{"".join(body)}</div>
             <div class="margin">{caption}</div>
           </div>
@@ -236,7 +311,8 @@ class Edition:
             for i in line_numbers(n):
                 r = self.rows[i]
                 ru = f'<div class="ru" lang="ru">{r["ru"]}</div><div class="gl">{r["gl"]}</div>'
-                en = f'<div class="en">{r["en"]}</div>'
+                english_line = self.language(i, 'en', {'focus': self.book['echo_words']}) if kind == 'comparison' else r['en']
+                en = f'<div class="en">{english_line}</div>'
                 if kind != "original":
                     line = f'<div class="counterpart">{ru}</div>{en}'
                     rowclass = "trip"
@@ -466,7 +542,7 @@ class Edition:
             links.append(link(first, scene["title"]))
             for shot in scene['shots']:
                 scenes.append(self.frame(shot, scene))
-        for i, key in enumerate(["original", "v03-1", "v12-1", "v15-1", "combined", "english", "v26-1"]):
+        for i, key in enumerate(["original", "v03-1", "v15-1", "combined", "english", "v26-1"]):
             acts.append(link(key, self.book['acts'][i]))
         original, comparison, english = self.poem(), self.poem("comparison"), self.poem("english")
         appendix = self.appendix()
@@ -483,6 +559,7 @@ class Edition:
                     publication=prose(opening["publication"]),
                     quote_source=escape(opening["source"]),
                     comparison_controls=self.controls('comparison'), english_controls=self.controls('english'),
+                    echo=rich(self.book['echo']),
                     chapters=chapters, scenes=''.join(links), aliases=aliases,
                     stanza_links=''.join(f'<div>{ref(name)}<nav class="links">'
                                          + ''.join(link(f'{key}{j}', str(j)) for j in range(1,8))+'</nav></div>'

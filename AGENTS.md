@@ -62,7 +62,7 @@ Use Option B for every stanza under `poems/<slug>/stanzas/NN/`. Victor can edit 
 
 ## Site and verification
 
-GitHub Pages serves `docs/` from main. `tools/edition.py` assembles the sources. `tools/build.py` generates the cycle in `docs/index.html` and `docs/poems/index.html` and each poem at `docs/<slug>/index.html`. Keep the historical root bookmarks pointing at the poem named by `legacy_reader`. For a full reading the builder generates HTML with embedded reading data, the standalone `docs/data/<slug>.js` export and `poems/<slug>/path.yaml` for the public “Drafts and decisions” link. Never hand-edit generated outputs. The current edition has seven quatrains, 58 guided positions, the full comparison, the English poem and the appendix.
+GitHub Pages serves `docs/` from main. `tools/edition.py` assembles the sources. `tools/build.py` generates the cycle in `docs/index.html` and `docs/poems/index.html` and each poem at `docs/<slug>/index.html`. Keep the historical root bookmarks pointing at the poem named by `legacy_reader`. For a full reading the builder generates HTML with embedded reading data, the standalone `docs/data/<slug>.js` export and `poems/<slug>/path.yaml` for the public “Drafts and decisions” link. Never hand-edit generated outputs. The current edition has seven quatrains, 28 guided positions (16 on the Russian and 12 on translation, including three paired comparisons of stanza 2 drafts), the full comparison, the English poem and the appendix.
 
 Run from the repository root with Python 3.10+, PyYAML and Node. After changing the poem, gloss or beat marks, run the build once with `--refresh-excerpts` to update only the generated tables inside the Markdown files, then run the checks below.
 

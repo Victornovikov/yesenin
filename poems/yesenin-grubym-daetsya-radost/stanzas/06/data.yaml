@@ -60,6 +60,8 @@ lines:
       soul: [s6-nose-to-soul]
       climb: [s6-rhyme-whole-soul, s6-nose-to-soul]
     alignments:
+      warning: [В душу свою не лезь, Into your own soul do not climb]
+      dig: [лезь, climb, Digging]
       own: [свою, your own, your own]
       soul: ['', '', soul]
     threads:

@@ -67,8 +67,8 @@
   const review = introduction.querySelector('p:last-of-type');
   const original = byId('original');
   const readRows = many('.pair', original);
-  const combined = reader('combined', 5, 'compare-');
-  const english = reader('english', 6, 'english-s');
+  const combined = reader('combined', 4, 'compare-');
+  const english = reader('english', 5, 'english-s');
   const editions = [combined, english];
   const forAct = (act) => editions.find((r) => r.act === act);
   const forElement = (el) => editions.find((r) => r.section.contains(el));
@@ -79,7 +79,7 @@
     if (shot) return shot;
     const y = mast.offsetHeight + 34;
     if (top(byId('v26-2')) <= y || scrollY >= root.scrollHeight - innerHeight - 1)
-      return { id: 'v26-2', act: 7, offset: top(byId('v26-2')) };
+      return { id: 'v26-2', act: 6, offset: top(byId('v26-2')) };
     for (const r of [english, combined]) {
       if (top(r.section) <= y) {
         if (top(r.rows[0]) > r.inset() + 36)
@@ -112,7 +112,7 @@
     if (lastID !== id) {
       lastID = id;
       analytics?.position(id, act);
-      byId('step-label').textContent = appendix ? 'Appendix' : act + ' of 7';
+      byId('step-label').textContent = appendix ? 'Appendix' : act + ' of ' + edition.acts.length;
       byId('step-name').textContent = appendix
         ? byId(appendix).querySelector('h2').textContent
         : edition.acts[act - 1];
@@ -122,23 +122,23 @@
       });
       const inOriginal = id.startsWith('original');
       many('[data-short]').forEach((a) =>
-        a.classList.toggle('active', a.hash === '#english' ? act === 6 : inOriginal),
+        a.classList.toggle('active', a.hash === '#english' ? act === 5 : inOriginal),
       );
       show(
         mast.querySelector('.mobile-modes'),
         !appendix &&
           mobile.matches &&
-          ((act === 4 && id !== 'v22-1') ||
-            ((inOriginal || act === 2 || act === 3) && root.dataset.language !== 'auto')),
+          (act === 3 ||
+            ((inOriginal || act === 2) && root.dataset.language !== 'auto')),
       );
       const mode = root.dataset.language;
       const current = byId(id);
       const count = +(current?.dataset.built || 0);
       const pending = current?.querySelector('.verse-row:not(.built)');
       byId('step-label').title = place.name || '';
-      if (mobile.matches && mode === 'poetic' && act < 6 && count < 28)
+      if (mobile.matches && mode === 'poetic' && act < 5 && count < 28)
         byId('scene-ref').textContent = 'Reading ahead';
-      if (mobile.matches && mode === 'auto' && act === 4 && count && pending)
+      if (mobile.matches && mode === 'auto' && act === 3 && count && pending && !current.classList.contains('workshop'))
         byId('scene-ref').textContent = 'Literal until the verse arrives';
     }
     const end = document.documentElement.scrollHeight - innerHeight;
@@ -277,7 +277,7 @@
         y: first ?? scrollY + top(takes[0]) - edge, label: 'Close reading',
       });
     }
-    if (act < 5) {
+    if (act < 4) {
       const i = takes.indexOf(byId(id));
       const context = 'Note ' + (i + 1) + ' of ' + takes.length;
       if (camera?.active) {
@@ -297,9 +297,9 @@
         return { y: scrollY + Math.max(1, bottom() - edge - modes.offsetHeight - 40), label: 'Continue', context };
       return { ...to(target, following ? 'Next note' : 'Full comparison'), context };
     }
-    if (act === 5) return nextPage(combined.rows, combined.inset(), to(english.section, 'English poem'));
+    if (act === 4) return nextPage(combined.rows, combined.inset(), to(english.section, 'English poem'));
     const footer = to(byId('v26-2'), 'Drafts & sources');
-    if (act === 6) return nextPage(english.rows, english.inset(), footer);
+    if (act === 5) return nextPage(english.rows, english.inset(), footer);
     return { y: end, label: 'Continue' };
   }
 
@@ -423,7 +423,7 @@
     const more = bar.querySelector('[data-action=options]');
     const selector = bar.querySelector('.language-pair');
     const inset = () => mast.offsetHeight + bar.offsetHeight;
-    const comparison = act === 5;
+    const comparison = act === 4;
     const defaults = {
       beat: comparison, sound: comparison, meaning: comparison, russian: comparison,
       gloss: false, lower: 'poetic', arcs: true, thread: 'all', open: false, notes: false,
@@ -1049,6 +1049,12 @@
       });
       const method = 'resume' in d ? 'resume' : inMenu ? 'contents' : 'short' in d ? 'shortcut' : 'link';
       analytics?.jump(method, place.id, place.act);
+    } else if (el.matches('.expand-drafts')) {
+      const before = knownPlace();
+      const expand = el.getAttribute('aria-expanded') !== 'true';
+      el.setAttribute('aria-expanded', String(expand));
+      el.textContent = expand ? 'Show excerpts' : 'Show complete drafts';
+      if (camera?.active) applySize(before);
     } else if ('close' in d) {
       menu.close();
       fromMenu?.focus({ preventScroll: true });
@@ -1146,7 +1152,7 @@
     document.addEventListener('change', change);
     // Expanding a note can add another screen of text to a pinned passage.
     byId('guided').addEventListener('toggle', (event) => {
-      if (!event.target.matches('details.support') || !camera?.active || appendix) return;
+      if (!event.target.matches('details') || !camera?.active || appendix) return;
       cancelAdvance();
       applySize(knownPlace());
     }, true);

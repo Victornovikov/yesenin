@@ -124,16 +124,14 @@ const reader = site + '/yesenin-grubym-daetsya-radost/';
     await page.evaluate(() => {
       Object.defineProperty(document, 'hidden', { value: true, configurable: true });
       document.dispatchEvent(new Event('visibilitychange'));
-      location.hash = 'v12-1';
+      location.hash = 'v15-1';
     });
     await page.waitForTimeout(1750);
-    assert.deepEqual(await events('form_view'), []);
+    assert.deepEqual(await events('translation_process_view'), []);
     await page.evaluate(() => {
       delete document.hidden;
       document.dispatchEvent(new Event('visibilitychange'));
     });
-    await until('form_view');
-    await page.evaluate(() => { location.hash = 'v15-1'; });
     await until('translation_process_view');
     await page.click('#mast .mobile-modes [data-lang=literal]');
     assert.equal((await events('language_change')).at(-1).reader_option, 'literal');

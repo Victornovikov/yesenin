@@ -29,6 +29,7 @@ lines:
       done-for: [s7-gone]
       timid: [s7-timid]
     alignments:
+      i: [Я, I, I am]
       already-gone: [Я уж готов, I am already done-for, I am gone]
       timid: [Я робкий, I am timid, I am timid]
       already: [уж, already]

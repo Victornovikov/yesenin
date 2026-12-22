@@ -52,17 +52,11 @@ The English has to accommodate considerable differences in register while remain
 
 ### Translation priorities {#reading-priorities}
 
-We set out to preserve the three stresses per line, the changes of register and the repetitions across stanza breaks.
-
-The first difficulty was *жаль*. We needed an English equivalent that could end the stanza abruptly, rhyme with the word for sorrow and be repeated at the beginning of the following line.
+We set out to preserve the three stresses per line, the stronger rhymes on even lines, the changes of register and the repetitions across stanza breaks. The following drafts show where these requirements came into conflict.
 
 ### An echo in English {#reading-new-echo}
 
-The English words “home,” “hole,” “nose,” “whole” and “soul” share a stressed vowel. “Hole” and “whole” are pronounced identically.
-
-This additional correspondence emerged from several separate translation decisions, including the choice of “drinking hole” for *кабак*.
-
-It connects the tavern, the boy’s gesture and the final image of the soul through sound. The association is more pronounced in English than it is in Russian.
+“Home,” “hole,” “nose,” “whole” and “soul” share a stressed vowel. “Hole” and “whole” are pronounced identically. This correspondence emerged from several separate translation decisions and is more pronounced in English than in Russian.
 
 ## Translation and sources
 

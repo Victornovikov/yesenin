@@ -19,9 +19,9 @@ Takes the denial back, and arrives at the tavern.
 
 ### The reversal {#s2-reading-reversal}
 
-By moving *мне* (“to me”) from the first position to the second, Yesenin places *жаль* at the very end of one stanza and the very beginning of the next. The same word expresses first the absence of pity and then its presence.
+Moving *мне* from the first position to the second allows Yesenin to end one stanza and begin the next with *жаль*. The speaker contradicts himself by repeating the very word that gave his denial such finality.
 
-English normally places the subject before the verb. “I pity no one. I pity myself a little” preserves the contradiction but loses the immediate repetition. Reproducing it requires restructuring both English lines.
+“I pity no one. I pity myself” conveys the contradiction but loses the immediate repetition. English requires a different sentence structure to preserve it.
 
 #### The impersonal construction {#s2-reading-impersonal}
 
@@ -39,13 +39,13 @@ In [another poem from the same cycle](https://rvb.ru/20vek/esenin/pss7/vol1/poem
 
 ### The road as subject {#s2-reading-road}
 
-The road is the grammatical subject of the sentence. The speaker is its object. As in the opening lines, the grammatical construction leaves his own agency unspecified.
+The speaker qualifies his sympathy for himself with *немного* (“a little”). His sympathy for the homeless dogs is unqualified.
 
-“I went straight to the tavern” would give him a more active role. “That led me to the tavern” would suggest that his pity caused him to drink. Neither is explicit in the Russian.
+The following sentence makes the road the grammatical subject and the speaker its object. His reason for going to the tavern remains unspecified. A translation that connects his pity directly to his drinking would introduce a cause absent from the Russian.
 
 ### Dogs and tavern in Roman letters {#s2-reading-dogs-sound}
 
-sobák · kabák
+sobák / kabák — exact rhyme, final stress
 
 ### Dogs and tavern {#s2-reading-dogs}
 
@@ -57,9 +57,9 @@ In English, “dogs” and “tavern” share neither their final sounds nor the
 
 ### Repeating “sorry for” {#s2-reading-repeat-sorry}
 
-“Sorry for” ends the first stanza and begins the next two lines. The repetition is slightly more regular than in Russian, where *жаль* becomes *жалко* on its third occurrence.
+Our first attempt invented a missing door for the homeless dogs and repeated “door” as its own rhyme. The second restored a more natural description of the dogs but interrupted the repetition of “sorry for.”
 
-We restored the repeated “Sorry for” and retained the qualification only in the line about himself.
+More seriously, “That led me” suggested that the speaker’s pity caused him to drink.
 
 #### The limit on sympathy {#s2-reading-nothing-more}
 
@@ -67,19 +67,15 @@ An earlier draft read “Sorry for myself, a little, / For stray dogs, nothing m
 
 ### Home and hole {#s2-reading-no-home}
 
-“Homeless dogs” would leave us looking for a rhyme with “dogs.” Rephrasing it as “dogs with no home” allowed us to use a different rhyme word without changing the meaning.
+“Nothing more” gave us a rhyme with “bar door” but qualified the speaker’s pity for the dogs. The fourth draft restored the repeated “Sorry for” and restricted “a little” to his sympathy for himself.
 
-Our earlier “dogs with no door” had introduced a detail absent from the Russian.
-
-“Drinking hole” preserves the colloquial register and final stress of *кабак*. “Home” and “hole” share a stressed vowel, although their final consonants differ.
+“With no home” also gave us a new rhyme word. The remaining difficulty was the unstressed ending of “barroom.”
 
 ### The second “straight” {#s2-reading-straight}
 
-The expression “a straight road” can suggest an honest course of conduct. Its destination here is a tavern.
+“Drinking hole” restored the final stress and gave us a partial rhyme with “home.”
 
-Our earlier “This straight road has led me / Straight to a drinking hole” emphasised the irony twice. We replaced “Straight to” with “Into.”
-
-We also retained the road as the subject. An earlier “That led me” had suggested a causal relationship between the speaker’s pity and his drinking.
+We subsequently removed the second “straight.” Yesenin uses the adjective only once, and repeating it exaggerated the irony. “Into” also corresponds more closely to the Russian preposition.
 
 ## Sound and meaning
 

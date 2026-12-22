@@ -31,9 +31,9 @@ soplívy · schastlívy
 
 ### The boy {#s5-reading-boy}
 
-*Сопливый* describes a child with a runny nose. It can also disparage someone very young or inexperienced. The word is striking in view of the affection with which the speaker subsequently addresses the boy.
+Here the strongest rhyme occurs on the odd lines. *Сопливый* and *счастливый* share the entire ending *-ливый*. The first adjective describes a child with a runny nose and can also dismiss someone as very young or inexperienced.
 
-In Russian, *сопливый* follows the noun and rhymes with *счастливый* (“happy”). “The boy is so happy” preserves the position of the second adjective. The natural English “a snot-nosed boy” puts the first adjective in the wrong position for the rhyme.
+English normally places this adjective before the noun, making it difficult to reproduce the rhyme in the same position.
 
 #### The English adjective {#s5-reading-snot-nosed}
 
@@ -41,11 +41,9 @@ In Russian, *сопливый* follows the noun and rhymes with *счастли�
 
 ### Happiness {#s5-reading-happiness}
 
-The opening associates *радость* (“joy”) with the insensitive. The only person explicitly described as happy, *счастливый*, is a small child.
+The opening associates joy with insensitivity. The only person explicitly described as happy is a small child.
 
-We read the boy’s happiness as a consequence of his innocence. The subsequent warning suggests that the speaker believes the boy can preserve it by refraining from examining his own feelings.
-
-Yesenin uses different words for joy and happiness. Repeating “joy” here would make the connection with the opening more explicit than it is in Russian.
+We understand his happiness as a consequence of his innocence. The subsequent warning suggests that the speaker believes the boy can preserve it by refraining from examining his own feelings. Repeating “joy” here would make the connection more explicit than Yesenin does.
 
 ### The first two syllables {#s5-reading-rhythm}
 
@@ -79,9 +77,9 @@ We preferred the more informal “kid” to “boy” for the speaker’s initia
 
 ### Drippy and happy {#s5-reading-drippy}
 
-“Nose runny” and “so sunny” gave us an exact rhyme. We rejected “sunny” because it associated the boy’s happiness with the preceding stanza’s sunlight.
+Repeating “kid” at the ends of both lines lost the rhyme between the adjectives. “Runny/sunny” gave us an exact rhyme but associated the boy’s happiness with the preceding sunlight.
 
-“Nose drippy” allows the adjective to come last and provides a partial rhyme with “happy.” We lose much of the dismissive connotation of *сопливый*.
+“Nose drippy” allowed the adjective to remain at the end of the line. “Drippy/happy” preserves a partial rhyme while losing much of the dismissive connotation of *сопливый*.
 
 #### The repeated noun {#s5-reading-kid-rhyme}
 

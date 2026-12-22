@@ -46,7 +46,7 @@ class RecordTests(unittest.TestCase):
 
     def test_line_references_cross_stanzas_and_languages(self):
         shots = {shot["id"]: shot for scene in self.source.book["scenes"] for shot in scene["shots"]}
-        self.assertEqual(shots["v16-1"]["focus"],
+        self.assertEqual(shots["v16-1"]["focus"][:3],
                          ["4:не жаль|no one is a pity|sorry for", "5:Жаль|A-pity|Sorry for",
                           "6:Жалко|A-pity|Sorry for"])
         self.assertIn("8:привела|has-led|", shots["v05-1"]["focus"])

@@ -998,11 +998,189 @@ mark {
 .camera .verse-row {
   transform-origin: left center;
 }
-#v12-1 .beats .ru strong {
+#v03-1 .beats .ru > :first-child:is(strong),
+#v03-1 .beats .ru > span:first-child > strong:first-child {
   text-decoration: overline var(--red) 2px;
 }
-.last-beat {
-  border-right: 1px solid var(--red);
+.pass-intro {
+  grid-column: 1 / -1;
+  margin-inline: auto;
+  width: min(100%, 74ch);
+  font: calc(var(--body) * var(--scale)) / 1.5 var(--sans);
+}
+.pass-intro h2 {
+  font: 2.2em/1.15 var(--display);
+  margin-bottom: .4em;
+}
+.pass-intro details > div {
+  columns: 2 15em;
+  font: 1em/1.4 var(--serif);
+}
+.pass-intro details p {
+  break-inside: avoid;
+  margin: 0 0 1em;
+}
+#v15-1 .composition {
+  row-gap: 1.2rem;
+}
+#v04-1 .beats .ru strong:not(em strong) {
+  font-weight: inherit;
+}
+.caption .support[open], .sound-key, #english-echo p {
+  font-size: .94em;
+  color: var(--aside);
+}
+.sound-key {
+  margin-bottom: .6em;
+}
+#combined:has(#english-echo[open]) .trip .en [data-cue] {
+  color: var(--paper);
+  background: var(--blue);
+  outline: 2px solid var(--blue);
+}
+#combined:has(#english-echo[open]) .trip .en [data-cue] * {
+  color: inherit;
+}
+.endings {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1em;
+  text-align: left;
+  font: 1em/1.3 var(--serif);
+}
+.endings th {
+  white-space: nowrap;
+  font: 500 .78em var(--sans);
+  color: var(--aside);
+}
+.endings td, .endings th {
+  padding: .4em .4em .4em 0;
+  border-bottom: 1px solid var(--edge);
+}
+@media (min-width: 1100px) {
+  .parallel:not(.workshop) .composition {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 2vw;
+  }
+  .parallel:not(.workshop) .passage {
+    padding-inline: 16px 24px;
+  }
+}
+.workshop .composition {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  max-width: 1170px;
+}
+.workshop .caption {
+  max-width: none;
+}
+.workshop .verse-row {
+  display: block;
+}
+.workshop .verse-row .en {
+  display: none;
+}
+.workshop .verse-row:first-child .en {
+  display: block;
+  color: var(--blue);
+}
+.workshop .caption > p {
+  max-width: 62ch;
+}
+.draft-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2em;
+  margin-bottom: 1em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid var(--edge);
+  font: 1.04em/1.55 var(--serif);
+}
+.draft-pair small {
+  display: block;
+  margin-bottom: .55em;
+}
+.workshop .caption > a {
+  display: inline-block;
+  font-size: .85em;
+  padding-block: .6em;
+  margin-bottom: .6em;
+}
+.optional-sound:not(:has(.support[open])) .arcs {
+  visibility: hidden;
+}
+.optional-sound:not(:has(.support[open])) em {
+  font-style: inherit;
+}
+#v21-1 .ru [data-cue="2"]::before {
+  content: '';
+  display: inline-block;
+  width: .38em;
+  height: .38em;
+  margin: 0 .14em .12em 0;
+  border: 1px solid var(--aside);
+  border-radius: 50%;
+}
+.scansion {
+  margin-bottom: 1em;
+  padding-bottom: .6em;
+  border-bottom: 1px solid var(--edge);
+}
+.scansion > div {
+  display: grid;
+  grid-template-columns: 1.35fr .7fr 1.1fr .8fr .95fr 1.35fr;
+  text-align: center;
+  font: 1em/1.75 var(--serif);
+}
+.scansion b {
+  color: var(--red);
+  background-color: color-mix(in srgb, var(--red) 5%, transparent);
+}
+.expand-drafts, .draft-excerpt {
+  display: none;
+}
+.expand-drafts {
+  color: var(--blue);
+  min-height: 44px;
+  font-size: .87em;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.draft-line {
+  display: inline-block;
+  width: 1.55em;
+  color: var(--aside);
+  font: .77em var(--sans);
+}
+@media (max-width: 1099px) {
+  .workshop .margin .caption {
+    max-width: none;
+  }
+}
+@media (max-width: 759.98px) {
+  .draft-pair {
+    grid-template-columns: 1fr;
+    gap: .7em;
+    margin-bottom: 0;
+    padding-bottom: .6em;
+  }
+  .draft-pair small {
+    margin-bottom: .15em;
+  }
+  .js .expand-drafts, .js .expand-drafts[aria-expanded=false] + .draft-pair .draft-excerpt {
+    display: block;
+  }
+  .js .expand-drafts[aria-expanded=false] + .draft-pair .draft-full {
+    display: none;
+  }
+  .camera[data-language='auto'] .workshop .entering .en {
+    display: none;
+  }
+  .js[data-language='auto'] .workshop .verse-row:not(:first-child) .gl {
+    display: block;
+  }
+  .workshop .caption > a {
+    margin-top: -.4em;
+  }
 }
 [data-thread='pity'],
 [data-tone='pity'] {
@@ -1307,7 +1485,7 @@ mark {
     display: block;
     grid-area: 2 / 1;
   }
-  .camera[data-language='auto'] .entering .gl {
+  .camera[data-language='auto'] .take:not(.workshop) .entering .gl {
     visibility: hidden;
   }
   .camera[data-language='auto'] .live.pending .entering .gl {

@@ -19,11 +19,9 @@ Alone with the bottles. What the drinking is for.
 
 ### Exhaustion {#s7-reading-exhaustion}
 
-*Готов* ordinarily means “ready.” In colloquial Russian it can also describe someone who has had too much to drink. Here it can suggest that the speaker is completely exhausted as well.
+*Готов* ordinarily means “ready.” In colloquial Russian it can also describe someone who has had too much to drink. The pauses and the admission of timidity suggest exhaustion as well.
 
-The pauses, the repeated *я* (“I”) and the admission of timidity support this reading.
-
-The literal “I am ready” would suggest preparation for something. “I am drunk” would eliminate the broader suggestion of exhaustion.
+*Уж* (“already”) implies that the warning to the boy may come too late for the speaker himself. The Russian conveys this last suggestion in a single syllable.
 
 ### The rhyme in Roman letters {#s7-reading-rhyme-sound}
 
@@ -31,11 +29,9 @@ rat’ · zatykát’
 
 ### The rhyme {#s7-reading-rhyme}
 
-*Рать* is an elevated, old-fashioned word used here to describe a great number of bottles. Yesenin rhymes it with *затыкать*, the ordinary verb for plugging or stopping something up.
+*Рать* is an elevated, old-fashioned word used here to describe a multitude of bottles. It rhymes with *затыкать*, the ordinary verb for plugging or stopping something up.
 
-The contrast recalls the earlier rhyme between “country” and “pants.” In both passages the speaker uses elevated language to describe embarrassing circumstances.
-
-The English “a host of bottles” preserves the elevated register. It offers little prospect of an exact rhyme with a verb meaning “to plug.”
+As in the tavern scene, the speaker uses elevated language to describe embarrassing circumstances. We hear an element of self-mockery in both passages.
 
 ### The corks {#s7-reading-corks}
 
@@ -51,11 +47,9 @@ The Russian expresses this suggestion in a single syllable. “Already” requir
 
 ### Drinking {#s7-reading-ending}
 
-The speaker initially distinguishes between the rough, who are given joy, and the tender, who are given sorrow. He never explicitly identifies himself with either group.
+The speaker never identifies himself as either rough or tender. His sympathy for the dogs, affection for the boy and admission of timidity suggest the sensitivity he associates with suffering.
 
-His sympathy for the dogs, his affection for the boy and his final admission of timidity suggest that he possesses the very tenderness he associates with suffering.
-
-We understand his drinking as an attempt to suppress painful feelings. The poem never identifies their cause. Preserving that uncertainty was one of our principal requirements for the English translation.
+He warns the boy against probing his own soul and proposes to stop up his own with corks. We understand his drinking as an attempt to suppress painful feelings. Their cause remains unspecified.
 
 ### The pauses {#s7-reading-rhythm}
 
@@ -67,9 +61,9 @@ Russian can express both statements without a present-tense form of “to be.”
 
 ### Gone {#s7-reading-gone}
 
-An earlier draft read “I’m already gone… I’m timid…” The final version repeats the uncontracted “I am,” preserving the separate statements and the repetition of *я*. We preferred “timid” to “shy” because it more readily suggests fear.
+“Gone” can suggest drunkenness and exhaustion. We preferred “timid” to “shy” because it more readily suggests fear.
 
-“Gone” can suggest both drunkenness and exhaustion. We lost *уж* (“already”), which supports the interpretation that the speaker has himself undergone what he is warning the boy against.
+Repeating the uncontracted “I am” preserves the separation of the two statements. We omitted “already,” losing some of the suggestion that the speaker has himself undergone what he warns the boy against.
 
 ### A multitude {#s7-reading-multitude}
 
@@ -85,9 +79,9 @@ An earlier “bottles on patrol” introduced a military image we considered unw
 
 ### Plug {#s7-reading-plug}
 
-Our first draft read “Plugging the holes in my soul.” This introduced a distinction between the soul and the holes in it. In Russian, the soul itself is what the speaker intends to plug.
+“A host of bottles” would have preserved the elevated register and the impression of a multitude. We chose “in a line” for its rhyme with “mine.”
 
-We also considered “patch.” A patch repairs a damaged surface, whereas a cork closes an opening. “Plug” preserves the physical meaning of the Russian verb.
+Our first draft also introduced holes in the soul. In Russian, the soul itself is what the speaker intends to stop up. “Plug” preserves this distinction and the physical function of the cork.
 
 ## Sound and meaning
 

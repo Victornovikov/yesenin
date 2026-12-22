@@ -66,7 +66,7 @@ async function checkRevisions(page) {
   assert.ok((await page.locator('#original .pair').first().boundingBox()).y < 120);
   for (const [id, pair, lines] of [
     ['v04-1', '1', [2, 4]], ['v05-3', '2', [6, 8]], ['v06-3', '3', [10, 12]],
-    ['v10-3', '7', [26, 28]], ['v13-2', '4a', [13, 15]], ['v13-3', '5a', [17, 19]], ['v13-3', '5b', [18, 20]],
+    ['v10-3', '7', [26, 28]], ['v13-3', '5a', [17, 19]], ['v13-3', '5b', [18, 20]],
   ]) {
     await visit(page, id);
     const positions = await page.evaluate(([pair, lines]) => {
@@ -84,10 +84,17 @@ async function checkRevisions(page) {
     }, [pair, lines]);
     assert.deepEqual(positions, [true, true], id);
   }
+  await visit(page, 'v13-2');
+  assert.equal(await page.locator('.live .arcs:visible').count(), 0);
+  await page.locator('.live .support summary').evaluate(el => el.click());
+  await page.waitForSelector('.live .arcs:visible');
+  assert.equal(await page.locator('.live .arcs circle').count(), 4);
+  await page.locator('.live .support summary').evaluate(el => el.click());
+  await page.waitForSelector('.live .arcs', { state: 'hidden' });
   await visit(page, 'v04-4');
   assert.equal(await page.locator('.live').getAttribute('id'), 'v04-3');
-  assert.match(await page.innerText('.live .caption'), /restructuring both English lines/);
-  assert.equal(await page.locator('.caption details.support').count(), 10);
+  assert.match(await page.innerText('.live .caption'), /different sentence structure/);
+  assert.equal(await page.locator('.caption details.recall').count(), 12);
   const support = page.locator('#v04-3 details.support');
   for (const expanded of [true, false]) {
     await support.locator('summary').evaluate((summary) => summary.click());
@@ -109,12 +116,15 @@ async function checkRevisions(page) {
   await visit(page, 'v06-5');
   assert.match(await page.innerText('.live .earlier-verse'), /Иль я за рюмку водки/);
   await visit(page, 'v19-2');
-  assert.match(await page.innerText('.live .earlier-verse'), /nose runny/);
+  assert.match(await page.innerText('.live .endings'), /runny/);
   await visit(page, 'v21-1');
   assert.match(await page.innerText('.live .earlier-verse'), /already gone/);
   await visit(page, 'v22-1');
-  assert.equal(await page.locator('.live .en:visible').count(), 5);
-  assert.equal(await page.locator('.live .ru:visible').count(), 0);
+  await page.click('#english-echo summary');
+  const echo = await page.locator('#parallel .en [data-cue]').evaluateAll(parts =>
+    parts.filter(el => getComputedStyle(el).outlineStyle === 'solid').map(el => el.textContent).join(''));
+  assert.equal(echo, 'homeholenosewholesoul');
+  await page.click('#english-echo summary');
   await visit(page, 'v23-4');
   assert.equal(await page.locator('#parallel.show-sound.show-beat.show-meaning .trip').count(), 28);
   assert.equal(await page.locator('#parallel .arcs').count(), 7);
@@ -261,6 +271,40 @@ async function checkComparison(page) {
   assert.equal(await page.locator('#english [data-lens=sound]').getAttribute('aria-pressed'), 'true');
 }
 
+async function checkWorkshop(page) {
+  const phone = page.viewportSize().width < 760;
+  const outside = '.take:not(.live):not(.departing) .gl:visible';
+  const drafts = await page.evaluate(() =>
+    JSON.parse(document.getElementById('edition-data').textContent).stanzas[1].attempts.map(d => d.text.trim()));
+  assert.equal(drafts.length, 6);
+  const seen = [];
+  for (const id of ['v16-1', 'v16-3', 'v16-4']) {
+    await visit(page, id);
+    const shot = page.locator('#' + id);
+    assert.equal(await page.locator(outside).count(), 0, 'Inactive glosses must stay hidden');
+    if (phone) {
+      assert.equal(await shot.locator('.gl:visible').count(), 4);
+      assert.equal(await shot.locator('.draft-excerpt:visible').count(), 2);
+      await shot.locator('.expand-drafts').evaluate(el => el.click());
+      await shot.locator('.draft-full').first().waitFor({state:'visible'});
+    }
+    seen.push(...await shot.locator('.draft-full:visible').allInnerTexts());
+    for (const toggle of ['.recall summary', '.recall summary', ...(phone ? ['.expand-drafts'] : [])]) {
+      await shot.locator(toggle).evaluate(el => el.click());
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      assert.equal(await page.locator('.live').getAttribute('id'), id);
+    }
+  }
+  assert.deepEqual(seen, drafts);
+  await visit(page, 'v16-1');
+  await page.locator('.live a[href="#v16-4"]').evaluate(el => el.click());
+  await page.waitForSelector('#v16-4.live');
+  await visit(page, 'v20-2');
+  assert.equal(await page.locator(outside).count(), 0);
+  assert.deepEqual(await page.locator('.live .scansion b').allTextContents(),
+    ['Суй', 'па', 'весь', 'Shove', 'fin', 'whole']);
+}
+
 async function walkthrough(page) {
   await checkNext(page);
   const summary = await page.evaluate(() => {
@@ -291,12 +335,13 @@ async function walkthrough(page) {
     }
     return [stops.size, reverse.size, ...errors];
   });
-  assert.deepEqual(summary, [58, 58]);
+  assert.deepEqual(summary, [28, 28]);
   assert.equal(await page.locator('#original .pair').count(), 28);
   assert.equal(await page.locator('#translation .trip').count(), 28);
   await checkRevisions(page);
   await checkComparison(page);
-  await visit(page, 'v16-1');
+  await checkWorkshop(page);
+  await visit(page, 'v20-2');
   const { width } = page.viewportSize();
   if (width < 760) {
     for (const [mode, expected] of [
@@ -321,7 +366,7 @@ async function walkthrough(page) {
   await page.click('#mast a[href="#english"]');
   await page.click('#mast .index');
   await page.click('#menu [data-resume]');
-  assert.equal(await page.locator('.live').getAttribute('id'), 'v16-1');
+  assert.equal(await page.locator('.live').getAttribute('id'), 'v20-2');
   await visit(page, 'english-s3?line=12&layers=beat.sound.meaning&panel=open');
   const combos = await page.evaluate(() => {
     const seen = new Set(),
@@ -467,7 +512,7 @@ async function bookmarks(browser) {
       [844, 390, {}],
     ]) {
       const page = await open(browser, w, h, options);
-      assert.equal(await page.locator('.take:visible').count(), 58);
+      assert.equal(await page.locator('.take:visible').count(), 28);
       assert.equal(await page.locator('.pair .gl:visible').count(), 28);
       assert.equal(await page.locator('.trip .en:visible').count(), 56);
       if (options.javaScriptEnabled === false) {

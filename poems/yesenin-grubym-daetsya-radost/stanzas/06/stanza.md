@@ -19,9 +19,9 @@ The one piece of advice in the poem, and the one open act of tenderness.
 
 ### Picking {#s6-reading-picking}
 
-The verb *ковыряет* (“picks”) becomes the repeated imperative *ковыряй, ковыряй*. An adult would ordinarily tell a child to stop picking his nose. The speaker encourages him and calls him *мой милый* (“my dear”).
+An adult would ordinarily discourage a child from picking his nose. The speaker encourages him, repeats the imperative and calls him *мой милый* (“my dear”).
 
-The difficulty is finding an English form of address that expresses genuine affection in such an informal situation. “My dear” can sound genteel, while “kiddo” or “sonny” would give the speaker a more specifically American voice.
+The affection is particularly striking given the mildly disparaging description of the boy. An English term of endearment has to sound natural alongside this vulgarity.
 
 ### Эфтой in Roman letters {#s6-reading-dialect-sound}
 
@@ -29,9 +29,7 @@ The difficulty is finding an English form of address that expresses genuine affe
 
 ### Эфтой {#s6-reading-dialect}
 
-Yesenin grew up in Konstantinovo, a village in the Ryazan region. In this poem from his Moscow tavern cycle, he uses *эфтой*, a regional form of the ordinary word for “this.”
-
-An English dialect equivalent risks drawing considerably more attention to itself and associating the speaker with a particular English-speaking region.
+*Эфтой* is a regional form of “this.” Yesenin grew up in Konstantinovo, a village in the Ryazan region. Here the village expression occurs in a poem from his Moscow tavern cycle.
 
 #### Libedinsky’s recollection {#s6-reading-libedinsky}
 
@@ -47,9 +45,9 @@ An English expression such as “think too much about yourself” would lose the
 
 ### His own soul {#s6-reading-soul}
 
-[Лезть в душу](https://ruslang.ru/sites/default/files/2025-11/ASRYa-5-1.pdf#page=75) is a familiar Russian expression for intruding on another person’s private feelings. Literally, it means to climb or get into someone’s soul.
+[Лезть в душу](https://ruslang.ru/sites/default/files/2025-11/ASRYa-5-1.pdf#page=75) is a familiar expression for intruding on another person’s private feelings. Yesenin adds *свою* (“your own”), applying it to self-examination.
 
-Yesenin adds *свою* (“your own”), applying the expression to self-examination. The preceding description of the boy’s finger makes the literal meaning unusually prominent. English has to convey both senses.
+The reference to the force of the boy’s finger makes the literal meaning unusually prominent. An English expression such as “pry into your own feelings” would lose the physical connection between the gesture and the warning.
 
 #### A possible English idiom {#s6-reading-pry}
 
@@ -65,15 +63,15 @@ Yesenin adds *свою* (“your own”), applying the expression to self-examin
 
 ### The six syllables {#s6-reading-stresses}
 
-*Суй туда палец весь* and “Shove in your finger whole” each have six syllables. In our scansion, both place the stresses on the first, fourth and sixth syllables.
+We removed “goes on” from “And goes on picking his nose,” accepting two prominent beats in the line. “Pick away” conveys encouragement.
 
-The more usual English order would be “your whole finger.” Placing “whole” last preserves the Russian emphasis and gives us an exact rhyme with “soul,” at the expense of a less usual English construction.
+In the following line, the unusual order “your finger whole” reproduces all three Russian stress positions and places “whole” where it can rhyme with “soul.”
 
 ### Colloquial speech {#s6-reading-speech}
 
-“That there force” sounded like an imitation of a particular American dialect. We transferred the informality of *эфтой* to the construction “don’t you go.” The English retains a colloquial tone but loses the specifically regional character of the Russian.
+“That there force” sounded like an imitation of a particular American dialect. We transferred the informality to “don’t you go.”
 
-“That hard” preserves the reference to the force of the boy’s finger. “Digging” makes the physical association with his earlier action more explicit than the Russian *лезть*.
+“That hard” preserves the reference to the force of the boy’s finger. “Digging” makes the association with his earlier gesture more explicit than the Russian *лезть*.
 
 ## Sound and meaning
 

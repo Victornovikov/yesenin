@@ -31,11 +31,9 @@ The second question begins with *иль* (“or”), as though the speaker were 
 
 ### The manuscript {#s3-reading-manuscript}
 
-In a [surviving draft](https://djvu.online/file/l3z86NhTucC0y), Yesenin began line 11 with another *Иль я* (“Or I”). He replaced it with *Каждый из нас* (“Each of us”).
+The speaker objects to the men’s swearing while calling them “devils.” The opening *иль* (“or”) suggests that he is responding to an objection.
 
-The revision changes the basis of the speaker’s defence. He claims membership in the group on the grounds that they have all experienced the same humiliation.
-
-“Each of us” preserves the emphasis on every individual, including the speaker himself. A more general “we” would weaken it.
+In a [surviving draft](https://djvu.online/file/l3z86NhTucC0y), Yesenin began the following line with another *Иль я* (“Or I”). He replaced it with *Каждый из нас* (“Each of us”), making a shared experience the basis of his claim to belong.
 
 ### Country and pants in Roman letters {#s3-reading-country-sound}
 
@@ -43,11 +41,9 @@ straný · shtaný
 
 ### Country and pants {#s3-reading-country}
 
-*Сын страны* (“son of the country”) belongs to an elevated, patriotic register. The evidence the speaker offers for his kinship with his countrymen is that each of them has pawned his trousers for a drink.
+The patriotic expression *сын страны* (“son of the country”) rhymes with *штаны* (“pants”). His evidence of belonging is that everyone present has pawned his trousers for a drink.
 
-The exact rhyme between *страны* (“country”) and *штаны* (“pants”) reinforces the incongruity.
-
-An English translation can preserve both the patriotic expression and the reference to trousers. Finding an exact rhyme between the two is considerably more difficult.
+The incongruity depends on the difference in register and the exactness of the rhyme. English can readily preserve either feature separately. Preserving both is considerably harder.
 
 ### Line endings {#s3-reading-rhythm}
 
@@ -71,9 +67,9 @@ An earlier draft read “Or am I not my country’s son?” It preserved the ope
 
 ### Shirt and shot {#s3-reading-shirt}
 
-Our earlier draft read “Each of us here has hocked / His pants for a shot. Just one.” We preferred the familiar English expression “the shirt off his back” because it conveys the extent of the sacrifice immediately.
+“Bastards” sounded plausible between men speaking familiarly. Moving “or not?” to the end of the question gave us an exact rhyme with “shot.”
 
-The substitution introduces the repeated *sh* sound in “shirt” and “shot.” We retain an exact rhyme in “not” and “shot,” but lose the physical comedy of the trousers and the contrast between the two Russian rhyme words.
+We preferred “the shirt off his back” as a familiar expression of the extent of the sacrifice. We lost the physical comedy of the trousers and the contrast between the two Russian rhyme words.
 
 ## Sound and meaning
 

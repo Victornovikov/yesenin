@@ -21,7 +21,7 @@ $metadata
 <header id="mast">
   <div class="frame top">
     <a class="brand" href="$base">Yesenin<span> in English</span></a>
-    <a href="#contents" id="act"><span id="step-label">1 of 7</span><span id="step-name">First reading</span></a>
+    <a href="#contents" id="act"><span id="step-label">1 of 6</span><span id="step-name">First reading</span></a>
     <nav aria-label="Reading"><a href="${base}#cycle-poems">Poems</a><a href="#original" data-short>Original</a><a href="#english" data-short>English</a>
       <a href="#contents" class="index" aria-label="Open contents"><span>Contents</span> <i aria-hidden="true"></i></a>
     </nav>
@@ -65,6 +65,9 @@ $metadata
     <div class="reading-heading">
       <h2 id="comparison-title">Russian and English</h2>
       <p class="reading-key"><b>Bold</b> marks the beats, <i>italics</i> mark rhymes and echoes, and color follows recurring meanings.</p>
+      <details id="english-echo"><summary>Highlight the English vowel echo</summary>
+        $echo
+      </details>
     </div>
     $comparison_controls
     <div class="continuous show-beat show-sound show-meaning show-russian no-gloss" id="parallel" data-thread-choice="all">$comparison</div>
@@ -93,7 +96,7 @@ $metadata
   <div class="menu-body">
     <a class="enhanced resume" href="#original" data-resume hidden>Resume reading</a>
     <a href="#opening">Read from the beginning</a>
-    <nav id="chapters" aria-label="Seven acts">$chapters</nav>
+    <nav id="chapters" aria-label="Reading sections">$chapters</nav>
     <details><summary>Close reading by scene</summary><nav class="scene-list">$scenes</nav></details>
     $stanza_links
     <nav class="links"><a href="#ax01">Appendix</a>

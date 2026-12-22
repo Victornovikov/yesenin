@@ -6,7 +6,7 @@
   const menu = document.getElementById('menu');
   const slug = new URL(document.querySelector('link[rel=canonical]').href).pathname.split('/')[1];
   if (!slug) return;
-  const acts = ['', 'original', 'close_reading', 'form', 'translation_process', 'comparison', 'english', 'closing'];
+  const acts = ['', 'original', 'close_reading', 'translation_process', 'comparison', 'english', 'closing'];
   const appendices = {
     ax01: 'appendix', ax02: 'assessment', ax03: 'six_drafts', ax04: 'drafts', ax05: 'word_choices',
     ax06: 'evidence', ax07: 'additions', ax08: 'method', ax09: 'sources', ax10: 'colophon',
@@ -117,7 +117,7 @@
   function position(id, act) {
     current = sectionFor(id, act);
     const section = current;
-    const guided = act >= 2 && act <= 4;
+    const guided = act >= 2 && act <= 3;
     const el = guided || appendices[id] ? document.getElementById(id) : null;
     if (active === el) return;
     if (active) leave(active);

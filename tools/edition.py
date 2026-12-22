@@ -194,6 +194,7 @@ def resolve_cues(book, stanzas, texts):
                         raise ValueError(f"{key}: missing {side} phrase {phrase!r}")
                 alignments[key] = f"{4 * i + j + 1}:" + "|".join(phrases)
 
+    book["echo_words"] = [alignments[key] for key in book["echo_words"]]
     for scene in book["scenes"]:
         for shot in scene["shots"]:
             sound = shot.get("sound", "")

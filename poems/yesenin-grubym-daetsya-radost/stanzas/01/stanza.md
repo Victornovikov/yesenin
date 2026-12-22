@@ -23,11 +23,9 @@ The opening stanza establishes the rhythm, emotional tone and central themes of 
 
 ### The repeated verb and the dative {#s1-reading-given}
 
-The repeated *дается* (“is given”) suggests that happiness and sorrow depend on one’s temperament and are largely beyond one’s control.
+All four lines begin in the dative case — “to the coarse,” “to the tender,” “to me,” “to me.” The repeated *дается* suggests that joy and sorrow depend on temperament and are largely beyond one’s control.
 
-All four lines begin in the dative case — “to the coarse,” “to the tender,” “to me,” “to me.” The speaker occupies the same grammatical position as the recipients of joy and sorrow, without saying which group he belongs to.
-
-Natural English expressions such as “I need nothing” and “I pity no one” make the speaker the grammatical subject and lose the parallel construction of the four lines.
+The speaker occupies the same grammatical position without identifying which group he belongs to. In idiomatic English, “I need nothing” and “I pity no one” would break this parallelism.
 
 #### Rough and tender {#s1-reading-temperaments}
 
@@ -47,9 +45,9 @@ pechál’ · zhál’
 
 ### Sorrow and pity {#s1-reading-sorrow}
 
-*Печаль* (“sorrow”) and *жаль* (“pity”) form an exact rhyme. The monosyllabic *жаль*, followed by a full stop, gives the speaker’s denial a particular finality. This makes his immediate contradiction of it in the following stanza more pronounced.
+In most stanzas the even lines rhyme more closely than the odd ones. Here *печаль* and *жаль* form an exact rhyme. The monosyllabic *жаль*, followed by a full stop, gives the denial particular finality.
 
-The difficulty in English begins even before we attempt to find a rhyme. The most obvious equivalents, “sorrow,” “sadness” and “pity,” all end on an unstressed syllable.
+The difficulty in English begins even before finding a rhyme. “Sorrow,” “sadness” and “pity” all end on unstressed syllables.
 
 ### Three beats {#s1-reading-beat}
 
@@ -71,11 +69,9 @@ Reproducing both pairs exactly would make the English more regular than the Russ
 
 ### Opening stresses {#s1-reading-first-beat}
 
-We chose “rough” because it can describe a lack of sensitivity as well as bad manners, preserving the contrast with “tender.”
+Our first draft began both lines with an unstressed article. Moving “Joy” and “Sorrow” to the beginning restored the initial stresses.
 
-Our first draft began “The rough are given joy, / The tender are given sorrow.” Both lines began with an unstressed article, weakening the emphatic opening of the Russian.
-
-Moving “Joy” and “Sorrow” to the beginning restored the initial stresses. It also removed “sorrow” from the position where it would have to rhyme with the last line.
+“Joy is for the rough” cost us a beat and could suggest that joy suits the rough. “Is given” restored the third beat and the suggestion that the recipients have little choice.
 
 ### Is given {#s1-reading-is-given}
 
@@ -83,9 +79,9 @@ Moving “Joy” and “Sorrow” to the beginning restored the initial stresses
 
 ### Sorry for {#s1-reading-sorry-for}
 
-“No one I’m sorry for” allows the next stanza to begin with the familiar expression “Sorry for myself.” It also introduces a partial echo of “sorrow.”
+“I pity no one” places “pity” in the middle of the line. “No one I care for” suggests affection more readily than pity. “No one I’m sorry for” allows the next stanza to begin with the familiar expression “Sorry for myself.”
 
-We lose the exact rhyme. The final beat falls on the preposition “for,” giving the denial less finality immediately before the speaker contradicts it.
+We retain an echo of “sorrow,” but lose the exact rhyme and the abruptness of the Russian ending.
 
 #### Alternatives to “sorry for” {#s1-reading-pity-alternatives}
 
